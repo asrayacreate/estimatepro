@@ -68,6 +68,9 @@
   .md button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
   .md i{display:block;aspect-ratio:16/10;margin-bottom:5px;pointer-events:none}
   .models .hint{padding:0 16px;margin-top:4px}
+  .gr{display:flex;gap:6px;padding:10px 16px 0}
+  .gr button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.2;min-height:44px}
+  .gr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
@@ -113,8 +116,9 @@
 </div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><span class="tag" id="tag"></span></div></header>
 <main>
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
+    <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
-    <span class="hint">छानेको मोडल र तलाको घर माथि देखिन्छ। चित्र नमुना मात्र हो, मोडल फेर्दा अनुमान फेरिँदैन।</span>
+    <span class="hint">छानेको मोडल र तलाको घर माथि देखिन्छ। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा अनुमान फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
     <div class="tabs">
@@ -176,10 +180,12 @@ const STAGES=[
   ["बिजुली र धारापानी",13,"तार, स्विच, पाइप, बाथरुमका सामान"],
   ["रङ र अन्तिम काम",8,"पुट्टी, रङ, रेलिङ, सरसफाइ"]
 ];
-const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid",md:"curve"};
+const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid",md:"prerak",mv:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ep-ghar"))||{});}catch(e){}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
-const MD=window.epPhoto?epPhoto.models:[];if(!MD.some(m=>m[0]===S.md))S.md="curve";
+const MD=window.epPhoto?epPhoto.models:[];
+if(S.mv!==2){S.md={tower:"towerb",stone:"stoneb",curve:"prerak"}[S.md]||S.md;S.mv=2;} // models as they were named before; "curve" was what everyone began with
+if(!MD.some(m=>m[0]===S.md))S.md="prerak";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
 const lakh=n=>{const l=n/1e5;if(l>=100)return (Math.round(l/100*100)/100).toLocaleString("en-IN")+" करोड";return (Math.round(l*10)/10).toLocaleString("en-IN")+" लाख";};
 const from=a=>"रू "+lakh(a)+" देखि सुरु",rs=n=>"रू "+n.toLocaleString("en-IN");
@@ -226,10 +232,13 @@ function play(c){if(stop)stop();if(!window.epPlay)return;
   stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],1300,k=>setStage(k,calc()),()=>{stop=null;});}
 /* मोडलका साना चित्र: same storeys as chosen */
 $("mdN").textContent=MD.length+" वटा मोडल";
-$("md").innerHTML=MD.map(m=>`<button type="button" data-v="${m[0]}"><i></i>${m[1]}</button>`).join("");
+const GR=[["p","प्रिमियम"],["s","स्ट्यान्डर्ड"],["o","अरू डिजाइन"]];let gr=(MD.find(m=>m[0]===S.md)||[,,"p"])[2];
+$("gr").innerHTML=GR.map(g=>`<button type="button" data-g="${g[0]}">${g[1]}</button>`).join("");
+$("md").innerHTML=MD.map(m=>`<button type="button" data-v="${m[0]}" data-g="${m[2]}"><i></i>${m[1]}</button>`).join("");
 if(!MD.length)document.querySelector(".models").hidden=true;
 function models(){
-  document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.md);epPhoto(b.firstChild,{m:b.dataset.v,f:num(S.fl)||1,small:1});});
+  document.querySelectorAll("#gr button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g===gr));
+  document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.md);if(b.hidden=b.dataset.g!==gr)return;epPhoto(b.firstChild,{m:b.dataset.v,f:num(S.fl)||1,small:1});});
 }
 let shown=0,cnt=0;
 function count(to){cancelAnimationFrame(cnt);const a=shown,el=$("figN");let t0;
@@ -289,6 +298,7 @@ document.querySelectorAll("#fl button").forEach(b=>b.addEventListener("click",()
 document.querySelectorAll("#lv button").forEach(b=>b.addEventListener("click",()=>{S.lv=b.dataset.v;render();}));
 document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();
   b.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}));
+document.querySelectorAll("#gr button").forEach(b=>b.addEventListener("click",()=>{gr=b.dataset.g;models();$("md").scrollLeft=0;}));
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();
 </script>

@@ -280,9 +280,11 @@ window.epBuild=function(el,o,ms,each,done){
 (function(){
 "use strict";
 var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,FL=[1,1.5,2,2.5,3];
-var MODELS=[["curve","गोलो आर्क"],["tower","इँटाको टावर"],["stone","कालो ढुङ्गा"],["classic","क्लासिक खम्बा"],["box","बक्स घर"],["corner","गोलो कुना"],
-  ["louver","काठको जाली"],["open","खुला बार्दली"],["slope","भिरालो छाना"],["terrace","छत बगैँचा"],["shutter","तल पसल"],["newa","नेवारी इँटा"]];
-var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",stone:"tower",shutter:"tower",newa:"slope",corner:"open"};
+// name on file, name shown, group: p better finished, s plain, o other designs. The groups are about looks only, never the rate.
+var MODELS=[["prerak","आर्क मोहडा","p"],["stoneb","ढुङ्गा र इँटा","p"],["towerb","इँटाको भर्याङ","p"],["jaali","माटोको जाली","p"],["frameb","सेतो फ्रेम","p"],["slopet","टायल छाना","p"],["roundb","गोलो बार्दली","p"],["porch","गाडी पोर्च","p"],
+  ["sada","सादा घर","s"],["pasal","तल पसल","s"],["dachib","इँटाको घर","s"],["narrow","सानो घडेरी","s"],["rang","दुई रङे घर","s"],["jasta","जस्ता छाना","s"],
+  ["curve","गोलो आर्क","o"],["box","बक्स घर","o"],["corner","गोलो कुना","o"],["louver","काठको जाली","o"],["open","खुला बार्दली","o"],["slope","भिरालो छाना","o"],["terrace","छत बगैँचा","o"],["shutter","सहरी पसल घर","o"],["newa","नेवारी इँटा","o"],["classic","क्लासिक खम्बा","o"]];
+var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",prerak:"tower",stoneb:"tower",towerb:"tower",narrow:"tower",slopet:"slope",roundb:"open",jasta:"open",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
   ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
@@ -292,7 +294,7 @@ document.head.appendChild(st);
 function floors(f){f=parseFloat(f)||1;return FL.reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a;});}
 function src(o){return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+".webp";}
 window.epPhoto=function(el,o){
-  o=Object.assign({m:"curve",f:1,k:6},o);var u=src(o);
+  o=Object.assign({m:"prerak",f:1,k:6},o);var u=src(o);
   if(!el.classList.contains("eppic"))el.classList.add("eppic");
   if(el._u===u){if(el._im&&!o.small)el._im.alt=o.alt||"";return;}
   el._u=u;
