@@ -1607,6 +1607,7 @@
         <li style="display:flex;gap:13px"><span style="counter-increment:step;flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center"></span><div><b style="color:var(--ink)">Make a quotation</b><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.55">Open <b>BOQ / Quotation</b>, add client details, apply discount/VAT, then <b>Print / PDF</b> or share on WhatsApp.</div></div></li>
         <li style="display:flex;gap:13px"><span style="counter-increment:step;flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center"></span><div><b style="color:var(--ink)">Save projects &amp; back up</b><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.55">Save each estimate as a <b>Project</b> to track clients &amp; advances. Regularly <b>Export</b> a backup (Profile → Data) to keep your data safe.</div></div></li>
       </ol>
+      <button type="button" id="helpIntro" class="no-tr" style="margin-top:18px;width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer">सुरुका चित्र फेरि हेर्नुस्</button>
       <div style="margin-top:20px;padding:16px;background:var(--canvas);border:1px solid var(--line);border-radius:12px">
         <div style="font-weight:700;color:var(--ink);font-size:13px;margin-bottom:4px">Need help or a license?</div>
         <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px">Support by Asraya Create — we usually reply within a day.</div>
@@ -1831,8 +1832,8 @@
   </div>
 </div>
 
-<script src="lang-ne.js?v=15"></script>
-<script src="menu.js?v=15"></script>
+<script src="lang-ne.js?v=16"></script>
+<script src="menu.js?v=16"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -4650,15 +4651,17 @@ if('serviceWorker' in navigator){
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
 })();
 </script>
-<script src="house.js?v=15"></script>
+<script src="intro.js?v=16"></script>
+<script src="house.js?v=16"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){
+  var hi=document.getElementById("helpIntro");if(hi)hi.onclick=function(){if(window.epIntro)epIntro(true);};
   if(!window.epPlay)return;
   var g=document.getElementById("gateHouse"),h=document.getElementById("homeHouse"),done=false;
-  function home(){if(done||!h.offsetWidth)return;done=true;epPlay(h,{m:"prerak",f:2},[1,2,4,6],750);}
+  function home(){if(done||!h.offsetWidth)return;done=true;epPlay(h,{m:"prerak",f:2},[1,2,4,6],750,null,function(){epSlide(h,["prerak","jaali","sada","stoneb","roundb","rang"]);});}
   var gate=document.getElementById("loginGate");
-  function look(){if(gate&&gate.offsetWidth){if(!g._u&&!g._go){g._go=1;epPlay(g,{m:"towerb",f:2},[1,2,4,6],900);}}else home();}
+  function look(){if(gate&&gate.offsetWidth){if(!g._u&&!g._go){g._go=1;epPlay(g,{m:"towerb",f:2},[1,2,4,6],900,null,function(){epSlide(g,["towerb","prerak","dachib","frameb","sada","stoneb"]);});}}else home();}
   look();if(gate)new MutationObserver(look).observe(gate,{attributes:true});
 })();
 </script>
