@@ -4655,9 +4655,9 @@ if('serviceWorker' in navigator){
 (function(){
   if(!window.epBuild)return;
   var g=document.getElementById("gateHouse"),h=document.getElementById("homeHouse"),done=false;
-  function home(){if(done||!h.offsetWidth)return;done=true;epBuild(h,{l:34,w:24,f:1.5,lv:"mid"},200);}
+  function home(){if(done||!h.offsetWidth)return;done=true;epBuild(h,{l:36,w:24,f:2,m:"box",lv:"mid"},200);}
   var gate=document.getElementById("loginGate");
-  function look(){if(gate&&gate.offsetWidth){if(!g._h)epBuild(g,{l:36,w:26,f:2,lv:"mid"},420);}else home();}
+  function look(){if(gate&&gate.offsetWidth){if(!g._h)epBuild(g,{l:38,w:26,f:2,m:"slope",lv:"mid"},420);}else home();}
   look();if(gate)new MutationObserver(look).observe(gate,{attributes:true});
 })();
 </script>
