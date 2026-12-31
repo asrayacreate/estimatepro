@@ -1,18 +1,32 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v3";
+const CACHE = "estimatepro-v4";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 const ASSETS = ["./", "ghar", "lang-ne.js", "manifest.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
 const CDN = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
+// The host keeps its own copy of a page for some minutes and "no-cache" does not
+// get past it, so our own files are asked for under an address it has not stored.
+function fresh(address) {
+  const u = new URL(address);
+  if (u.origin === location.origin) u.searchParams.set("_", Date.now());
+  return u.href;
+}
+function plain(address) {
+  const u = new URL(address);
+  u.searchParams.delete("_");
+  return u.href;
+}
+
 self.addEventListener("install", e => {
   self.skipWaiting();
   // one missing file must not stop the others from being saved
   e.waitUntil(caches.open(CACHE).then(c => Promise.all([
-    ...ASSETS.map(a => c.add(a).catch(() => {})),
+    ...ASSETS.map(a => fetch(fresh(new URL(a, location.href).href), { cache: "no-cache" })
+      .then(r => { if (r.ok) return c.put(a, r); }).catch(() => {})),
     fetch(XLSX, { mode: "no-cors" }).then(r => c.put(XLSX, r)).catch(() => {})
   ])));
 });
@@ -36,9 +50,9 @@ self.addEventListener("fetch", e => {
     (req.headers.get("accept") || "").includes("text/html");
   if (isDoc) {
     e.respondWith(
-      // "no-cache" asks the server every time, so a new version shows at once
-      fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(res => {
-        if (res.redirected) return Response.redirect(res.url);
+      // asks the server every time, so a new version shows at once
+      fetch(fresh(req.url), { cache: "no-cache", credentials: "same-origin" }).then(res => {
+        if (res.redirected) return Response.redirect(plain(res.url));
         const copy = res.clone();
         if (res.ok) caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
@@ -50,7 +64,7 @@ self.addEventListener("fetch", e => {
   // Our own scripts change with the page: network-first as well.
   if (url.origin === location.origin && url.pathname.endsWith(".js")) {
     e.respondWith(
-      fetch(req.url, { cache: "no-cache" }).then(res => {
+      fetch(fresh(req.url), { cache: "no-cache" }).then(res => {
         const copy = res.clone();
         if (res.ok) caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;

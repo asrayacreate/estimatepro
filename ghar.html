@@ -121,10 +121,12 @@
    रू प्रति वर्गफिट, "देखि सुरु". Prerak's starting rates, set by the owner on 31 Dec 2026.
    Keep them the same as the pricing section of prerakmultipurpose.com. */
 const RATE={
-  basic:{nm:"साधारण",d:"गुणस्तरीय सामान, साधारण फिनिसिङ र रङ, आधारभूत बिजुली र धारापानी",r:3000},
-  mid:{nm:"मध्यम",d:"राम्रा सामान र फिनिसिङ, मोड्युलर किचन र दराजसहित",r:3500,kit:1},
-  good:{nm:"राम्रो",d:"आर्किटेक्टको डिजाइन, आयातित सामान, मार्बल भुइँ, सोलार गिजर",r:4000,kit:1}
+  basic:{nm:"साधारण",d:"गुणस्तरीय सामान, साधारण फिनिसिङ र रङ, आधारभूत बिजुली र धारापानी",r:3300},
+  mid:{nm:"मध्यम",d:"राम्रा सामान र फिनिसिङ, मोड्युलर किचन र दराजसहित",r:3600,kit:1},
+  good:{nm:"राम्रो",d:"आर्किटेक्टको डिजाइन, आयातित सामान, मार्बल भुइँ, सोलार गिजर",r:3900,kit:1}
 };
+// The rates are per sq ft of slab. A house of 1,000 sq ft measures about 1,200 when the slab is measured.
+const SLAB=1.2;
 const RATE_NOTE="यो प्रेरकको सुरुको दरबाट निकालिएको अनुमान हो, अन्तिम मूल्य होइन। साइट, सामान, डिजाइन र ठाउँअनुसार खर्च बढ्न सक्छ, पक्का मूल्य कोटेसनमा आउँछ।";
 // share of the total for each stage (rounded from the same published breakdowns)
 const STAGES=[
@@ -149,7 +151,7 @@ function calc(){
   if(S.mode==="size"){
     const l=num(S.len)*k,w=num(S.wid)*k;if(!l||!w)return{need:"लम्बाइ र चौडाइ राखेपछि खर्च यहाँ देखिन्छ।"};
     if(l<8||w<8||l>300||w>300)return{bad:"नाप मिलेन जस्तो छ। "+(S.m?"मिटर":"फिट")+"मा घरको लम्बाइ र चौडाइ फेरि हेर्नुस्।"};
-    const A=l*w*f;return{A,lo:A*RATE[S.lv].r,l,w,f};
+    const A=l*w*f,B=A*SLAB;return{A,B,lo:B*RATE[S.lv].r,l,w,f};
   }
   const v=num(S.bud),b=v>=1e5?v:v*1e5; // 4000000 typed in full also means 40 lakh
   if(!b)return{need:"बजेट राखेपछि कत्रो घर बन्छ यहाँ देखिन्छ।"};
@@ -174,12 +176,12 @@ function render(){
   else if(c.need)h=`<section class="card"><p class="note" style="margin:0">${c.need}</p></section>`;
   else if(c.A){
     h=`<section class="card res" aria-live="polite"><div class="t">अनुमानित खर्च</div><div class="big">${from(c.lo)}</div>
-      <div class="s">जम्मा ${area(c.A)} वर्गफिट, ${L.nm} स्तर, ${rs(L.r)} प्रति वर्गफिट</div></section>
+      <div class="s">${L.nm} स्तर, ${rs(L.r)} प्रति वर्गफिट। घर ${area(c.A)} वर्गफिट, छज्जासहित स्ल्याब नाप्दा करिब ${area(c.B)} वर्गफिट, हिसाब त्यसैको हो।</div></section>
     <section class="card"><h2>कहिले कति पैसा चाहिन्छ</h2>${STAGES.map((s,i)=>`<div class="row"><b>${i===STAGES.length-1&&L.kit?"रङ, किचन र अन्तिम काम":s[0]}</b><span class="a">कम्तीमा रू ${lakh(c.lo*s[1]/100)}</span><span class="bar"><i style="width:${s[1]/30*100}%"></i></span>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("")}</section>`;
   }else{
-    const m=r=>c.b/r;
+    const m=r=>c.b/r/SLAB; // back from slab area to house size
     h=`<section class="card res" aria-live="polite"><div class="t">रू ${lakh(c.b)} मा बढीमा यति ठूलो घर बन्छ</div><div class="big">करिब ${area(m(L.r))} वर्गफिट</div>
-      <div class="s">${L.nm} स्तर, ${c.f} तला, ${rs(L.r)} प्रति वर्गफिट। घर ओगट्ने ठाउँ करिब ${side(m(L.r)/c.f)}।</div></section>
+      <div class="s">${L.nm} स्तर, ${c.f} तला, स्ल्याबको ${rs(L.r)} प्रति वर्गफिट। घर ओगट्ने ठाउँ करिब ${side(m(L.r)/c.f)}।</div></section>
     <section class="card"><h2>अरू स्तरमा</h2>${Object.keys(RATE).filter(k=>k!==S.lv).map(k=>`<div class="row"><b>${RATE[k].nm}</b><span class="a">बढीमा ${area(m(RATE[k].r))} वर्गफिट</span></div>`).join("")}</section>`;
   }
   if(c.A||c.b)h+=`<section class="card"><h2>छुट्टै लाग्न सक्ने खर्च</h2><ul><li>जग्गा र नक्सा पासको दस्तुर</li><li>कम्पाउन्ड वाल, गेट, सेप्टिक ट्यांकी र पानी ट्यांकी</li><li>${L.kit?"फर्निचर र पर्दा":"मोड्युलर किचन, दराज र फर्निचर"}</li><li>VAT, र माटो कमजोर भए थप जग</li></ul>
