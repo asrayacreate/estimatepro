@@ -14,11 +14,11 @@ var css=
   ".epin0.bye{opacity:0;pointer-events:none}.epin0 button{font-family:inherit;cursor:pointer}"+
   ".epin0 .sk{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:2;border:0;background:rgba(255,255,255,.75);color:#17252b;border-radius:999px;padding:9px 18px 7px;min-height:44px;font-size:16px;font-weight:700}"+
   ".epin0 .tr{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.epin0 .tr::-webkit-scrollbar{display:none}"+
-  ".epin0 section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;min-height:0;padding:calc(62px + env(safe-area-inset-top)) 0 0;text-align:center}"+
+  ".epin0 section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:calc(56px + env(safe-area-inset-top)) 0 0;text-align:center}"+
   ".epin0 h2{font-size:clamp(31px,9vw,44px);line-height:1.2;font-weight:800;color:#a63f27;margin:0;padding:0 16px}"+
   ".epin0 p{font-size:clamp(19px,5.2vw,25px);line-height:1.4;font-weight:650;margin:4px 0 0;padding:0 18px}"+
   ".epin0 small{font-size:15px;color:#2b4650;margin-top:2px;padding:0 18px}"+
-  ".epin0 .pic{position:relative;flex:1;min-height:0;width:min(100% - 32px,640px);margin:16px 0 4px;border-radius:20px;overflow:hidden;background:#a9c8e2;box-shadow:0 16px 40px rgba(23,37,43,.26)}"+
+  ".epin0 .pic{position:relative;flex:0 1 auto;min-height:0;aspect-ratio:1/1;width:min(100% - 32px,600px);margin:20px 0 4px;border-radius:20px;overflow:hidden;background:#a9c8e2;box-shadow:0 16px 40px rgba(23,37,43,.26)}"+
   ".epin0 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.epin0 .pic img.on{opacity:1}"+
   ".epin0 .tel{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px}.epin0 .tel a{flex:1;min-width:0;background:#f3a51d;color:#17252b;text-decoration:none;font-size:18px;font-weight:800;border-radius:12px;padding:13px 4px 11px;font-variant-numeric:tabular-nums;white-space:nowrap}"+
   ".epin0 .bt{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(100%,672px);margin:0 auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}"+
