@@ -14,6 +14,7 @@ var PAT={
   b:"vec2 q=uv/vec2(.24,.08);float r=floor(q.y);q.x+=.5*mod(r,2.);vec2 c=floor(q),d=abs(fract(q)-.5);float j=max(smoothstep(.46,.48,d.x),smoothstep(.38,.44,d.y));k=mix(.82+.32*h(c),.62,j);u=fwidth(q.x)+fwidth(q.y);",
   t:"vec2 q=uv/vec2(.24,.26);float r=floor(q.y);q.x+=.5*mod(r,2.);vec2 c=floor(q);k=(.8+.3*h(c))*(.72+.4*fract(q.y));u=fwidth(q.x)+fwidth(q.y);",
   s:"vec2 q=uv/vec2(.6,.6);vec2 c=floor(q),d=abs(fract(q)-.5);float j=max(smoothstep(.485,.492,d.x),smoothstep(.485,.492,d.y));k=mix(.86+.16*h(c)+.16*(h(floor(uv*14.))-.5),1.35,j);u=fwidth(q.x)+fwidth(q.y);",
+  r:"vec2 q=uv/vec2(.42,.13);float r=floor(q.y);q.x=q.x*(.8+.5*h(vec2(r,3.)))+h(vec2(r,7.))*5.;vec2 c=floor(q),d=abs(fract(q)-.5);float j=max(smoothstep(.45,.49,d.x),smoothstep(.40,.47,d.y));k=mix(.62+.62*h(c),.34,j);u=fwidth(q.x)+fwidth(q.y);",
   w:"vec2 q=vec2(uv.x/.13,uv.y/2.4);float r=floor(q.x);float g=h(vec2(r,floor(uv.y/2.4+r*.37)));k=.8+.34*g+.05*sin(uv.x*160.+sin(uv.y*3.+r)*2.);k*=1.-.45*smoothstep(.46,.49,abs(fract(q.x)-.5));u=fwidth(q.x);"};
 function material(col,pat,o){
   var m=new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(col).convertSRGBToLinear(),roughness:.86,metalness:0,flatShading:true,side:THREE.DoubleSide,clipShadows:true},o||{}));
@@ -73,7 +74,7 @@ window.gharView=function(el){
   var ghost,solid={};
   function look(){
     var room=/[012]/.test(view),i=+view,part=ON[view];
-    ghost=ghost||new THREE.MeshBasicMaterial({color:0x5c7480,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide});
+    ghost=ghost||new THREE.MeshBasicMaterial({color:0x5c7480,transparent:true,opacity:.065,depthWrite:false,side:THREE.DoubleSide});
     if(part&&!solid[view])solid[view]=material(part,"");
     R.clippingPlanes=room&&i<z.length?[new THREE.Plane(new THREE.Vector3(0,-1,0),z[i]-.13)]:[];
     house.children.forEach(function(m){var u=m.userData;m.visible=true;m.material=u.mt;m.castShadow=u.p!=="g";
