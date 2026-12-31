@@ -288,6 +288,7 @@ var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",p
 var st=document.createElement("style");st.textContent=
   ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
+  ".eppic img.epgo{transition:transform .85s cubic-bezier(.45,.05,.25,1)}.eppic img.epin-r{transform:translateX(100%)}.eppic img.epin-l{transform:translateX(-100%)}"+
   ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
 document.head.appendChild(st);
@@ -322,6 +323,22 @@ window.epPlay=function(el,o,ks,ms,each,done){
       epPhoto(el,Object.assign({},o,{k:k}));if(each)each(k);t=setTimeout(go,i<ks.length?ms:0);})();
   })();
   return function(){off=true;clearTimeout(t);};
+};
+// finished houses that slide by, one after the other: epSlide(el, [model names], ms). Nothing moves (or is fetched)
+// while the picture isn't on screen, with reduced motion, or when the phone saves data.
+window.epSlide=function(el,ms_,every){
+  var c=navigator.connection;if(still||(c&&c.saveData)||ms_.length<2)return;
+  var i=0;setInterval(function(){
+    if(document.hidden||!el.offsetWidth||el._sl)return;
+    if(el.getBoundingClientRect){var r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;}
+    var old=el.querySelector("img.epin");if(!old)return;
+    var n=(i+1)%ms_.length,im=new Image(),u=src({m:ms_[n],f:2,k:6});el._sl=1;im.alt="";im.decoding="async";im.className="epin epin-r";
+    im.onerror=function(){el._sl=0;i=n;};
+    im.onload=function(){el.appendChild(im);void im.offsetWidth;
+      requestAnimationFrame(function(){im.classList.add("epgo");im.classList.remove("epin-r");old.classList.add("epgo","epin-l");
+        setTimeout(function(){old.remove();im.classList.remove("epgo");el._u=u;el._im=im;i=n;el._sl=0;},950);});};
+    im.src=u;
+  },every||4000);
 };
 })();
 
