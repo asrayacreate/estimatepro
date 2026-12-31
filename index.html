@@ -553,6 +553,7 @@
   .count-field .inwrap{display:flex;align-items:center;background:var(--canvas);border:1.5px solid var(--line);border-radius:11px;overflow:hidden}
   .count-field .inwrap:focus-within{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
   .count-field input{appearance:none;border:none;background:transparent;outline:none;font-family:inherit;font-size:20px;font-weight:600;color:var(--ink);padding:12px 4px 12px 14px;width:100%;font-variant-numeric:tabular-nums;min-width:0}
+  .de-dimu{font-size:10px;color:#5f6b80;text-align:center;margin-top:2px;white-space:nowrap}
   .count-field input::-webkit-outer-spin-button,.count-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .count-field .unit{font-size:12px;font-weight:700;color:var(--ink-soft);padding:0 14px 0 4px}
 
@@ -1226,7 +1227,6 @@
       <div class="themes" id="themeDots"><span class="tl">Theme</span></div>
       <div class="fbtns">
         <button class="fbtn" id="profileBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
-        <button class="fbtn" id="lockBtnTop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Lock</button>
         <button class="fbtn" id="helpBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help</button>
       </div>
     </div>
@@ -1320,7 +1320,7 @@
         <div class="cfield"><label>Site address</label><input id="cSite" placeholder="ठेगाना"></div>
         <div class="cfield"><label>Project name</label><input id="cProject" placeholder="e.g. Mr. Ram Villa"></div>
         <div class="cfield"><label>English date (AD)</label><input type="date" id="cDateAD"></div>
-        <div class="cfield" style="position:relative"><label>Nepali date (BS)</label><div class="npc-trigger"><input id="cDateBS" placeholder="२०ը३-०३-१२" inputmode="text" readonly><button type="button" id="cDateBSbtn" title="पात्रो खोल्नुहोस्"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
+        <div class="cfield" style="position:relative"><label>Nepali date (BS)</label><div class="npc-trigger"><input id="cDateBS" placeholder="२०८३-०३-१२" inputmode="text" readonly><button type="button" id="cDateBSbtn" title="पात्रो खोल्नुहोस्"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
           <div class="npc-pop" id="npCalPop">
             <div class="npc-head">
               <button type="button" class="npc-nav" id="npcPY" title="अघिलो वर्ष">«</button>
@@ -1433,7 +1433,6 @@
         <div class="cfield"><label>Currency</label>
           <span class="chips" id="pfCurrency"><button data-val="Rs">Rs</button><button data-val="रू">रू</button><button data-val="₹">₹</button><button data-val="$">$</button></span>
         </div>
-        <div class="cfield full"><label>PIN lock (4 digits — optional)</label><input id="pfPin" maxlength="4" inputmode="numeric" placeholder="••••"></div>
         <div class="cfield full"><label>Default Project Contract / Agreement Terms</label><textarea id="pfContract" rows="5" placeholder="Payment milestones, validity, scope… (prints at the end of the proposal with dual signature lines)" style="width:100%;border:1px solid var(--line-strong);background:var(--canvas);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:12.5px;color:var(--ink);outline:none;resize:vertical;line-height:1.5"></textarea></div>
       </div>
       <div class="pf-section">
@@ -1473,17 +1472,6 @@
   </div>
 </div>
 
-<!-- ============ lock ============ -->
-<div class="lock" id="lock">
-  <div class="lock-card" id="lockCard">
-    <div class="lock-logo" id="lockLogo"></div>
-    <h2 id="lockName">EstimatePro ERP</h2>
-    <p>Enter PIN to unlock / PIN हाल्नुस्</p>
-    <input id="lockInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
-    <button id="lockBtn">Unlock</button>
-  </div>
-</div>
-
 <!-- ============ trial expired / activation ============ -->
 <div class="lock" id="expLock" style="display:none">
   <div class="lock-card exp-card">
@@ -1520,9 +1508,7 @@
       <h2 id="lgTitle">Welcome 👋</h2>
       <div class="lg-sub" id="lgSub">Set up your access — everything stays on this device.</div>
       <div class="lg-field" id="lgNameField"><label>Your name</label><input id="lgName" autocomplete="name" placeholder="e.g. Ramesh Thapa"></div>
-      <div class="lg-field" id="lgPinField"><label id="lgPinLabel">Create a 4-digit PIN <span class="lg-opt">(optional)</span></label><input id="lgPin" class="lg-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
-      <button class="lg-enter" id="lgEnter"><span id="lgEnterTxt">Create &amp; Enter</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <button type="button" class="lg-alt" id="lgForgot" style="display:none">Forgot PIN?</button>
+      <button class="lg-enter" id="lgEnter"><span id="lgEnterTxt">Enter</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="lg-note" id="lgNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Stored privately on this device — no account needed.</div>
     </div>
   </div>
@@ -1796,7 +1782,11 @@ const MEASURE={
   lin:{dims:[["no","Nos"],["l","Length"]],unit:"r.ft",grp:"len",deduct:false,row:r=>n1(r.no)*g(r.l)},
 };
 
+// each finish / window type has its own rate (starts equal to the base rate until the user sets it)
+const KITCHEN_RATE={Laminate:"kitchen",Acrylic:"kitchenAcr",PU:"kitchenPU"},UPVC_RATE={Sliding:"upvc",Casement:"upvcCas",Fixed:"upvcFix"};
+const RATE_BASE={kitchenAcr:"kitchen",kitchenPU:"kitchen",upvcCas:"upvc",upvcFix:"upvc"};
 //// ===== category catalog (calc receives net quantity Q) =====
+// full:true = the rate is the complete installed rate (material + labour + profit), same as the service list
 const CATS={
   rcc:{nm:"RCC Work",desc:"Slab / Pillar / Beam — volume × reinforcement",grp:"Structure",measure:"vol",rowDef:{no:1,l:12,w:10,h:0.42},
     calc(Q,s,w){const dry=Q*DRYC,[a,b,c]=s.grade.split(":").map(Number),sum=a+b+c;
@@ -1807,10 +1797,11 @@ const CATS={
   brick:{nm:"Brick Work",desc:"Wall masonry — bricks, cement, sand",grp:"Structure",measure:"area",rowDef:{no:1,l:10,h:9},
     calc(Q,s,w){const bs=(s.brickSize||"9,4.5,3").split(",").map(Number),j=0.4;
       const perCft=1728/((bs[0]+j)*(bs[1]+j)*(bs[2]+j));
-      const wall=Q*(s.brickWall/12),bricks=Math.ceil(wall*perCft*w);
-      const mortar=Math.max(0,wall-bricks*(bs[0]*bs[1]*bs[2])/1728),dry=mortar*DRYP,sum=1+s.brickMortar;
-      return{rows:[ro("Bricks",bricks,"pcs","brick",true),ro("Cement",dry/sum/BAG*w,"bags","cement"),ro("Sand",dry*s.brickMortar/sum*w,"cu.ft","sand")],sub:`${fx(Q,0)} sq.ft net · ${s.brickWall}" wall · ${bs[0]}×${bs[1]}×${bs[2]}" brick · ${fx(wall,1)} cu.ft / ${fx(wall/35.3147,2)} m³ · 1:${s.brickMortar}`};}},
-  earth:{nm:"Earthwork Excavation",desc:"Excavation / cutting by volume",grp:"Structure",measure:"vol",rowDef:{no:1,l:10,w:5,h:3},
+      const half=+s.brickWall===4,thk=half?bs[1]:s.brickWall; // "4 in" = half-brick wall, one brick thick
+      const wall=Q*(thk/12),net=half?Q*144/((bs[0]+j)*(bs[2]+j)):wall*perCft,bricks=Math.ceil(net*w);
+      const mortar=Math.max(0,wall-net*(bs[0]*bs[1]*bs[2])/1728),dry=mortar*DRYP,sum=1+s.brickMortar; // mortar from bricks in the wall, not wasted ones
+      return{rows:[ro("Bricks",bricks,"pcs","brick",true),ro("Cement",dry/sum/BAG*w,"bags","cement"),ro("Sand",dry*s.brickMortar/sum*w,"cu.ft","sand")],sub:`${fx(Q,0)} sq.ft net · ${thk}" wall · ${bs[0]}×${bs[1]}×${bs[2]}" brick · ${fx(wall,1)} cu.ft / ${fx(wall/35.3147,2)} m³ · 1:${s.brickMortar}`};}},
+  earth:{nm:"Earthwork Excavation",full:true,desc:"Excavation / cutting by volume",grp:"Structure",measure:"vol",rowDef:{no:1,l:10,w:5,h:3},
     calc(Q,s,w){return{rows:[ro("Excavation",Q,"cu.ft","earth")],sub:`${fx(Q,2)} cu.ft net · excavation`};}},
   rebar:{nm:"Reinforcement / Steel",desc:"Steel rod cutting, bending &amp; binding",grp:"Structure",measure:"count",countLabel:"Steel weight",countUnit:"kg",countStep:"1",countDef:1000,
     calc(Q,s,w){return{rows:[ro("Steel rod",Q,"kg","steel"),ro("Binding wire",Q*0.01,"kg","bindwire")],sub:`${fx(Q,0)} kg · rod + binding wire`};}},
@@ -1824,7 +1815,7 @@ const CATS={
       const blocks=Math.ceil(Q/1.29*w); // 1 block (600×200 face) = 1.29 sq.ft — pcs same for all thickness; volume & rate change
       const volCft=Q*(t/304.8),volM3=volCft/35.3147;
       const adhKg=(Q/10.7639)*5,adhBags=Math.ceil(adhKg/40*w); // 4–6 kg/m², 40kg bag
-      return{rows:[ro("AAC blocks 600×200×"+t+"mm",blocks,"pcs","aacblock",true),ro("Block area",Q,"sq.ft","aac"),ro("Adhesive (40kg)",adhBags,"bags","aacglue",true)],sub:`${fx(Q,0)} sq.ft / ${fx(Q/10.7639,1)} m² net · ${t}mm (${Math.round(t/25.4*10)/10}") wall · ${fx(volCft,1)} cu.ft / ${fx(volM3,2)} m³ · ${fx(adhKg,0)} kg adhesive · rate guide रू${AACR[t]||"—"}/pc`};}},
+      return{rows:[ro("AAC blocks 600×200×"+t+"mm",blocks,"pcs","aac"+t,true),ro("Adhesive (40kg)",adhBags,"bags","aacglue",true)],sub:`${fx(Q,0)} sq.ft / ${fx(Q/10.7639,1)} m² net · ${t}mm (${Math.round(t/25.4*10)/10}") wall · ${fx(volCft,1)} cu.ft / ${fx(volM3,2)} m³ · ${fx(adhKg,0)} kg adhesive · rate guide रू${AACR[t]||"—"}/pc`};}},
   plaster:{nm:"Plaster Work",desc:"Wall / ceiling plaster — cement &amp; sand",grp:"Finishing",measure:"area",rowDef:{no:1,l:10,h:9},
     calc(Q,s,w){const wet=Q*(s.thick/304.8),dry=wet*DRYP,sum=1+s.mortar;
       return{rows:[ro("Cement",dry/sum/BAG*w,"bags","cement"),ro("Sand",dry*s.mortar/sum*w,"cu.ft","sand")],sub:`${fx(Q,0)} sq.ft net · ${s.thick}mm · 1:${s.mortar}`};}},
@@ -1839,27 +1830,27 @@ const CATS={
   roof:{nm:"Roofing / Truss",desc:"CGI sheets + steel truss, purlin, ridge, paint",grp:"Structure",measure:"area",rowDef:{no:1,l:30,h:24},
     calc(Q,s,w){const sheets=Math.ceil(Q*w/s.coverage),steelKg=(s.truss+s.purlin)*Q*w;
       return{rows:[ro("CGI sheets",sheets,"sheets","sheet",true),ro("Truss steel",Q*s.truss*w,"kg","trussRate"),ro("Purlin / angle",Q*s.purlin*w,"kg","purlin"),ro("Ridge cover",Math.ceil(Math.sqrt(Q)*1.15),"r.ft","ridge"),ro("J-hook bolts",sheets*8,"pcs","bolt",true),ro("MS Primer &amp; Enamel",steelKg*0.02,"litre","mspaint")],sub:`${fx(Q,0)} sq.ft net · truss ${s.truss}+purlin ${s.purlin} kg/sqft`};}},
-  upvc:{nm:"UPVC Window/Door",desc:"Frame area — sliding / casement",grp:"Interior",measure:"area",rowDef:{no:2,l:4,h:4},
-    calc(Q,s,w){return{rows:[ro("UPVC area",Q,"sq.ft","upvc"),ro("Approx panels",Math.ceil(Q/15),"units",null,true)],sub:`${fx(Q,0)} sq.ft net · ${s.upvcType}`};}},
-  kitchen:{nm:"Modular Kitchen",desc:"Cabinet run length — base + wall units",grp:"Interior",measure:"lin",rowDef:{no:1,l:14},
-    calc(Q,s,w){return{rows:[ro("Cabinet run",Q,"r.ft","kitchen"),ro("Plywood",Math.ceil(Q*0.9),"sheets","ply",true)],sub:`${fx(Q,1)} r.ft net · ${s.kitchenFin} finish`};}},
-  wardrobe:{nm:"Wardrobe",desc:"Storage face area — ply &amp; laminate",grp:"Interior",measure:"area",rowDef:{no:1,l:8,h:7},
-    calc(Q,s,w){return{rows:[ro("Face area",Q,"sq.ft","wardrobe"),ro("Plywood",Math.ceil(Q/24),"sheets","ply",true)],sub:`${fx(Q,0)} sq.ft net face`};}},
+  upvc:{nm:"UPVC Window/Door",full:true,desc:"Frame area — sliding / casement",grp:"Interior",measure:"area",rowDef:{no:2,l:4,h:4},
+    calc(Q,s,w){return{rows:[ro("UPVC area",Q,"sq.ft",UPVC_RATE[s.upvcType]||"upvc"),ro("Approx panels",Math.ceil(Q/15),"units",null,true)],sub:`${fx(Q,0)} sq.ft net · ${s.upvcType}`};}},
+  kitchen:{nm:"Modular Kitchen",full:true,desc:"Cabinet run length — base + wall units",grp:"Interior",measure:"lin",rowDef:{no:1,l:14},
+    calc(Q,s,w){return{rows:[ro("Cabinet run",Q,"r.ft",KITCHEN_RATE[s.kitchenFin]||"kitchen"),ro("Plywood (included)",Math.ceil(Q*0.9),"sheets",null,true)],sub:`${fx(Q,1)} r.ft net · ${s.kitchenFin} finish`};}},
+  wardrobe:{nm:"Wardrobe",full:true,desc:"Storage face area — ply &amp; laminate",grp:"Interior",measure:"area",rowDef:{no:1,l:8,h:7},
+    calc(Q,s,w){return{rows:[ro("Face area",Q,"sq.ft","wardrobe"),ro("Plywood (included)",Math.ceil(Q/24),"sheets",null,true)],sub:`${fx(Q,0)} sq.ft net face`};}},
   prefab:{nm:"Prefab Panel Work",desc:"EPS / sandwich panel by area",grp:"Interior",measure:"area",rowDef:{no:1,l:10,h:9},
     calc(Q,s,w){return{rows:[ro("Prefab panel",Q,"sq.ft","prefab")],sub:`${fx(Q,0)} sq.ft net · prefab panel`};}},
   parquet:{nm:"Parquet Flooring",desc:"8mm parquet / laminate flooring",grp:"Interior",measure:"area",rowDef:{no:1,l:12,h:10},
     calc(Q,s,w){return{rows:[ro("Parquet 8mm",Q*w,"sq.ft","parquet"),ro("Underlay foam",Q,"sq.ft","underlay")],sub:`${fx(Q,0)} sq.ft net · 8mm parquet`};}},
   skylight:{nm:"Solar Tube / Skylight",desc:"Daylight tube / skylight units",grp:"Interior",measure:"area",rowDef:{no:1,l:4,h:4},
     calc(Q,s,w){return{rows:[ro("Skylight area",Q,"sq.ft","skylight"),ro("Units",Math.ceil(Q/16),"nos",null,true)],sub:`${fx(Q,0)} sq.ft net · skylight`};}},
-  solar:{nm:"Solar PV",desc:"Panels + inverter by system size",grp:"MEP",measure:"count",countLabel:"System size",countUnit:"kW",countStep:"0.5",countDef:3,
+  solar:{nm:"Solar PV",full:true,desc:"Panels + inverter by system size",grp:"MEP",measure:"count",countLabel:"System size",countUnit:"kW",countStep:"0.5",countDef:3,
     calc(Q,s,w){const panels=Math.ceil(Q*1000/s.panelW);
       return{rows:[ro("Capacity",Q*1000,"watt","solar"),ro("Panels",panels,`@${s.panelW}W`,null,true),ro("Inverter",Math.ceil(Q),"kW",null,true)],sub:`${fx(Q,1)} kW · ${panels}× ${s.panelW}W panel`};}},
   solarwh:{nm:"Solar Water Heater",desc:"Tube-type heater — priced per tube by system size",grp:"MEP",measure:"count",countLabel:"No. of tubes",countUnit:"tube",countStep:"1",countDef:24,
     calc(Q,s,w){const tubes=Math.round(Q),per=whRate(tubes),sets=Math.max(1,Math.round(tubes/(s.whTubes||24)));
       return{rows:[{n:"Solar tubes",val:tubes,u:"tube",int:true,rate:per,rateU:"tube",grp:null,rateKey:null,cost:tubes*per},{n:"System set",val:sets,u:`${s.whTubes||24}-tube`,int:true,rate:0,rateU:null,grp:null,rateKey:null,cost:0}],sub:`${tubes} tubes · ${profile.currency} ${per}/tube`};}},
-  elec:{nm:"Electrical",desc:"Concealed wiring by point count",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:30,
+  elec:{nm:"Electrical",full:true,desc:"Concealed wiring by point count",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:30,
     calc(Q,s,w){return{rows:[ro("Points",Q,"pts","elec",true),ro("Wire",Q*15,"metre",null)],sub:`${fx(Q,0)} points · ${fx(Q*15,0)}m wire`};}},
-  plumb:{nm:"Plumbing",desc:"Water + drain points, CPVC/PPR",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:14,
+  plumb:{nm:"Plumbing",full:true,desc:"Water + drain points, CPVC/PPR",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:14,
     calc(Q,s,w){return{rows:[ro("Points",Q,"pts","plumb",true),ro("Pipe",Q*6,"metre",null)],sub:`${fx(Q,0)} points · ${fx(Q*6,0)}m pipe`};}},
 };
 const GROUPS=["Structure","Finishing","Interior","MEP","Custom"];
@@ -1871,12 +1862,12 @@ const RATEMETA={
   paint:{label:"Paint",fixed:"L"},primer:{label:"Primer",fixed:"L"},putty:{label:"Putty",fixed:"kg"},
   gypsum:{label:"Gypsum board",grp:"area"},channel:{label:"GI framing",grp:"len"},sheet:{label:"CGI sheet",fixed:"pc"},
   trussRate:{label:"Truss steel",fixed:"kg"},purlin:{label:"Purlin",fixed:"kg"},ridge:{label:"Ridge",grp:"len"},
-  bolt:{label:"J-bolt",fixed:"pc"},upvc:{label:"UPVC",grp:"area"},kitchen:{label:"Kitchen",grp:"len"},
+  bolt:{label:"J-bolt",fixed:"pc"},upvc:{label:"UPVC — Sliding",grp:"area"},upvcCas:{label:"UPVC — Casement",grp:"area"},upvcFix:{label:"UPVC — Fixed",grp:"area"},kitchen:{label:"Kitchen — Laminate",grp:"len"},kitchenAcr:{label:"Kitchen — Acrylic",grp:"len"},kitchenPU:{label:"Kitchen — PU",grp:"len"},
   mspaint:{label:"MS Primer &amp; Enamel",fixed:"L"},
-  wardrobe:{label:"Wardrobe",grp:"area"},ply:{label:"Plywood",fixed:"sheet"},solar:{label:"Solar",fixed:"watt"},
+  wardrobe:{label:"Wardrobe",grp:"area"},solar:{label:"Solar",fixed:"watt"},
   elec:{label:"Elec point",fixed:"pt"},plumb:{label:"Plumb point",fixed:"pt"},
   earth:{label:"Excavation",grp:"vol"},bindwire:{label:"Binding wire",fixed:"kg"},formwork:{label:"Shuttering",grp:"area"},
-  dpc:{label:"DPC",grp:"area"},aac:{label:"AAC block work",grp:"area"},aacblock:{label:"AAC block",fixed:"pc"},aacglue:{label:"AAC adhesive",fixed:"bag"},
+  dpc:{label:"DPC",grp:"area"},aac75:{label:"AAC block 75mm (3\")",fixed:"pc"},aac100:{label:"AAC block 100mm (4\")",fixed:"pc"},aac125:{label:"AAC block 125mm (5\")",fixed:"pc"},aac150:{label:"AAC block 150mm (6\")",fixed:"pc"},aac175:{label:"AAC block 175mm (7\")",fixed:"pc"},aac200:{label:"AAC block 200mm (8\")",fixed:"pc"},aac230:{label:"AAC block 230mm (9\")",fixed:"pc"},aacglue:{label:"AAC adhesive",fixed:"bag"},
   prefab:{label:"Prefab panel",grp:"area"},parquet:{label:"Parquet 8mm",grp:"area"},underlay:{label:"Underlay foam",grp:"area"},skylight:{label:"Skylight",grp:"area"},
 };
 // material row; cost auto-converts when rate's unit differs from the imperial base qty
@@ -1892,7 +1883,7 @@ function ro(n,val,u,key,int){
 }
 function gradeName(x){return({"1:2:4":"15","1:1.5:3":"20","1:1:2":"25"})[x]||"";}
 function whRate(tubes){if(tubes<=20)return 2500;if(tubes<=24)return 3000;return 3500;}
-function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aacblock","aac","aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:["upvc"],kitchen:["kitchen","ply"],wardrobe:["wardrobe","ply"],solar:["solar"],elec:["elec"],plumb:["plumb"]})[c]||[];}
+function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aac"+(state.settings.aacSize||100),"aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:[UPVC_RATE[state.settings.upvcType]||"upvc"],kitchen:[KITCHEN_RATE[state.settings.kitchenFin]||"kitchen"],wardrobe:["wardrobe"],solar:["solar"],elec:["elec"],plumb:["plumb"]})[c]||[];}
 // BOQ material/labour line — qty shown in the rate's unit so qty × rate = amount exactly
 function boqMat(r){
   if(r.lab){const u=r.u||"day",lbl=laborUnitLabel(u);return{qty:fx(r.val,2)+" "+lbl,rate:r.rate?money(r.rate)+" /"+(u==="day"?"day":lbl):"—",amt:r.cost>0?money(r.cost):"—"};}
@@ -1918,7 +1909,7 @@ const DEFAULT_PROFILE={
   phone:"",phone2:"",email:"info@yourcompany.com",initials:"YC",logoImg:"",currency:"रू",pin:"",theme:"prerak",
   license:{plan:"Pro",validUntil:"Lifetime",key:""},
   contract:"1. This agreement is valid for 15 days from the date of proposal.\n2. Payment milestones: 40% advance to commence work, 40% on completion of structure/mid-stage, 20% on final handover.\n3. Scope covers only the items listed in the BOQ/schedule above; any additional work will be quoted separately.\n4. Material rates may vary with market conditions; major variations will be communicated in advance.\n5. Project timeline will be mutually agreed in writing before commencement.\n6. Any dispute shall be settled amicably as per prevailing local laws.",
-  rates:{cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},upvc:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},ply:{v:2600,u:"sheet"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac:{v:62,u:"sft"},aacblock:{v:78,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
+  rates:{cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},upvc:{v:950,u:"sft"},upvcCas:{v:950,u:"sft"},upvcFix:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},kitchenAcr:{v:1850,u:"rft"},kitchenPU:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac75:{v:120,u:"pc"},aac100:{v:145,u:"pc"},aac125:{v:170,u:"pc"},aac150:{v:200,u:"pc"},aac175:{v:232,u:"pc"},aac200:{v:265,u:"pc"},aac230:{v:305,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
   labor:{mason:{v:1200,u:"day"},helper:{v:800,u:"day"},carpenter:{v:1400,u:"day"},fabricator:{v:25,u:"kg"},fitter:{v:1300,u:"day"},tiler:{v:1300,u:"day"},painter:{v:1100,u:"day"},electrician:{v:1300,u:"day"},plumber:{v:1300,u:"day"}},
 };
 function normLabor(lab){const out={};for(const k in DEFAULT_PROFILE.labor){const dv=DEFAULT_PROFILE.labor[k];let cur=lab&&lab[k];if(cur==null)out[k]={v:dv.v,u:dv.u};else if(typeof cur==="number")out[k]={v:cur,u:"day"};else out[k]={v:cur.v!=null?cur.v:dv.v,u:cur.u||dv.u};}return out;}
@@ -1929,6 +1920,10 @@ function normalizeRates(rates){const out={};rates=rates||{};
     if(typeof cur==="number")out[k]={v:cur,u:(DEFAULT_PROFILE.rates[k]?defRateUnit(k):"")};
     else if(cur&&typeof cur==="object")out[k]={v:(cur.v!=null?cur.v:0),u:cur.u||""};
   }
+  // new finish/type rates start from the user's own base rate
+  for(const k in RATE_BASE){const b=rates[RATE_BASE[k]];if(out[k]==null){const src=b!=null?out[RATE_BASE[k]]:DEFAULT_PROFILE.rates[RATE_BASE[k]];out[k]={v:src.v,u:src.u||DEFAULT_PROFILE.rates[RATE_BASE[k]].u};}}
+  // a block rate the user had changed earlier belongs to the 100mm block
+  if(out.aac100==null&&out.aacblock&&out.aacblock.v>0&&out.aacblock.v!==78)out.aac100={v:out.aacblock.v,u:"pc"};
   // ensure all default rates exist
   for(const k in DEFAULT_PROFILE.rates){const dv=DEFAULT_PROFILE.rates[k];if(out[k]==null)out[k]={v:dv.v,u:dv.u};else if(!out[k].u)out[k].u=dv.u;}
   return out;}
@@ -2236,7 +2231,7 @@ function renderMethod(){
   const s=state.settings,cat=state.cat;methodEl.innerHTML="";let any=true;
   if(cat==="rcc"){methodEl.appendChild(mChips("Grade",[["1:2:4","M15"],["1:1.5:3","M20"],["1:1:2","M25"]],()=>s.grade,v=>s.grade=v));methodEl.appendChild(mSlider("Steel rod",()=>s.steel,v=>s.steel=v,40,160,5," kg/m³"));}
   else if(cat==="pcc")methodEl.appendChild(mChips("Grade",[["1:4:8","M7.5"],["1:3:6","M10"],["1:2:4","M15"]],()=>s.pccGrade,v=>s.pccGrade=v));
-  else if(cat==="brick"){methodEl.appendChild(mChips("Wall",[[4,'4 in'],[9,'9 in']],()=>s.brickWall,v=>s.brickWall=v));methodEl.appendChild(mChips("Brick size",[["9,4.5,3",'9×4.5×3"'],["9.5,4.5,2.75",'9.5×4.5×2.75"'],["9.45,4.53,2.24",'240×115×57mm']],()=>s.brickSize||"9,4.5,3",v=>s.brickSize=v));methodEl.appendChild(mChips("Mortar",[[4,"1:4"],[6,"1:6"]],()=>s.brickMortar,v=>s.brickMortar=v));}
+  else if(cat==="brick"){methodEl.appendChild(mChips("Wall",[[4,'4.5 in (half brick)'],[9,'9 in']],()=>s.brickWall,v=>s.brickWall=v));methodEl.appendChild(mChips("Brick size",[["9,4.5,3",'9×4.5×3"'],["9.5,4.5,2.75",'9.5×4.5×2.75"'],["9.45,4.53,2.24",'240×115×57mm']],()=>s.brickSize||"9,4.5,3",v=>s.brickSize=v));methodEl.appendChild(mChips("Mortar",[[4,"1:4"],[6,"1:6"]],()=>s.brickMortar,v=>s.brickMortar=v));}
   else if(cat==="plaster"){methodEl.appendChild(mChips("Thickness",[[12,"12mm"],[15,"15mm"],[20,"20mm"]],()=>s.thick,v=>s.thick=v));methodEl.appendChild(mChips("Mortar",[[3,"1:3"],[4,"1:4"],[6,"1:6"]],()=>s.mortar,v=>s.mortar=v));}
   else if(cat==="tile"){/* size via piece configurator */}
   else if(cat==="paint"){methodEl.appendChild(mChips("Coats",[[1,"1"],[2,"2"],[3,"3"]],()=>s.coats,v=>s.coats=v));methodEl.appendChild(mSlider("Coverage",()=>s.cover,v=>s.cover=v,80,180,5," sqft/L"));}
@@ -2283,9 +2278,9 @@ function analyze(cat){
   const c=CATS[cat],s=state.settings,Q=netQty(cat),w=1+s.wastage/100;
   const est=c.calc(Q,s,w);
   const materials=est.rows.map(r=>{const ov=getOverride(cat,"m:"+r.n);return Object.assign({},r,{kind:"mat",amount:ov!=null?+ov:r.cost,over:ov!=null});});
-  const labor=(LABORDEF[cat]||[]).map(([role,out])=>{const lr=(profile.labor&&profile.labor[role])||{v:0,u:"day"};const qty=laborQty(cat,out,lr.u),base=qty*lr.v,ov=getOverride(cat,"l:"+role);return{kind:"lab",role,n:WAGEROLE[role],val:qty,u:lr.u,int:false,rate:lr.v,rateU:lr.u,amount:ov!=null?+ov:base,over:ov!=null,out};});
+  const labor=(c.full?[]:(LABORDEF[cat]||[])).map(([role,out])=>{const lr=(profile.labor&&profile.labor[role])||{v:0,u:"day"};const qty=laborQty(cat,out,lr.u),base=qty*lr.v,ov=getOverride(cat,"l:"+role);return{kind:"lab",role,n:WAGEROLE[role],val:qty,u:lr.u,int:false,rate:lr.v,rateU:lr.u,amount:ov!=null?+ov:base,over:ov!=null,out};});
   const matTotal=materials.reduce((a,r)=>a+r.amount,0),labTotal=labor.reduce((a,r)=>a+r.amount,0),prime=matTotal+labTotal;
-  const tp=prime*(s.tp||0)/100,profit=(prime+tp)*(s.profit||0)/100,total=prime+tp+profit;
+  const tp=c.full?0:prime*(s.tp||0)/100,profit=c.full?0:(prime+tp)*(s.profit||0)/100,total=prime+tp+profit;
   return{cat:c.nm,catKey:cat,Q,materials,labor,matTotal,labTotal,tp,profit,total,sub:est.sub};
 }
 function currentEstimate(){const a=analyze(state.cat);return{cat:a.cat,catKey:a.catKey,qty:a.Q,cost:a.total,sub:a.sub,analysis:a,rows:a.materials.concat(a.labor)};}
@@ -2318,11 +2313,14 @@ function renderResults(){
   if(gp){eNetEl.innerHTML=`· Net ${fx(convQty(a.Q,gp),2)} <span class="net-toggle">${GROUP_UNITS[gp].map(([code,label],i)=>`<button data-u="${i?'met':'imp'}" aria-pressed="${(state.settings.units[gp]==='met')===(i===1)}">${label}</button>`).join("")}</span>`;
     eNetEl.querySelectorAll(".net-toggle button").forEach(b=>b.addEventListener("click",()=>{state.settings.units[gp]=b.dataset.u;save();renderResults();renderMB();}));
   }else eNetEl.textContent="· "+fx(a.Q,2)+" "+CATS[cat].countUnit;
-  let html=`<div class="analysis">`+secHtml("Material",a.materials);
+  let html=`<div class="analysis">`+secHtml(CATS[cat].full?"Complete rate":"Material",a.materials);
   if(a.labor.length)html+=secHtml("Labour",a.labor);
+  if(CATS[cat].full)html+=`<div class="an-foot sub"><span>पूरा दर: सामान, ज्याला र नाफा यसैमा (complete rate)</span><span></span></div>`;
+  else{
   html+=`<div class="an-foot sub"><span>Material + Labour (prime cost)</span><span id="subVal">${money(a.matTotal+a.labTotal)}</span></div>`;
   html+=`<div class="an-foot"><span class="pctl">Tools &amp; Plant <input type="number" id="tpIn" min="0" step="0.5" value="${state.settings.tp}">%</span><span id="tpVal">${money(a.tp)}</span></div>`;
   html+=`<div class="an-foot"><span class="pctl">Overhead &amp; Profit <input type="number" id="prIn" min="0" step="1" value="${state.settings.profit}">%</span><span id="prVal">${money(a.profit)}</span></div>`;
+  }
   html+=`<div class="an-foot grand"><span>Rate analysis total</span><span id="grandVal">${money(a.total)}</span></div></div>`;
   analysisEl.innerHTML=html;bindAnalysis(cat);
 }
@@ -2334,8 +2332,8 @@ function patchTotals(cat){
   outEl.textContent=a.total>0?money(a.total):"—";
 }
 function bindAnalysis(cat){
-  analysisEl.querySelectorAll(".mrate").forEach(i=>i.addEventListener("input",e=>{profile.rates[e.target.dataset.rk].v=parseFloat(e.target.value)||0;saveProfile();patchTotals(cat);}));
-  analysisEl.querySelectorAll(".msel").forEach(s=>s.addEventListener("change",e=>{profile.rates[e.target.dataset.rk].u=e.target.value;saveProfile();patchTotals(cat);}));
+  analysisEl.querySelectorAll(".mrate").forEach(i=>i.addEventListener("input",e=>{profile.rates[e.target.dataset.rk].v=parseFloat(e.target.value)||0;saveProfile();rateToLib(e.target.dataset.rk);patchTotals(cat);}));
+  analysisEl.querySelectorAll(".msel").forEach(s=>s.addEventListener("change",e=>{profile.rates[e.target.dataset.rk].u=e.target.value;saveProfile();rateToLib(e.target.dataset.rk);patchTotals(cat);}));
   analysisEl.querySelectorAll(".lwage").forEach(i=>i.addEventListener("input",e=>{const role=e.target.dataset.role;if(!profile.labor)profile.labor={};if(typeof profile.labor[role]!=="object")profile.labor[role]={v:0,u:"day"};profile.labor[role].v=parseFloat(e.target.value)||0;saveProfile();patchTotals(cat);}));
   analysisEl.querySelectorAll(".lunit").forEach(s=>s.addEventListener("change",e=>{const role=e.target.dataset.role;if(typeof profile.labor[role]!=="object")profile.labor[role]={v:0,u:"day"};profile.labor[role].u=e.target.value;saveProfile();renderResults();}));
   analysisEl.querySelectorAll(".amtin").forEach(i=>i.addEventListener("input",e=>{setOverride(cat,e.target.dataset.ov,e.target.value===""?null:(parseFloat(e.target.value)||0));patchTotals(cat);}));
@@ -2360,18 +2358,19 @@ function renderPiece(){
 //// ===== Nepali date (Bikram Sambat) converter =====
 // Anchor: BS 2083-01-01 = AD 2026-04-14 (verified). Covers BS 2080–2090.
 const BS_ANCHOR_AD=Date.UTC(2026,3,14),BS_ANCHOR_Y=2083;
+// 2080–2083 checked against the published patro (Poush 2083 has 30 days); later years are projected, re-check when each patro is out.
 const BS_MONTHS={
   2080:[31,32,31,32,31,30,30,30,29,29,30,30],
-  2081:[31,31,32,32,31,30,30,30,29,30,30,30],
-  2082:[30,32,31,32,31,30,30,30,29,30,30,30],
-  2083:[31,31,32,31,31,30,30,30,29,30,30,30],
+  2081:[31,32,31,32,31,30,30,30,29,30,29,31],
+  2082:[31,31,32,31,31,31,30,29,30,29,30,30],
+  2083:[31,31,32,31,31,31,30,29,30,29,30,30],
   2084:[31,31,32,31,31,30,30,30,29,30,30,30],
   2085:[31,32,31,32,30,31,30,30,29,30,30,30],
-  2086:[31,31,32,31,31,31,30,30,29,30,30,29],
+  2086:[30,32,31,32,31,30,30,30,29,30,30,30],
   2087:[31,31,32,31,31,31,30,30,29,30,30,30],
   2088:[30,31,32,32,30,31,30,30,29,30,30,30],
-  2089:[30,31,32,32,31,30,30,30,29,30,30,30],
-  2090:[31,31,32,31,32,30,30,30,29,30,30,30]
+  2089:[30,32,31,32,31,30,30,30,29,30,30,30],
+  2090:[30,32,31,32,31,30,30,30,29,30,30,30]
 };
 const NEP_MONTHS=["वैशाख","जेठ","असार","साउन","भदौ","असोज","कार्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
 function toNep(s){return String(s).replace(/[0-9]/g,d=>"०१२३४५६७८९"[+d]);}
@@ -2463,15 +2462,7 @@ function amountInWords(n){
 //// ===== Nepali amount in words (अक्षरेपी) =====
 function amountInWordsNep(n){
   n=Math.round(n||0);if(n<=0)return"";
-  const a=["","एक","दुई","तीन","चार","पाँच","छ","सात","आठ","नौ","दस","एग्हार","बाह्र","तेह्र","चौध","पन्ध्र","सोह्र","सत्र","अठार","उनन्नाइस",
-    "बिस","एकाइस","बाइस","तेइस","चौबिस","पच्चिस","छब्बिस","सत्ताइस","अठ्ठाइस","उनतिस",
-    "तिस","एकतिस","बत्तिस","तेत्तिस","चौंतिस","पैंतिस","छत्तिस","सैंतिस","अठतिस","उनचालिस",
-    "चालिस","एकचालिस","बयालिस","तेत्तालिस","चवालिस","पैंतालिस","छयालिस","सत्तालिस","अठकतालिस","उनान्चास",
-    "पचास","एकावन","बावन","तिरपन","चौवन","पच्चावन","छप्पन","सत्तावन","अठ्ठावन","उनसाठी",
-    "साठी","एकसठ्ठी","बासठ्ठी","त्रिसठ्ठी","चौंसठ्ठी","पैंसठ्ठी","छयसठ्ठी","सरसठ्ठी","अठसठ्ठी","उनहत्तर",
-    "सत्तर","एकहत्तर","बहत्तर","तिहत्तर","चौहत्तर","पचहत्तर","छहत्तर","सत्हत्तर","अठहत्तर","उनासी",
-    "असी","एकासी","बयासी","तिरासी","चरासी","पचासी","छयासी","सतासी","अठासी","उनान्नवे",
-    "नब्बे","एकान्नवे","बिरान्नवे","तिरान्नवे","चौरान्नवे","पचान्नवे","छयान्नवे","सतान्नवे","अठान्नवे","उनान्नसय"];
+  const a=["","एक","दुई","तीन","चार","पाँच","छ","सात","आठ","नौ","दस","एघार","बाह्र","तेह्र","चौध","पन्ध्र","सोह्र","सत्र","अठार","उन्नाइस","बीस","एक्काइस","बाइस","तेइस","चौबीस","पच्चीस","छब्बीस","सत्ताइस","अट्ठाइस","उनन्तीस","तीस","एकतीस","बत्तीस","तेत्तीस","चौँतीस","पैँतीस","छत्तीस","सैँतीस","अठतीस","उनन्चालीस","चालीस","एकचालीस","बयालीस","त्रिचालीस","चवालीस","पैँतालीस","छयालीस","सतचालीस","अठचालीस","उनन्चास","पचास","एकाउन्न","बाउन्न","त्रिपन्न","चउन्न","पचपन्न","छपन्न","सन्ताउन्न","अन्ठाउन्न","उनन्साठी","साठी","एकसट्ठी","बासट्ठी","त्रिसट्ठी","चौंसट्ठी","पैंसट्ठी","छयसट्ठी","सतसट्ठी","अठसट्ठी","उनन्सत्तरी","सत्तरी","एकहत्तर","बहत्तर","त्रिहत्तर","चौहत्तर","पचहत्तर","छयहत्तर","सतहत्तर","अठहत्तर","उनासी","असी","एकासी","बयासी","त्रियासी","चौरासी","पचासी","छयासी","सतासी","अठासी","उनान्नब्बे","नब्बे","एकान्नब्बे","बयान्नब्बे","त्रियान्नब्बे","चौरान्नब्बे","पन्चान्नब्बे","छयान्नब्बे","सन्तान्नब्बे","अन्ठान्नब्बे","उनान्सय"];
   function seg(x){return a[x]||"";}
   let out="",cr=Math.floor(n/10000000);n%=10000000;let la=Math.floor(n/100000);n%=100000;let th=Math.floor(n/1000);n%=1000;let hu=Math.floor(n/100);n%=100;let rest=n;
   if(cr)out+=(cr>99?amountInWordsNep(cr).replace(/^अक्षरेपी: /,"").replace(/ मात्रै।$/,""):seg(cr))+" करोड ";
@@ -2567,6 +2558,12 @@ function seedServiceLib(){const out=[];SERVICES.forEach(([grp,items])=>items.for
   return out;}
 if(!Array.isArray(SERVICE_LIB)||!SERVICE_LIB.length){SERVICE_LIB=seedServiceLib();localStorage.setItem("prerak-services",JSON.stringify(SERVICE_LIB));}
 function saveServiceLib(){localStorage.setItem("prerak-services",JSON.stringify(SERVICE_LIB));}
+// the same work appears as a category and in the service list: changing one price changes the other
+const LINKED_RATE={earth:["Earthwork Excavation","Cft"],upvc:["UPVC Window (Sliding)","Sft"],kitchen:["Modular Kitchen","Rft"],wardrobe:["Wardrobe","Sft"],solar:["Solar PV System","Watt"],elec:["Electrical Point Wiring","Pcs"],plumb:["Plumbing Point","Pcs"]};
+function rateToLib(k){const L=LINKED_RATE[k],r=profile&&profile.rates[k];if(!L||!r)return;const it=SERVICE_LIB.find(x=>x.name===L[0]&&x.unit===L[1]);if(!it)return;
+  const g=RATEMETA[k].grp,v=Math.round((g?convertRate(r.v,r.u,IMP[g],g):r.v)*100)/100;if(it.rate!==v){it.rate=v;saveServiceLib();initBuilder();}}
+function libToRate(it){const k=Object.keys(LINKED_RATE).find(x=>LINKED_RATE[x][0]===it.name&&LINKED_RATE[x][1]===it.unit);if(!k||!profile.rates[k])return;
+  const g=RATEMETA[k].grp,r=profile.rates[k];r.v=g?convertRate(it.rate,IMP[g],r.u,g):it.rate;saveProfile();renderResults();}
 function libGroupsOrdered(){const groups={},order=[];SERVICE_LIB.forEach(s=>{const g=s.grp||"Other";if(!groups[g]){groups[g]=[];order.push(g);}groups[g].push(s);});
   order.sort((a,b)=>(a==="My Saved Works"?-1:0)-(b==="My Saved Works"?-1:0));return{groups,order};}
 function initBuilder(){
@@ -2664,12 +2661,12 @@ function renderQuote(){
   const t=totalsCalc();
   totalsEl.innerHTML=`
     <div class="tline"><span>Subtotal (${q.items.length} items)</span><span>${money(t.sub)}</span></div>
-    <div class="tline"><span class="adj">Discount <input id="discIn" type="number" min="0" max="100" value="${q.discount}">%</span><span>− ${money(t.disc)}</span></div>
+    <div class="tline"><span class="adj">Discount <input id="discIn" type="number" min="0" max="100" step="any" placeholder="0" value="${q.discount||""}">%</span><span>− ${money(t.disc)}</span></div>
     <div class="tline"><span class="adj">VAT 13% <button class="tog" id="vatTog" aria-pressed="${q.vat}"></button></span><span>${money(t.vat)}</span></div>
     <div class="tline grand"><span>Grand Total</span><span>${money(t.grand)}</span></div>
     <div class="amt-words" id="amtWords">${t.grand>0?"<b>In words:</b> "+amountInWords(t.grand):""}</div>
     <div class="amt-words amt-words-np" id="amtWordsNp">${t.grand>0?amountInWordsNep(t.grand):""}</div>`;
-  document.getElementById("discIn").addEventListener("input",e=>{state.quote.discount=Math.max(0,Math.min(100,parseFloat(e.target.value)||0));save();renderQuote();});
+  document.getElementById("discIn").addEventListener("input",e=>{state.quote.discount=Math.max(0,Math.min(100,parseFloat(e.target.value)||0));save();updateTotalsOnly();});
   document.getElementById("vatTog").addEventListener("click",()=>{state.quote.vat=!state.quote.vat;save();renderQuote();});
   const tcEl=document.getElementById("tcArea");if(tcEl)tcEl.addEventListener("input",e=>{state.quote.terms=e.target.value;save();});
   renderMargin();
@@ -3019,8 +3016,7 @@ function openProfile(setup){
   pfSetup=!!setup;const p=profile||DEFAULT_PROFILE;pfLogoTmp=p.logoImg||"";pfSigTmp=p.signImg||"";pfStampTmp=p.stampImg||"";
   document.getElementById("pfTitle").textContent=setup?"Welcome to EstimatePro ERP — set up your company":"Company Profile";
   document.getElementById("pfSubtitle").textContent=setup?"First time: add your company name, logo & rates. You can change these anytime.":"Company details shown on every quotation & BOQ.";
-  document.getElementById("pfCompany").value=p.company;document.getElementById("pfTagline").value=p.tagline;document.getElementById("pfAddress").value=p.address;document.getElementById("pfWebsite").value=p.website;document.getElementById("pfPhone").value=p.phone;document.getElementById("pfPhone2").value=p.phone2;document.getElementById("pfEmail").value=p.email||"";document.getElementById("pfInitials").value=p.initials;document.getElementById("pfPin").value="";
-  {const pp=document.getElementById("pfPin");if(pp)pp.placeholder=p.pin?"•••• (PIN set — leave blank to keep)":"••••";}
+  document.getElementById("pfCompany").value=p.company;document.getElementById("pfTagline").value=p.tagline;document.getElementById("pfAddress").value=p.address;document.getElementById("pfWebsite").value=p.website;document.getElementById("pfPhone").value=p.phone;document.getElementById("pfPhone2").value=p.phone2;document.getElementById("pfEmail").value=p.email||"";document.getElementById("pfInitials").value=p.initials;
   const lic=p.license||DEFAULT_PROFILE.license;document.getElementById("licPlan").textContent=isPro()?"PRO (Lifetime)":"Trial";document.getElementById("licValid").textContent=isPro()?"Lifetime":(daysLeft()+" days left");document.getElementById("licKey").value=isPro()?LIC.key:"";
   document.querySelectorAll("#pfCurrency button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.val===p.currency));
   const pc=document.getElementById("pfContract");if(pc)pc.value=(p.contract!=null?p.contract:DEFAULT_CONTRACT);
@@ -3068,7 +3064,7 @@ document.getElementById("pfSave").addEventListener("click",()=>{
     email:document.getElementById("pfEmail").value.trim(),
     initials:(document.getElementById("pfInitials").value.trim()||"PRK").toUpperCase(),
     logoImg:pfLogoTmp,signImg:pfSigTmp,stampImg:pfStampTmp,currency:cur?cur.dataset.val:"रू",
-    pin:(function(){var v=document.getElementById("pfPin").value.replace(/\D/g,"");if(!v)return (profile&&profile.pin)||"";return _pinSet(v);})(),
+    pin:"",
     contract:document.getElementById("pfContract")?document.getElementById("pfContract").value:(profile&&profile.contract),
   });
   if(!profile.rates)profile.rates=JSON.parse(JSON.stringify(DEFAULT_PROFILE.rates));
@@ -3076,28 +3072,6 @@ document.getElementById("pfSave").addEventListener("click",()=>{
   if(saveProfile()){applyProfile();renderNav();renderResults();renderQuote();
     pfOverlay.classList.remove("open");toast("Profile saved ✓");}
 });
-
-//// ===== lock (smooth) =====
-const lock=document.getElementById("lock"),lockInput=document.getElementById("lockInput");
-function showLock(){
-  document.getElementById("lockName").textContent=profile.company;
-  document.getElementById("lockLogo").innerHTML=profile.logoImg?`<img src="${profile.logoImg}">`:esc(profile.initials||"PRK");
-  const noPin=!profile.pin;
-  document.querySelector(".lock-card p").textContent=noPin?"Tap to unlock — कुनै PIN सेट छैन":"Enter PIN to unlock / PIN हाल्नुस्";
-  lockInput.style.display=noPin?"none":"";
-  document.getElementById("lockBtn").textContent=noPin?"Unlock":"Unlock";
-  lock.classList.add("show");
-  if(!noPin)setTimeout(()=>lockInput.focus(),350);
-}
-function doUnlock(){lock.classList.remove("show");lockInput.value="";sessionStorage.setItem("prerak-unlk","1");}
-function tryUnlock(){
-  if(!profile.pin){doUnlock();return;}
-  if(_pinMatch(lockInput.value,profile.pin)){if(profile.pin.indexOf("h1:")!==0){profile.pin=_pinSet(lockInput.value);saveProfile();}doUnlock();}
-  else{const c=document.getElementById("lockCard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");lockInput.value="";}
-}
-document.getElementById("lockBtn").addEventListener("click",tryUnlock);
-lockInput.addEventListener("keydown",e=>{if(e.key==="Enter")tryUnlock();});
-document.getElementById("lockBtnTop").addEventListener("click",()=>{sessionStorage.removeItem("prerak-unlk");showGate();});
 
 //// ===== toast =====
 let toastT;const toastEl=document.getElementById("toast");
@@ -3113,7 +3087,7 @@ function clSaveLS(){localStorage.setItem("prerak-clients",JSON.stringify(CLIENTS
 function setActive(id){activeProjectId=id;if(id)localStorage.setItem("prerak-active",id);else localStorage.removeItem("prerak-active");}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function boqGrand(boq){if(!boq||!boq.items)return 0;const sub=boq.items.reduce((s,it)=>s+(it.amount||0),0),disc=sub*(boq.discount||0)/100,after=sub-disc,vat=boq.vat?after*0.13:0;return after+vat;}
-function snapshotBOQ(){return JSON.parse(JSON.stringify({items:state.quote.items,discount:state.quote.discount,vat:state.quote.vat,view:state.quote.view,client:state.quote.client,phone:state.quote.phone,site:state.quote.site}));}
+function snapshotBOQ(){return JSON.parse(JSON.stringify({items:state.quote.items,discount:state.quote.discount,vat:state.quote.vat,view:state.quote.view,client:state.quote.client,phone:state.quote.phone,site:state.quote.site,project:state.quote.project,terms:state.quote.terms,docType:state.quote.docType,dateAD:state.quote.dateAD,dateBS:state.quote.dateBS,datePrint:state.quote.datePrint,ffe:!!state.quote.ffe,contract:state.quote.contract}));}
 
 const projOverlay=document.getElementById("projOverlay"),cliOverlay=document.getElementById("cliOverlay"),tplOverlay=document.getElementById("tplOverlay");
 function openProjects(){renderProjects();projOverlay.classList.add("open");}
@@ -3220,7 +3194,7 @@ function renderMaterials(){
     const row=document.createElement("div");row.className="mat-row";
     const unitCtl=meta.grp?`<select class="unit-sel">`+GROUP_UNITS[meta.grp].map(([code,label])=>`<option value="${code}" ${rate.u===code?"selected":""}>/${label}</option>`).join("")+`</select>`:`<span class="unit-fixed">/${meta.fixed}</span>`;
     row.innerHTML=`<span class="ml">${meta.label}</span><div class="rate-ctl"><div class="numbox"><span class="pre">${cur}</span><input type="number" min="0" step="any" value="${rate.v}"></div>${unitCtl}</div>`;
-    row.querySelector("input").addEventListener("input",e=>{rate.v=parseFloat(e.target.value)||0;saveProfile();if(typeof renderResults==="function")renderResults();});
+    row.querySelector("input").addEventListener("input",e=>{rate.v=parseFloat(e.target.value)||0;saveProfile();rateToLib(k);if(typeof renderResults==="function")renderResults();});
     const sel=row.querySelector("select");if(sel)sel.addEventListener("change",e=>{const oldU=rate.u,newU=e.target.value;rate.v=convertRate(rate.v,oldU,newU,meta.grp);rate.u=newU;saveProfile();renderMaterials();renderResults();toast("Rate auto-converted: "+profile.currency+" "+fx(rate.v,2)+"/"+newU);});
     rg.appendChild(row);
   });
@@ -3234,7 +3208,7 @@ function renderMaterials(){
 }
 document.getElementById("matClose").addEventListener("click",()=>matOverlay.classList.remove("open"));
 matOverlay.addEventListener("click",e=>{if(e.target===matOverlay)matOverlay.classList.remove("open");});
-document.getElementById("matReset").addEventListener("click",()=>{if(!confirm("Reset all material rates & wages to suggested defaults?"))return;profile.rates=JSON.parse(JSON.stringify(DEFAULT_PROFILE.rates));profile.labor=JSON.parse(JSON.stringify(DEFAULT_PROFILE.labor));saveProfile();renderMaterials();renderResults();toast("Rates reset ✓");});
+document.getElementById("matReset").addEventListener("click",()=>{if(!confirm("Reset all material rates & wages to suggested defaults?"))return;profile.rates=JSON.parse(JSON.stringify(DEFAULT_PROFILE.rates));profile.labor=JSON.parse(JSON.stringify(DEFAULT_PROFILE.labor));saveProfile();Object.keys(LINKED_RATE).forEach(rateToLib);renderMaterials();renderResults();toast("Rates reset ✓");});
 
 //// ===== Service & Work Library manager =====
 function matSwitchTab(tab){
@@ -3259,7 +3233,7 @@ function renderServiceLib(){
       row.innerHTML=`<input class="sv-name" value="${esc(s.name)}"><select class="sv-unit">${BOQ_UNITS.map(u=>`<option ${u===s.unit?"selected":""}>${u}</option>`).join("")}</select><input class="sv-rate" type="number" min="0" step="any" value="${s.rate}"><button class="sv-del" title="Delete service">✕</button>`;
       row.querySelector(".sv-name").addEventListener("input",e=>{s.name=e.target.value;syncServiceUI();});
       row.querySelector(".sv-unit").addEventListener("change",e=>{s.unit=e.target.value;syncServiceUI();});
-      row.querySelector(".sv-rate").addEventListener("input",e=>{s.rate=parseFloat(e.target.value)||0;syncServiceUI();});
+      row.querySelector(".sv-rate").addEventListener("input",e=>{s.rate=parseFloat(e.target.value)||0;syncServiceUI();libToRate(s);});
       row.querySelector(".sv-del").addEventListener("click",()=>{if(confirm("Delete “"+s.name+"” from library?")){SERVICE_LIB.splice(gi,1);syncServiceUI();renderServiceLib();}});
       wrap.appendChild(row);
     });
@@ -3274,7 +3248,7 @@ document.getElementById("svcAddNew").addEventListener("click",()=>{
   const first=document.querySelector("#svcLibTable .svc-row .sv-name");if(first){first.focus();first.select();}
   toast("Service added — edit its name & rate");
 });
-document.getElementById("svcLibReset").addEventListener("click",()=>{if(!confirm("Reset the service library to the default 117 services? Your custom additions will be removed."))return;SERVICE_LIB=seedServiceLib();syncServiceUI();renderServiceLib();toast("Library reset ✓");});
+document.getElementById("svcLibReset").addEventListener("click",()=>{if(!confirm("Reset the service library to the default 117 services? Your custom additions will be removed."))return;SERVICE_LIB=seedServiceLib();syncServiceUI();Object.keys(LINKED_RATE).forEach(rateToLib);renderServiceLib();toast("Library reset ✓");});
 
 //// ===== Quote Preview + WhatsApp =====
 const prevOverlay=document.getElementById("prevOverlay");
@@ -3394,6 +3368,11 @@ function loadProject(p){
   state.quote.items=JSON.parse(JSON.stringify(p.boq.items||[]));
   state.quote.discount=p.boq.discount||0;state.quote.vat=!!p.boq.vat;state.quote.view=p.boq.view||"client";
   state.quote.client=p.boq.client||p.client||"";state.quote.phone=p.boq.phone||p.phone||"";state.quote.site=p.boq.site||p.site||"";
+  // nothing may carry over from the quotation that was open before (older projects have no saved name/terms/date)
+  const b=p.boq,q=state.quote;
+  q.project=b.project||p.name||"";q.terms=b.terms!=null?b.terms:DEFAULT_TERMS;q.docType=b.docType||"Quotation";
+  q.dateAD=b.dateAD||"";q.dateBS=b.dateBS||"";q.datePrint=b.datePrint||"both";q.ffe=!!b.ffe;q.margin=false;
+  if(b.contract!=null)q.contract=b.contract;else delete q.contract;
   setActive(p.id);save();renderQuote();projOverlay.classList.remove("open");
   overlay.classList.add("open");toast("Loaded "+p.name+" ✓");
 }
@@ -3401,6 +3380,10 @@ document.getElementById("npCreate").addEventListener("click",()=>{
   const n=document.getElementById("npName").value.trim();if(!n){toast("Enter project name");return;}
   const client=document.getElementById("npClient").value.trim(),phone=document.getElementById("npPhone").value.trim(),site=document.getElementById("npSite").value.trim();
   const p={id:uid(),name:n,client,phone,site,created:Date.now(),updated:Date.now(),boq:snapshotBOQ(),photos:[]};
+  // the new project's own name and client go on its quotation
+  state.quote.project=p.boq.project=n;
+  if(client){state.quote.client=p.boq.client=client;state.quote.phone=p.boq.phone=phone;state.quote.site=p.boq.site=site;}
+  save();renderQuote();
   if(client&&!CLIENTS.some(c=>c.name.toLowerCase()===client.toLowerCase())){CLIENTS.push({name:client,phone,site});clSaveLS();}
   PROJECTS.push(p);setActive(p.id);pmSave();
   document.getElementById("npName").value="";document.getElementById("npClient").value="";document.getElementById("npPhone").value="";document.getElementById("npSite").value="";
@@ -3469,10 +3452,6 @@ function _validKey(raw){
 }
 // stable per-device fingerprint
 function _deviceId(){let d;try{d=localStorage.getItem("ep-dev");}catch(e){}if(!d){d=_h53(navigator.userAgent+"|"+screen.width+"x"+screen.height+"|"+Date.now()+"|"+Math.random());try{localStorage.setItem("ep-dev",d);}catch(e){}}return d;}
-// ── PIN: salted hash, never stored in plaintext ──
-function _pinHash(p){return "h1:"+_h53((p||"")+_SECRET+"::pin");}
-function _pinSet(raw){const d=(raw||"").replace(/\D/g,"").slice(0,4);return d.length===4?_pinHash(d):"";}
-function _pinMatch(input,stored){const d=(input||"").replace(/\D/g,"");if(!stored)return true;if(stored.indexOf("h1:")===0)return _pinHash(d)===stored;return d===stored;/*legacy plaintext*/}
 const LIC_KEY="buildpro-license";
 function licLoad(){let l;try{l=JSON.parse(localStorage.getItem(LIC_KEY));}catch(e){}
   if(!l||!l.installed){l={installed:Date.now(),pro:false,key:""};localStorage.setItem(LIC_KEY,JSON.stringify(l));}
@@ -3521,70 +3500,29 @@ function ensureLicensed(){if(isExpired()){showExpiry();return false;}return true
 document.getElementById("expActivate").addEventListener("click",()=>activateKey(document.getElementById("expKey").value));
 document.getElementById("expKey").addEventListener("keydown",e=>{if(e.key==="Enter")activateKey(e.target.value);});
 
-//// ===== welcome + PIN gate =====
+//// ===== welcome gate (name only, first visit) =====
 const LOGIN_KEY="ep-login";
-let __freshProfile=false,__gateMode="register";
+let __freshProfile=false;
 function getLogin(){try{return JSON.parse(localStorage.getItem(LOGIN_KEY));}catch(e){return null;}}
 function isRegistered(){const l=getLogin();return !!(l&&l.name);}
-function isUnlocked(){return sessionStorage.getItem("prerak-unlk")==="1";}
-function needsGate(){if(!isRegistered())return true;return !isUnlocked();}
+function needsGate(){return !isRegistered();}
 function gateEl(id){return document.getElementById(id);}
 function configGate(){
-  const reg=isRegistered(),hasPin=!!(profile&&profile.pin),l=getLogin();
   const lg=gateEl("lgLogo");if(lg){lg.innerHTML='<svg viewBox="0 0 120 120" style="width:100%;height:100%"><use href="#ep-emblem"></use></svg>';lg.style.background="#fff";lg.style.padding="4px";}
-  gateEl("lgPin").value="";gateEl("lgPin").classList.remove("err");
-  const nameF=gateEl("lgNameField"),pinF=gateEl("lgPinField"),forgot=gateEl("lgForgot");
-  if(!reg){
-    __gateMode="register";
-    nameF.style.display="";pinF.style.display="";forgot.style.display="none";
-    gateEl("lgTitle").innerHTML="Welcome 👋";
-    gateEl("lgSub").textContent="Set up your access — everything stays on this device.";
-    gateEl("lgPinLabel").innerHTML='Create a 4-digit PIN <span class="lg-opt">(optional)</span>';
-    gateEl("lgEnterTxt").textContent="Create & Enter";
-    gateEl("lgNote").lastChild.textContent="Stored privately on this device — no account needed.";
-  } else if(hasPin){
-    __gateMode="unlock";
-    nameF.style.display="none";pinF.style.display="";forgot.style.display="";
-    gateEl("lgTitle").textContent="Welcome back"+(l&&l.name?", "+l.name.split(" ")[0]:"");
-    gateEl("lgSub").textContent="Enter your 4-digit PIN to unlock.";
-    gateEl("lgPinLabel").textContent="Enter PIN";
-    gateEl("lgEnterTxt").textContent="Unlock";
-    gateEl("lgNote").lastChild.textContent="Your data is locked on this device.";
-  } else {
-    __gateMode="setup";
-    nameF.style.display="none";pinF.style.display="";forgot.style.display="none";
-    gateEl("lgTitle").textContent="Welcome back"+(l&&l.name?", "+l.name.split(" ")[0]:"");
-    gateEl("lgSub").textContent="You're all set. Add a PIN for security, or just continue.";
-    gateEl("lgPinLabel").innerHTML='Set a 4-digit PIN <span class="lg-opt">(optional)</span>';
-    gateEl("lgEnterTxt").textContent="Continue";
-    gateEl("lgNote").lastChild.textContent="A PIN keeps your estimates private on shared devices.";
-  }
 }
-function showGate(){configGate();const g=gateEl("loginGate");g.style.display="flex";setTimeout(()=>{const f=(__gateMode==="register")?gateEl("lgName"):gateEl("lgPin");if(f)f.focus();},150);}
-function shakeGate(){const f=document.querySelector(".lg-form");if(!f)return;f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");}
-function pinErr(){const p=gateEl("lgPin");p.classList.add("err");p.value="";p.focus();}
-function finishGate(msg){sessionStorage.setItem("prerak-unlk","1");gateEl("loginGate").style.display="none";if(msg)toast(msg);afterLogin();}
+function showGate(){configGate();gateEl("loginGate").style.display="flex";setTimeout(()=>{const f=gateEl("lgName");if(f)f.focus();},150);}
+function finishGate(msg){gateEl("loginGate").style.display="none";if(msg)toast(msg);afterLogin();}
 function handleGate(){
-  const pin=(gateEl("lgPin").value||"").replace(/\D/g,"");
-  if(__gateMode==="register"){
-    const nEl=gateEl("lgName"),name=nEl.value.trim();
-    if(!name){nEl.classList.add("err");nEl.focus();toast("Please enter your name");return;}
-    if(pin&&pin.length<4){pinErr();shakeGate();toast("PIN must be 4 digits");return;}
-    try{localStorage.setItem(LOGIN_KEY,JSON.stringify({name:name,at:Date.now()}));}catch(e){}
-    if(pin.length===4){profile.pin=_pinSet(pin);saveProfile();}
-    finishGate("Welcome, "+name.split(" ")[0]+" ✓");
-  } else if(__gateMode==="unlock"){
-    if(_pinMatch(pin,profile.pin)){if(profile.pin.indexOf("h1:")!==0){profile.pin=_pinSet(pin);saveProfile();}finishGate("Unlocked ✓");}
-    else{pinErr();shakeGate();}
-  } else {
-    if(pin){if(pin.length<4){pinErr();shakeGate();toast("PIN must be 4 digits");return;}profile.pin=_pinSet(pin);saveProfile();finishGate("PIN set ✓");}
-    else finishGate("");
-  }
+  const nEl=gateEl("lgName"),name=nEl.value.trim();
+  if(!name){nEl.classList.add("err");nEl.focus();toast("Please enter your name");return;}
+  try{localStorage.setItem(LOGIN_KEY,JSON.stringify({name:name,at:Date.now()}));}catch(e){}
+  finishGate("Welcome, "+esc(name.split(" ")[0])+" ✓");
 }
-function logout(){try{localStorage.removeItem(LOGIN_KEY);}catch(e){}sessionStorage.removeItem("prerak-unlk");location.reload();}
+// the PIN lock was removed: a PIN saved earlier must never keep anyone out of their own data
+function dropOldPin(){if(profile&&profile.pin){profile.pin="";saveProfile();}}
+function logout(){try{localStorage.removeItem(LOGIN_KEY);}catch(e){}location.reload();}
 {const e=gateEl("lgEnter");if(e)e.addEventListener("click",handleGate);}
-["lgName","lgPin"].forEach(id=>{const el=gateEl(id);if(el){el.addEventListener("keydown",ev=>{if(ev.key==="Enter")handleGate();});el.addEventListener("input",()=>el.classList.remove("err"));}});
-{const f=gateEl("lgForgot");if(f)f.addEventListener("click",()=>{if(confirm("Reset your PIN? You can set a new one anytime in Profile. Your saved data stays.")){profile.pin="";saveProfile();finishGate("PIN reset — set a new one in Profile");}});}
+["lgName"].forEach(id=>{const el=gateEl(id);if(el){el.addEventListener("keydown",ev=>{if(ev.key==="Enter")handleGate();});el.addEventListener("input",()=>el.classList.remove("err"));}});
 {const lo=gateEl("pfLogout");if(lo)lo.addEventListener("click",()=>{if(confirm("Sign out of EstimatePro ERP? Your saved data stays on this device."))logout();});}
 
 //// ===== init =====
@@ -3592,6 +3530,7 @@ function boot(){
   state.cat="home"; // always land on dashboard
   __freshProfile=!profile;
   if(!profile)profile=JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+  dropOldPin();
   applyTheme();renderNav();switchCat();renderQuote();applyProfile();renderNav();
   renderTrialBanner();syncLicUI();
   initNoticeBoard();
@@ -4008,17 +3947,17 @@ function renderBlockCalc(mode){
     ${f("bcD","ढोका/झ्याल घटाउने (sq.ft)",0)}`;
   if(isAac){
     form+=`<label class="bc-f"><span>Block size (मोटाई)</span><select id="bcSize">${AAC_SIZES.map((s,i)=>`<option value="${i}"${s[0]===100?" selected":""}>600×200×${s[0]}mm (${s[1]})</option>`).join("")}</select></label>
-    ${f("bcRate","Block दर (रू/गोटा)",145)}
+    ${f("bcRate","Block दर (रू/गोटा)",profile.rates.aac100.v)}
     ${f("bcAdh","Adhesive खपत (kg/m²)",5)}
-    ${f("bcBagRate","Adhesive दर (रू/40kg बोरा)",1500)}`;
+    ${f("bcBagRate","Adhesive दर (रू/40kg बोरा)",profile.rates.aacglue.v)}`;
   }else{
     form+=`<label class="bc-f"><span>गारोको मोटाइ</span><select id="bcThk"><option value="4.5">।॥⅔ — 4.5 inch (आधा इँटा)</option><option value="9" selected>३ — 9 inch (पूरा इँटा)</option><option value="13.5">13.5 inch (डेढ इँटा)</option></select></label>
     <label class="bc-f"><span>इँटाको साइज</span><select id="bcBrick"><option value="9,4.5,3" selected>9 × 4.5 × 3 inch (मानक)</option><option value="9.5,4.5,2.75">9.5 × 4.5 × 2.75 inch (लोकल)</option><option value="9.45,4.5,2.25">240 × 115 × 57 mm (मोडुलर)</option></select></label>
     ${f("bcJoint","मसलाको मोटाइ (inch)",0.4,0.05)}
     <label class="bc-f"><span>मसलाको अनुपात</span><select id="bcMix"><option value="4">1:4</option><option value="5">1:5</option><option value="6" selected>1:6</option></select></label>
-    ${f("bcRate","इँटाको दर (रू/गोटा)",17)}
-    ${f("bcCemRate","Cement दर (रू/बोरा)",950)}
-    ${f("bcSandRate","बालुवा दर (रू/cu.ft)",90)}`;
+    ${f("bcRate","इँटाको दर (रू/गोटा)",profile.rates.brick.v)}
+    ${f("bcCemRate","Cement दर (रू/बोरा)",profile.rates.cement.v)}
+    ${f("bcSandRate","बालुवा दर (रू/cu.ft)",numFmt(convertRate(profile.rates.sand.v,profile.rates.sand.u,"cft","vol")))}`;
   }
   form+=`</div><div class="bc-res" id="bcRes"></div></div>`;
   body.innerHTML=form;
@@ -4048,9 +3987,9 @@ function renderBlockCalc(mode){
       const j=v("bcJoint"), mix=parseFloat(document.getElementById("bcMix").value);
       const volCft=areaSft*thk/12, volM3=volCft/35.3147;
       const perCft=1728/((bs[0]+j)*(bs[1]+j)*(bs[2]+j));
-      const bricks=Math.ceil(volCft*perCft*1.05);
-      const brickVol=bricks*(bs[0]*bs[1]*bs[2])/1728;
-      const wetM=Math.max(0,volCft-brickVol), dryM=wetM*1.33;
+      const netBricks=thk===4.5?areaSft*144/((bs[0]+j)*(bs[2]+j)):volCft*perCft, bricks=Math.ceil(netBricks*1.05);
+      const brickVol=netBricks*(bs[0]*bs[1]*bs[2])/1728;
+      const wetM=Math.max(0,volCft-brickVol)*1.05, dryM=wetM*1.33;
       const cemCft=dryM/(1+mix), cemBags=Math.ceil(cemCft/1.25), sandCft=dryM*mix/(1+mix);
       const cBricks=bricks*v("bcRate"), cCem=cemBags*v("bcCemRate"), cSand=sandCft*v("bcSandRate"), total=cBricks+cCem+cSand;
       out+=`<div class="bc-row"><span>गारोको आयतन (${thk}\" मोटाइ)</span><b>${volCft.toFixed(2)} cu.ft · ${volM3.toFixed(3)} m³</b></div>
@@ -4067,6 +4006,7 @@ function renderBlockCalc(mode){
     document.getElementById("bcRes").innerHTML=out;
   };
   body.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",calc));
+  if(isAac)document.getElementById("bcSize").addEventListener("change",e=>{document.getElementById("bcRate").value=profile.rates["aac"+AAC_SIZES[+e.target.value][0]].v;calc();});
   calc();
 }
 function loadBtTemplate(k){const t=BOQ_TPL[k];
@@ -4230,10 +4170,10 @@ const DE_PKGS={
     ["Chimney / exhaust electrical point",1,"","","","count","Nos",3500],
     ["Water supply & waste line (kitchen)",1,"","","","count","Job",9000]]},
   compound:{nm:"Compound wall",ic:'<path d="M2 20h20M4 20v-6h4v6M10 20v-6h4v6M16 20v-6h4v6M3 14h18M6 14v-4M12 14v-4M18 14v-4"/>',desc:"Brick wall + foundation + plaster + paint, per running length",rows:[
-    ["Brick masonry wall 230mm in c/s 1:6",10,"","","","len","RM",2200],
-    ["Foundation (excavation + PCC + footing)",10,"","","","len","RM",1400],
-    ["20mm cement plaster both faces",10,"","","","len","RM",900],
-    ["Wall painting (weather-coat)",10,"","","","len","RM",450]]},
+    ["Brick masonry wall 230mm in c/s 1:6",1,10,"","","len","RM",2200],
+    ["Foundation (excavation + PCC + footing)",1,10,"","","len","RM",1400],
+    ["20mm cement plaster both faces",1,10,"","","len","RM",900],
+    ["Wall painting (weather-coat)",1,10,"","","len","RM",450]]},
   msgate:{nm:"MS gate",ic:'<path d="M4 4h16v16H4zM4 9h16M4 14h16M9 4v16M15 4v16"/>',desc:"Main MS / steel gate, fabricated & painted, per Sqm",rows:[
     ["MS main gate fabrication & fixing",1,3,2,"","area","Sqm",9500],
     ["Gate painting (primer + enamel)",1,3,2,"","area","Sqm",600]]},
@@ -4249,7 +4189,7 @@ const DE_PKGS={
     ["Aluminium / uPVC window",1,4,4,"","area","Sq.ft",900],
     ["Electrical points (light, power)",6,"","","","count","Nos",1200]]},
   parking:{nm:"Parking / RCC pavement",ic:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',desc:"RCC / PCC pavement slab for parking or courtyard",rows:[
-    ["RCC (1:2:4) parking pavement 100mm thick",1,20,15,0.33,"vol","Cum",13000]]},
+    ["RCC (1:2:4) parking pavement 100mm thick",1,6.1,4.57,0.1,"vol","Cum",13000]]},
 };
 function dePkgCards(){
   let h='<div style="margin:0 0 16px"><div style="font-size:13px;font-weight:800;color:var(--navy);margin-bottom:3px">Readymade item packages</div><div class="dm-note" style="margin:0 0 10px">Tap any package to add its full set of measurement rows (with quantities &amp; rates). Add as many as needed — e.g. 3 bathrooms, 1 kitchen, a compound wall.</div><div class="bt-gal" style="grid-template-columns:repeat(auto-fill,minmax(200px,1fr))">';
@@ -4266,9 +4206,15 @@ function deCalc(r){const no=parseFloat(r.no)||0,l=parseFloat(r.l)||0,b=parseFloa
   switch(r.calc){case"vol":return no*l*b*h;case"area":return no*l*b;case"len":return no*l;default:return no||0;}}
 function openDrawEst(){document.body.classList.remove("nav-open");
   try{const d=JSON.parse(localStorage.getItem(DE_DRAFT));if(d&&d.rows)deState=d;}catch(e){}
+  deFixOldPkgRows();
   renderDrawEst();drawEstOverlay.classList.add("open");}
 document.getElementById("deClose").addEventListener("click",()=>drawEstOverlay.classList.remove("open"));
 drawEstOverlay.addEventListener("click",e=>{if(e.target===drawEstOverlay)drawEstOverlay.classList.remove("open");});
+// drafts saved before 31 Dec 2026 hold package rows with feet in a metre unit, or the length in the No column
+function deFixOldPkgRows(){let n=0;(deState.rows||[]).forEach(r=>{
+  if(r.cat==="Parking / RCC pavement"&&r.unit==="Cum"&&+r.l===20&&+r.b===15&&+r.h===0.33){r.l=6.1;r.b=4.57;r.h=0.1;n++;}
+  if(r.cat==="Compound wall"&&r.unit==="RM"&&+r.no===10&&(r.l===""||r.l==null)){r.no=1;r.l=10;n++;}});if(n)deSave();}
+const DE_DIMU={Cum:"m",Sqm:"m",RM:"m","Sq.ft":"ft",Rft:"ft"}; // unit in which L, B, H are typed
 function deSave(){try{localStorage.setItem(DE_DRAFT,JSON.stringify(deState));}catch(e){}}
 function renderDrawEst(){
   const body=document.getElementById("deBody");
@@ -4288,7 +4234,7 @@ function renderDrawEst(){
       <td><input class="num w-d" data-f="l" data-i="${i}" inputmode="decimal" value="${esc(String(r.l==null?"":r.l))}"></td>
       <td><input class="num w-d" data-f="b" data-i="${i}" inputmode="decimal" value="${esc(String(r.b==null?"":r.b))}"></td>
       <td><input class="num w-d" data-f="h" data-i="${i}" inputmode="decimal" value="${esc(String(r.h==null?"":r.h))}"></td>
-      <td><select class="w-u" data-f="unit" data-i="${i}">${DE_UNITS.map(u=>`<option value="${u[0]}" data-calc="${u[1]}"${u[0]===r.unit?" selected":""}>${u[0]}</option>`).join("")}</select></td>
+      <td><select class="w-u" data-f="unit" data-i="${i}">${DE_UNITS.map(u=>`<option value="${u[0]}" data-calc="${u[1]}"${u[0]===r.unit?" selected":""}>${u[0]}</option>`).join("")}</select><div class="de-dimu" data-dimu="${i}">${DE_DIMU[r.unit]?"नाप: "+(DE_DIMU[r.unit]==="m"?"मिटर":"फिट"):""}</div></td>
       <td class="num de-qty" data-qty="${i}">${fx(deCalc(r),2)}</td>
       <td><input class="num w-r" data-f="rate" data-i="${i}" inputmode="decimal" value="${esc(String(r.rate==null?"":r.rate))}"></td>
       <td class="num de-amt" data-amt="${i}">${btMoney(deCalc(r)*(parseFloat(r.rate)||0))}</td>
@@ -4298,7 +4244,7 @@ function renderDrawEst(){
   body.innerHTML=`<p class="dm-note" style="margin:0 0 14px">Drawing/photo हेरेर नाप भर्नुहोस् — No × L × B × H बाट Qty auto (unit अनुसार vol/area/len)। Rate हाल्दा Amount आउँछ। तयार भए <b>Add to Quotation</b>। <a href="#" id="deAISettings" style="color:var(--navy);font-weight:700">⚙ AI settings</a> <span style="opacity:.7">✨ AI auto-read ले image बाट items आफैं भर्छ (endpoint set गरेपछि)।</span></p>
   ${dePkgCards()}
   <div class="de-projbar">
-    <label class="bc-f" style="margin:0;grid-column:span 2"><span>Project / Owner</span><input id="deProj" placeholder="e.g. Enjan Muktan Residence — Hetauda-08" value="${esc(deState.project||"")}"></label>
+    <label class="bc-f" style="margin:0;grid-column:span 2"><span>Project / Owner</span><input id="deProj" placeholder="e.g. नमुना घर, २ तले" value="${esc(deState.project||"")}"></label>
     <label class="bc-f" style="margin:0"><span>Client (optional)</span><input id="deClient" placeholder="Client name" value="${esc(deState.client||"")}"></label>
     <label class="bc-f" style="margin:0"><span>Grid Length (m)</span><input id="deGL" type="number" inputmode="decimal" value="${esc(String(deState.gridL==null?"":deState.gridL))}"></label>
     <label class="bc-f" style="margin:0"><span>Grid Width (m)</span><input id="deGW" type="number" inputmode="decimal" value="${esc(String(deState.gridW==null?"":deState.gridW))}"></label>
@@ -4310,7 +4256,7 @@ function renderDrawEst(){
     <div>${imgPane}</div>
     <div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-        <label class="bc-f" style="margin:0"><span>Project / work name</span><input id="deProj" placeholder="e.g. Enjan Muktan Residence G+1" value="${esc(deState.project||"")}"></label>
+        <label class="bc-f" style="margin:0"><span>Project / work name</span><input id="deProj" placeholder="e.g. नमुना घर, २ तले" value="${esc(deState.project||"")}"></label>
         <label class="bc-f" style="margin:0"><span>Client (optional)</span><input id="deClient" placeholder="Client name" value="${esc(deState.client||"")}"></label>
       </div>
       <div class="de-tblwrap"><table class="de-tbl"><thead><tr><th>Description</th><th class="num">No</th><th class="num">L</th><th class="num">B</th><th class="num">H/D</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th><th>Remarks / Basis</th><th></th></tr></thead><tbody>${rowsH}</tbody></table></div>
@@ -4343,7 +4289,7 @@ function renderDrawEst(){
   body.querySelectorAll("input[data-f],select[data-f]").forEach(el=>{
     el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{
       const i=+el.dataset.i,f=el.dataset.f,r=deState.rows[i];
-      if(f==="unit"){r.unit=el.value;r.calc=el.selectedOptions[0].dataset.calc;}else r[f]=el.value;
+      if(f==="unit"){r.unit=el.value;r.calc=el.selectedOptions[0].dataset.calc;const du=body.querySelector(`[data-dimu="${i}"]`);if(du)du.textContent=DE_DIMU[r.unit]?"नाप: "+(DE_DIMU[r.unit]==="m"?"मिटर":"फिट"):"";}else r[f]=el.value;
       const qt=deCalc(r);const qc=body.querySelector(`.de-qty[data-qty="${i}"]`);if(qc)qc.textContent=fx(qt,2);
       const ac=body.querySelector(`.de-amt[data-amt="${i}"]`);if(ac)ac.textContent=btMoney(qt*(parseFloat(r.rate)||0));
       document.getElementById("deTotal").textContent=btMoney(deTotal());deSave();
