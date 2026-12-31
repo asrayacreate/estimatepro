@@ -328,7 +328,7 @@ window.epPlay=function(el,o,ks,ms,each,done){
 "use strict";
 var st=document.createElement("style");st.textContent=
   ".eptk{overflow:hidden;background:#17252b;color:#fff;font-family:'Anek Devanagari',Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}"+
-  ".eptk .run{display:inline-flex;animation:eptk 54s linear infinite;will-change:transform}.eptk:hover .run,.eptk:focus-within .run,.eptk.hold .run{animation-play-state:paused}"+
+  ".eptk .run{display:inline-flex;animation:eptk 38s linear infinite;will-change:transform}.eptk:hover .run,.eptk:focus-within .run,.eptk.hold .run{animation-play-state:paused}"+
   ".eptk .one{display:inline-flex;align-items:center;gap:22px;padding:0 22px 0 0}"+
   ".eptk a{color:#ffc65c;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 0 5px;font-variant-numeric:tabular-nums}.eptk svg{width:15px;height:15px;flex:none}"+
   ".eptk .one::after{content:'';width:7px;height:7px;border-radius:50%;background:#a63f27}"+
