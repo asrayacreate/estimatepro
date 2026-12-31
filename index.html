@@ -1220,36 +1220,34 @@
   /* ===== the drawn house on the first screen and the home page (house.js) ===== */
   .login-gate{background:#dbe8e5}.login-gate::before,.login-gate::after{display:none}
   .lg-card{box-shadow:0 18px 50px rgba(23,37,43,.22)}
-  .lg-brand{background:linear-gradient(#bfe4ec,#e6f4f0);color:#17252b;padding:30px 28px 0}
+  .lg-brand{background:linear-gradient(#dbe9f2,#a9c8e2);color:#17252b;padding:30px 28px 0}
   .lg-brand::after{display:none}
   .lg-bname{color:#17252b;margin-top:14px}.lg-bname span{color:#a63f27}
   .lg-tag{opacity:1;color:#2b4650;font-size:13.5px}
   .lg-feats{margin-top:18px;gap:9px}.lg-feats li .fi{background:#fff;border-color:#c9dcd9;color:#1f5a45}
   .lg-by{opacity:1;color:#2b4650;padding:16px 0 0}.lg-by b{color:#17252b}.lg-by a{color:#1f5a45}
-  .lg-scene{position:relative;margin:auto -28px 0;height:240px;background:linear-gradient(transparent 56%,#8fb36c 56%,#7aa259 81.5%,#6f4a33 81.5%,#5d3d2a)}
-  .hills{position:absolute;left:0;right:0;bottom:44%;width:100%;height:26%;pointer-events:none}
-  .lg-scene .house{position:relative;height:100%}
+  .lg-scene{position:relative;margin:auto -28px 0;aspect-ratio:16/10;-webkit-mask-image:linear-gradient(transparent,#000 16%);mask-image:linear-gradient(transparent,#000 16%)}
   .lg-form .ghar-link{background:#a63f27;color:#fff;padding:15px 16px;margin-bottom:18px;transition:transform .12s}.lg-form .ghar-link:active{transform:scale(.98)}
   .lg-form .ghar-link b{font-size:18px}.lg-form .ghar-link span{font-size:14.5px;color:#ffe3d6}
-  .home-hero{background:linear-gradient(to top,#5d3d2a,#6f4a33 28px,#7aa259 28px,#8fb36c 66px,#e6f4f0 66px,#bfe4ec);color:#17252b;box-shadow:none;padding:20px 20px 74px;min-height:178px}
+  .home-hero{background:linear-gradient(100deg,#e4eef4 30%,#a9c8e2);color:#17252b;box-shadow:none;padding:24px;min-height:290px}
   .home-hero::before,.home-hero::after{display:none}
   .home-hero p{opacity:1;color:#2b4650}
   .home-hero .hh-logo{background:#fff;border-color:#c9dcd9;color:#17252b;box-shadow:none}
-  .home-hero .hh-txt{padding-right:190px;min-width:0}
-  .home-hero .hh-house{position:absolute;right:4px;bottom:0;width:222px;height:150px;z-index:0}
+  .home-hero .hh-txt{padding-right:min(46%,380px);min-width:0}
+  .home-hero .hh-house{position:absolute;right:0;top:0;height:100%;aspect-ratio:16/10;max-width:70%;z-index:0;background:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
   @media(max-width:640px){
     .lg-card{max-height:none;min-height:100%;border-radius:0;box-shadow:none;align-content:start}
     .login-gate{padding:0;align-items:stretch;background:#fff;overflow-y:auto}
     .lg-brand{padding:20px 20px 0}.lg-logo{display:none}.lg-bname{margin-top:0}
     .lg-feats,.lg-by{display:none}
-    .lg-scene{height:clamp(200px,58vw,260px);margin:-6px -20px 0}
+    .lg-scene{margin:-4px -20px 0}
     .lg-form{padding:20px 20px 28px;justify-content:flex-start}
     .modal-body{overflow-x:hidden}.lic-key{flex-wrap:wrap}.lic-key input{flex:1 1 100%;min-width:0}.vendor-contact,.dm-row{flex-wrap:wrap}.pf-grid>*{min-width:0}
     .modal-foot{flex-wrap:wrap}.modal-foot .note{flex:1 1 100%}.modal-foot button{flex:1;padding:12px 10px}
     body:has(.overlay.open) .calc-fab{display:none}
     .ws-top{gap:9px;padding:11px 12px}.ws-top .wt h2{white-space:nowrap;font-size:17px}.ws-top .wt p{display:none}
     .ws-top .boq-btn{padding:10px 12px;gap:6px}
-    .home-hero{padding:16px 16px 134px}.home-hero .hh-txt{padding-right:0}.home-hero .hh-logo{width:48px;height:48px;border-radius:12px;font-size:17px}
+    .home-hero{min-height:0;padding:16px 16px calc(62.5vw - 34px);background:linear-gradient(#e4eef4,#a9c8e2 45%)}.home-hero .hh-txt{padding-right:0}.home-hero .hh-house{top:auto;bottom:0;height:auto;max-width:none;width:100%;aspect-ratio:16/10;-webkit-mask-image:linear-gradient(transparent,#000 18%);mask-image:linear-gradient(transparent,#000 18%)}.home-hero .hh-logo{width:48px;height:48px;border-radius:12px;font-size:17px}
   }
 </style>
 </head>
@@ -1577,7 +1575,7 @@
         <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-9"/></svg></span>Works fully offline on any device</li>
       </ul>
       <div class="lg-by">Powered by <b>Asraya Create</b><br><a href="https://wa.me/9779801069733?text=Hi%20Asraya%20Create%2C%20I%20use%20EstimatePro%20ERP." target="_blank" rel="noopener">WhatsApp 9801069733</a> · asrayacreate.ac@gmail.com</div>
-      <div class="lg-scene"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="gateHouse"></div></div>
+      <div class="lg-scene eppic" id="gateHouse" aria-hidden="true"></div>
     </div>
     <div class="lg-form">
       <h2 id="lgTitle">Welcome 👋</h2>
@@ -4654,11 +4652,11 @@ if('serviceWorker' in navigator){
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){
-  if(!window.epBuild)return;
+  if(!window.epPlay)return;
   var g=document.getElementById("gateHouse"),h=document.getElementById("homeHouse"),done=false;
-  function home(){if(done||!h.offsetWidth)return;done=true;epBuild(h,{l:36,w:24,f:2,m:"box",lv:"mid"},200);}
+  function home(){if(done||!h.offsetWidth)return;done=true;epPlay(h,{m:"box",f:2.5},[1,2,4,6],750);}
   var gate=document.getElementById("loginGate");
-  function look(){if(gate&&gate.offsetWidth){if(!g._h)epBuild(g,{l:38,w:26,f:2,m:"slope",lv:"mid"},420);}else home();}
+  function look(){if(gate&&gate.offsetWidth){if(!g._u&&!g._go){g._go=1;epPlay(g,{m:"corner",f:2},[1,2,4,6],900);}}else home();}
   look();if(gate)new MutationObserver(look).observe(gate,{attributes:true});
 })();
 </script>

@@ -26,12 +26,10 @@
   header .in{position:relative;padding:20px 18px 0}
   h1{margin:0;font-size:33px;line-height:1.12;font-weight:800;font-stretch:88%;letter-spacing:-.01em}
   header p{margin:4px 0 0;color:#2b4650;max-width:30em}
-  .hills{position:absolute;left:0;right:0;width:100%;pointer-events:none}
-  .land{position:relative;background:linear-gradient(transparent 56%,#8fb36c 56%,#7aa259 81.5%,#6f4a33 81.5%,#5d3d2a)}
-  header{background:linear-gradient(#bfe4ec,#e6f4f0)}
-  .land .hills{bottom:44%;height:26%}
-  .house{position:relative;height:clamp(224px,67vw,340px);max-width:640px;margin:-14px auto 0}
-  .land .tag{position:absolute;left:14px;top:4px;font-size:14px;font-weight:600;color:#2b4650}
+  header{background:linear-gradient(#d3e5f1,#a9c8e2)}
+  .shot{position:relative;aspect-ratio:16/10;max-width:640px;margin:0 auto}
+  header .shot{margin-top:14px}
+  .shot .tag{position:absolute;z-index:2;left:10px;bottom:10px;max-width:calc(100% - 20px);background:rgba(20,34,40,.78);color:#fff;border-radius:8px;padding:5px 11px 4px;font-size:15px;font-weight:600;line-height:1.35}
   main{max-width:640px;margin:0 auto;padding:14px 14px 0}
   .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
   h2{font-size:22px;line-height:1.2;margin:0 0 10px;font-weight:750;font-stretch:92%}
@@ -49,7 +47,7 @@
   .box span{color:var(--soft);font-weight:600;white-space:nowrap}
   .hint{display:block;font-size:14.5px;color:var(--soft);margin-top:5px}
   .opts{display:grid;gap:8px}
-  .o3{grid-template-columns:repeat(4,1fr)}
+  .o3{grid-template-columns:repeat(5,1fr)}
   .opts button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 6px;font-size:17px;font-weight:700;transition:transform .12s,border-color .15s,background .15s}
   .opts button:active,.btn:active{transform:scale(.97)}
   .o3 button svg{display:block;margin:0 auto 3px;height:30px;width:auto}
@@ -63,21 +61,18 @@
   .models .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 16px}
   .models h2{font-size:20px;margin:0}
   .models .top span{color:var(--soft);font-weight:600;font-size:15.5px;white-space:nowrap}
-  .md{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+  .md{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:142px;gap:8px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
   .md::-webkit-scrollbar{display:none}
-  .md button{flex:1 0 106px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 0 6px;font-size:15.5px;font-weight:700;line-height:1.25;overflow:hidden;transition:transform .12s,border-color .15s,background .15s}
+  .md button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 0 6px;font-size:15.5px;font-weight:700;line-height:1.25;overflow:hidden;transition:transform .12s,border-color .15s,background .15s}
   .md button:active{transform:scale(.97)}
   .md button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
-  .md i{display:block;height:74px;margin-bottom:5px;background:linear-gradient(#cdebf0 60%,#8fb36c 60%);pointer-events:none}
-  .md .eph{overflow:hidden}
+  .md i{display:block;aspect-ratio:16/10;margin-bottom:5px;pointer-events:none}
   .models .hint{padding:0 16px;margin-top:4px}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
   .res .s{color:#ffe3d6;font-size:16px}
   .site{padding:0;overflow:hidden}
-  .site .land{background:linear-gradient(#bfe4ec,#e6f4f0 56%,#8fb36c 56%,#7aa259 81.5%,#6f4a33 81.5%,#5d3d2a)}
-  .site .house{height:clamp(220px,64vw,310px);margin-top:0;padding-top:0}
   .site .body{padding:16px 18px 18px}
   .tl{display:flex;gap:3px;margin:0 0 14px}
   .tl button{border:0;padding:12px 0;background:none;min-width:0}
@@ -105,20 +100,20 @@
   a{color:var(--leaf)}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   @media(max-width:359px){.res .big{font-size:33px}h1{font-size:28px}}
-  @media(min-width:700px){h1{font-size:42px}header .in{padding-top:28px}}
+  @media(min-width:700px){h1{font-size:42px}header .in{padding-top:28px}header{padding-bottom:18px}header .shot{border-radius:14px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{.foot,.tabs,.noprint,#form,.models,.land,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
+  @media print{.foot,.tabs,.noprint,#form,.models,.shot,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
 </style>
 </head>
 <body>
 <header><div class="in">
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
   <p>तीन कुरा राख्नुस्, अनुमान तुरुन्तै आउँछ। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
-</div><div class="land"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="hero"></div></div></header>
+</div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><span class="tag" id="tag"></span></div></header>
 <main>
-  <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span>5 वटा मोडल</span></div>
+  <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
-    <span class="hint">चित्र नमुना मात्र हो, मोडल फेर्दा यहाँको अनुमान फेरिँदैन।</span>
+    <span class="hint">छानेको मोडल र तलाको घर माथि देखिन्छ। चित्र नमुना मात्र हो, मोडल फेर्दा अनुमान फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
     <div class="tabs">
@@ -138,7 +133,7 @@
       <div class="box"><span>रू</span><input id="bud" type="number" inputmode="decimal" min="0" step="any" placeholder="40"><span>लाख</span></div>
     </div>
     <div class="q"><div class="lb">कति तला?</div>
-      <div class="opts o3" id="fl"><button type="button" data-v="1"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/></svg>1</button><button type="button" data-v="1.5"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M15 20h13v-9H15z"/></svg>1.5</button><button type="button" data-v="2"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M2 20h26v-9H2z"/></svg>2</button><button type="button" data-v="3"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M2 20h26v-9H2z"/><path d="M2 10h26v-9H2z"/></svg>3</button></div>
+      <div class="opts o3" id="fl"><button type="button" data-v="1"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/></svg>1</button><button type="button" data-v="1.5"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M15 20h13v-9H15z"/></svg>1.5</button><button type="button" data-v="2"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M2 20h26v-9H2z"/></svg>2</button><button type="button" data-v="2.5"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M2 20h26v-9H2z"/><path d="M15 10h13v-9H15z"/></svg>2.5</button><button type="button" data-v="3"><svg viewBox="0 0 30 31" fill="#52636a" aria-hidden="true"><path d="M2 30h26v-9H2z"/><path d="M2 20h26v-9H2z"/><path d="M2 10h26v-9H2z"/></svg>3</button></div>
     </div>
     <div class="q" id="qLevel" style="margin-bottom:0"><div class="lb">कस्तो बनाउने?</div>
       <div class="opts lv" id="lv"></div>
@@ -180,10 +175,10 @@ const STAGES=[
   ["बिजुली र धारापानी",13,"तार, स्विच, पाइप, बाथरुमका सामान"],
   ["रङ र अन्तिम काम",8,"पुट्टी, रङ, रेलिङ, सरसफाइ"]
 ];
-const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid",md:"box"};
+const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid",md:"curve"};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ep-ghar"))||{});}catch(e){}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
-const MD=window.epHouse?epHouse.models:[];if(!MD.some(m=>m[0]===S.md))S.md="box";
+const MD=window.epPhoto?epPhoto.models:[];if(!MD.some(m=>m[0]===S.md))S.md="curve";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
 const lakh=n=>{const l=n/1e5;if(l>=100)return (Math.round(l/100*100)/100).toLocaleString("en-IN")+" करोड";return (Math.round(l*10)/10).toLocaleString("en-IN")+" लाख";};
 const from=a=>"रू "+lakh(a)+" देखि सुरु",rs=n=>"रू "+n.toLocaleString("en-IN");
@@ -215,25 +210,25 @@ function dims(c){
   if(c.b){const w=Math.sqrt(c.b/RATE[S.lv].r/SLAB/c.f/1.2);return{l:w*1.2,w,d:[Math.round(w*1.2)+" फिट",Math.round(w)+" फिट"]};}
   return{l:30,w:25,d:null};
 }
-function pic(c){const d=dims(c);return{l:Math.min(d.l,120),w:Math.min(d.w,120),f:num(S.fl)||1,lv:S.lv,m:S.md,k:6,dims:d.d&&{l:d.d[0],w:d.d[1]},alt:RATE[S.lv].nm+" स्तरको "+S.fl+" तले "+mdName()};}
+function pic(){return{m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
+function tag(c){const d=dims(c).d;$("tag").textContent=mdName()+" · "+S.fl+" तला"+(d?" · "+(c.b?"करिब ":"")+d.join(" × "):"");}
 function mdName(){const m=MD.find(m=>m[0]===S.md);return m?m[1]:"घर";}
 function sums(c){let t=0;return STAGES.map(s=>[c.lo*s[1]/100,t+=c.lo*s[1]/100]);}
 function stageName(i){return i===STAGES.length-1&&RATE[S.lv].kit?"रङ, किचन र अन्तिम काम":STAGES[i][0];}
 function setStage(i,c){
   ST=i;const e=$("site");if(!e||!c.A)return;
-  if(window.epHouse)epHouse(e,Object.assign(pic(c),{k:i,dims:null}));
+  if(window.epPhoto)epPhoto(e,Object.assign(pic(),{k:i}));
   document.querySelectorAll("[data-st]").forEach(b=>{const n=+b.dataset.st;b.classList.toggle("on",n<=i);if(n===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
   const v=sums(c)[i];$("now").innerHTML=`<b>${stageName(i)}</b><span class="a">कम्तीमा रू ${lakh(v[0])}</span><small>${STAGES[i][2]||"चौकोस, पल्ला र सिसा"}</small><small class="sum">यहाँसम्म जम्मा कम्तीमा रू ${lakh(v[1])}</small>`;
 }
-function play(c){if(stop)stop();if(!window.epBuild)return;
-  stop=epBuild($("site"),Object.assign(pic(c),{dims:null}),1100,k=>setStage(k,calc()),()=>{stop=null;});}
-/* मोडलका साना चित्र: same storeys and finish as chosen, drawn again only when those change */
-let mdKey="";
+function play(c){if(stop)stop();if(!window.epPlay)return;
+  stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],1300,k=>setStage(k,calc()),()=>{stop=null;});}
+/* मोडलका साना चित्र: same storeys as chosen */
+$("mdN").textContent=MD.length+" वटा मोडल";
 $("md").innerHTML=MD.map(m=>`<button type="button" data-v="${m[0]}"><i></i>${m[1]}</button>`).join("");
 if(!MD.length)document.querySelector(".models").hidden=true;
 function models(){
-  const key=S.fl+S.lv;document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.md);
-    if(key!==mdKey)epHouse(b.firstChild,{l:34,w:24,f:num(S.fl)||1,lv:S.lv,m:b.dataset.v,k:6,thumb:1});});mdKey=key;
+  document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.md);epPhoto(b.firstChild,{m:b.dataset.v,f:num(S.fl)||1,small:1});});
 }
 let shown=0,cnt=0;
 function count(to){cancelAnimationFrame(cnt);const a=shown,el=$("figN");let t0;
@@ -244,7 +239,7 @@ function render(){
   $("qSize").hidden=S.mode!=="size";$("qBudget").hidden=S.mode!=="budget";
   document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",num(b.dataset.v)===num(S.fl)));
   document.querySelectorAll("#lv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.lv));
-  models();
+  if(MD.length)models();
   const un=S.m?"मिटर":"फिट";document.querySelector(".u").textContent=un+" लामो";document.querySelector(".u2").textContent=un+" चौडा";
   $("unit").textContent=S.m?"फिटमा लेख्ने":"मिटरमा लेख्ने";$("len").placeholder=S.m?"9":"30";$("wid").placeholder=S.m?"7.5":"25";
   const c=calc(),L=RATE[S.lv];let h="";
@@ -253,7 +248,7 @@ function render(){
   else if(c.A){
     h=`<section class="card res" aria-live="polite"><div class="t">अनुमानित खर्च</div><div class="big">${from(c.lo)}</div>
       <div class="s">${L.nm} स्तर, ${rs(L.r)} प्रति वर्गफिट। घर ${area(c.A)} वर्गफिट, छज्जासहित स्ल्याब नाप्दा करिब ${area(c.B)} वर्गफिट, हिसाब त्यसैको हो।</div></section>
-    <section class="card site"><div class="land noprint"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="site"></div></div><div class="body"><h2>कहिले कति पैसा चाहिन्छ</h2>
+    <section class="card site"><div class="shot noprint eppic" id="site"></div><div class="body"><h2>कहिले कति पैसा चाहिन्छ</h2>
       <div class="tl">${STAGES.map((s,i)=>`<button type="button" data-st="${i}" style="flex:${s[1]}" aria-label="${stageName(i)}"><span></span></button>`).join("")}</div>
       <div class="now" id="now" aria-live="polite"></div>
       <div class="ctl noprint"><button type="button" class="btn ghost" id="prev" aria-label="अघिल्लो चरण">‹</button><button type="button" class="btn ghost" id="play">घर बन्दै गरेको हेर्ने</button><button type="button" class="btn ghost" id="next" aria-label="अर्को चरण">›</button></div>
@@ -269,7 +264,7 @@ function render(){
     <div class="two noprint" style="margin-bottom:14px"><button type="button" class="btn ghost" id="share">परिवारलाई पठाउने</button><button type="button" class="btn ghost" id="print">छाप्ने / PDF</button></div>`;
   const old=$("site");if(stop){stop();stop=null;}
   $("out").innerHTML=h;
-  if(window.epHouse){if(first){first=false;hs=epBuild($("hero"),pic(c),230);}else{hs();epHouse($("hero"),pic(c));}}
+  if(window.epPhoto){epPhoto($("hero"),pic());tag(c);}
   $("fig").hidden=!(c.A||c.b);document.body.classList.toggle("nofig",!(c.A||c.b));
   if(c.A){$("figT").textContent="अनुमानित खर्च";count(c.lo);}else if(c.b){cancelAnimationFrame(cnt);shown=0;$("figT").textContent="बढीमा यति ठूलो घर";$("figN").textContent="करिब "+area(c.b/L.r/SLAB)+" वर्गफिट";}else shown=0;
   if(c.A){
@@ -286,13 +281,12 @@ function render(){
   const pr=$("print");if(pr)pr.addEventListener("click",()=>window.print());
   try{localStorage.setItem("ep-ghar",JSON.stringify(S));}catch(e){}
 }
-let first=true,hs;
 const watch=window.IntersectionObserver?new IntersectionObserver(es=>{if(!seen&&es.some(e=>e.isIntersecting)){seen=true;watch.disconnect();const c=calc();if(c.A)play(c);}},{threshold:.7}):null;
 ["len","wid","bud"].forEach(id=>{$(id).value=S[id];$(id).addEventListener("input",e=>{S[id]=e.target.value;render();});});
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.mode;render();}));
 document.querySelectorAll("#fl button").forEach(b=>b.addEventListener("click",()=>{S.fl=num(b.dataset.v);render();}));
 document.querySelectorAll("#lv button").forEach(b=>b.addEventListener("click",()=>{S.lv=b.dataset.v;render();}));
-document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();hs();hs=epBuild($("hero"),pic(calc()),130);
+document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();
   b.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}));
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();
