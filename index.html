@@ -1832,6 +1832,7 @@
 </div>
 
 <script src="lang-ne.js"></script>
+<script src="menu.js"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -2111,38 +2112,47 @@ function applyProfile(){
 
 //// ===== sidebar nav =====
 const sbNav=document.getElementById("sbNav");
+// the drawn 3D pictures come from menu.js; without that file the plain icons stay
+function navPic(key,plain,cls){return window.epIcon?`<span class="${cls||"pl"}">${epIcon(key)}</span>`:`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${plain}</svg>`;}
+function navGroup(name,count){
+  if(window.epNavGroup){const s=epNavGroup(name,count);sbNav.appendChild(s);return s.body;}
+  const lab=document.createElement("div");lab.className="nav-grp";lab.textContent=name;sbNav.appendChild(lab);return sbNav;
+}
 function renderNav(){
   sbNav.innerHTML="";
   // Home / Dashboard at top
   const home=document.createElement("button");home.className="nav-item nav-home";home.setAttribute("aria-current",state.cat==="home");
-  home.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg><span class="nm">Home / Dashboard</span>`;
+  home.innerHTML=`${navPic("home",'<path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/>')}<span class="nm">Home / Dashboard</span>`;
   home.addEventListener("click",()=>{goCat("home");});
   sbNav.appendChild(home);
   // Manage: Projects / Clients / Templates
-  const mlab=document.createElement("div");mlab.className="nav-grp";mlab.textContent="Manage";sbNav.appendChild(mlab);
-  [["Projects",'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',openProjects],
-   ["Clients",'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',openClients],
-   ["Templates",'<path d="M4 4h16v4H4zM4 11h7v9H4zM14 11h6v9h-6z"/>',openTemplates],
-   ["BOQ Templates (by category)",'<path d="M9 2h6a2 2 0 0 1 2 2v0h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1M9 2a2 2 0 0 0-2 2M9 2a2 2 0 0 1 2 2h2M8 12h8M8 16h5"/>',openBoqTpl],
-   ["Drawing / Photo Estimator",'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',openDrawEst],
-   ["Master Rates &amp; Services",'<path d="M3 9h18M9 21V9M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>',openMaterials],
-   ["Calculator + Converter",'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h4M8 18h.01M12 18h.01"/>',openCalc]
-  ].forEach(([nm,ic,fn])=>{const b=document.createElement("button");b.className="nav-item";b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><span class="nm">${nm}</span>`;b.addEventListener("click",()=>{document.body.classList.remove("nav-open");fn();});sbNav.appendChild(b);});
+  const manage=navGroup("Manage",7);
+  [["Projects",'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',openProjects,"projects"],
+   ["Clients",'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',openClients,"clients"],
+   ["Templates",'<path d="M4 4h16v4H4zM4 11h7v9H4zM14 11h6v9h-6z"/>',openTemplates,"templates"],
+   ["BOQ Templates (by category)",'<path d="M9 2h6a2 2 0 0 1 2 2v0h1a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1M9 2a2 2 0 0 0-2 2M9 2a2 2 0 0 1 2 2h2M8 12h8M8 16h5"/>',openBoqTpl,"boqtpl"],
+   ["Drawing / Photo Estimator",'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',openDrawEst,"drawing"],
+   ["Master Rates &amp; Services",'<path d="M3 9h18M9 21V9M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/>',openMaterials,"rates"],
+   ["Calculator + Converter",'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h4M8 18h.01M12 18h.01"/>',openCalc,"calc"]
+  ].forEach(([nm,ic,fn,pic])=>{const b=document.createElement("button");b.className="nav-item";b.innerHTML=`${navPic(pic,ic)}<span class="nm">${nm}</span>`;b.addEventListener("click",()=>{document.body.classList.remove("nav-open");fn();});manage.appendChild(b);});
   GROUPS.forEach(grpName=>{
-    const lab=document.createElement("div");lab.className="nav-grp";lab.textContent=grpName;sbNav.appendChild(lab);
-    Object.entries(CATS).filter(([,c])=>c.grp===grpName).forEach(([key,c])=>{
+    const list=Object.entries(CATS).filter(([,c])=>c.grp===grpName);
+    if(!list.length)return;
+    const box=navGroup(grpName,list.length);
+    list.forEach(([key,c])=>{
       const b=document.createElement("button");b.className="nav-item";b.dataset.key=key;b.setAttribute("aria-current",state.cat===key);
-      b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_ICON[grpName]}</svg><span class="nm">${c.nm}</span>${c.custom?'<span class="nav-del" title="Delete category">✕</span>':''}`;
+      b.innerHTML=`${navPic(key,CAT_ICON[grpName])}<span class="nm">${c.nm}</span>${c.custom?'<span class="nav-del" title="Delete category">✕</span>':''}`;
       b.addEventListener("click",()=>{goCat(key);});
       if(c.custom){const dx=b.querySelector(".nav-del");if(dx)dx.addEventListener("click",e=>deleteCustomCat(key,e));}
-      sbNav.appendChild(b);
+      box.appendChild(b);
     });
   });
   // + Add Custom Category
   const addCat=document.createElement("button");addCat.className="nav-item nav-addcat";
-  addCat.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span class="nm">Add Custom Category</span>`;
+  addCat.innerHTML=`${navPic("custom",'<path d="M12 5v14M5 12h14"/>')}<span class="nm">Add Custom Category</span>`;
   addCat.addEventListener("click",addCustomCategory);
   sbNav.appendChild(addCat);
+  if(window.epNavShow)epNavShow(sbNav);
   // theme dots
   const td=document.getElementById("themeDots");td.querySelectorAll(".theme-dot").forEach(x=>x.remove());
   Object.entries(THEMES).forEach(([key,t])=>{
@@ -2154,6 +2164,7 @@ function renderNav(){
 function goCat(key){
   state.cat=key;save();
   sbNav.querySelectorAll(".nav-item").forEach(t=>t.setAttribute("aria-current",(t.dataset.key||(t.classList.contains('nav-home')?'home':''))===key));
+  if(window.epNavShow)epNavShow(sbNav);
   document.body.classList.remove("nav-open");
   switchCat();
 }
@@ -2225,12 +2236,18 @@ function renderHome(){
   rec.innerHTML=recent.length?recent.map(pr=>{const amt=boqGrand(pr.boq),col=({Draft:"#6b7689",Sent:"#d9911f",Approved:"#1c7a44"})[pr.status||"Draft"];return `<div class="recent-row" data-pid="${pr.id}"><span class="st-badge" style="background:${col};color:#fff">${(pr.status||"Draft")[0]}</span><span class="rn"><b>${esc(pr.name)}</b><span>${esc(pr.client||"—")}</span></span><span class="ra">${amt>0?money(amt):"—"}</span></div>`;}).join(""):`<div class="dash-empty">No projects yet.<br>Saved quotations appear here.</div>`;
   rec.querySelectorAll(".recent-row").forEach(r=>r.addEventListener("click",()=>openProjects()));
   const lg=document.getElementById("launchGrid");lg.innerHTML="";
-  Object.entries(CATS).forEach(([key,c])=>{
+  const tile=(key,c,to)=>{
     const b=document.createElement("button");b.className="launch";
-    b.innerHTML=`<span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_ICON[c.grp]}</svg></span><span class="lt"><span class="ln">${c.nm}</span><span class="ld">${c.grp}</span></span>`;
+    b.innerHTML=(window.epIcon?navPic(key,"","li"):`<span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CAT_ICON[c.grp]}</svg></span>`)+`<span class="lt"><span class="ln">${c.nm}</span>${window.epIcon?"":`<span class="ld">${c.grp}</span>`}</span>`;
     b.addEventListener("click",()=>goCat(key));
-    lg.appendChild(b);
-  });
+    to.appendChild(b);
+  };
+  if(window.epIcon)GROUPS.forEach(g=>{
+    const list=Object.entries(CATS).filter(([,c])=>c.grp===g);if(!list.length)return;
+    const t=document.createElement("div");t.className="lg-t";t.textContent=g;
+    const r=document.createElement("div");r.className="lg-r";
+    list.forEach(([key,c])=>tile(key,c,r));lg.append(t,r);
+  });else Object.entries(CATS).forEach(([key,c])=>tile(key,c,lg));
 }
 document.getElementById("homeOpenBoq").addEventListener("click",()=>{renderQuote();overlay.classList.add("open");});
 document.getElementById("homeEditProfile").addEventListener("click",()=>openProfile(false));
