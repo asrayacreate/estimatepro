@@ -285,7 +285,7 @@ var MODELS=[["curve","गोलो आर्क"],["tower","इँटाको �
 var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",stone:"tower",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
   ".eppic{position:relative;overflow:hidden;background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
-  ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.in{opacity:1}"+
+  ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
   ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
 document.head.appendChild(st);
@@ -299,7 +299,7 @@ window.epPhoto=function(el,o){
   var im=new Image();im.decoding="async";if(o.small)im.loading="lazy";im.alt=o.small?"":o.alt||"घरको चित्र";
   function show(){if(el._u!==u){im.remove();return;}
     if(el._svg){el._svg.remove();el._svg=el._h=null;}
-    im.classList.add("in");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
+    im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
   im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
   im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
   el._im=im;el.appendChild(im);im.src=u;
