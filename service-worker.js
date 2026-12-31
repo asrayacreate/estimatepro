@@ -1,7 +1,7 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v10";
+const CACHE = "estimatepro-v9";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 const ASSETS = ["./", "ghar", "lang-ne.js", "house.js", "menu.js", "manifest.json",
   "ghar-img/box-2.5-6.webp", "ghar-img/corner-2-6.webp", "ghar-img/curve-1-6.webp",

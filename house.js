@@ -274,7 +274,7 @@ window.epBuild=function(el,o,ms,each,done){
 };
 })();
 
-/* Pictures of the same kind of houses, made by us in 3D (ghar-img/<model>-<storeys>-<stage>.webp, t: small, xc xb xs xw xa: see-through with one part in colour).
+/* Pictures of the same kind of houses, made by us in 3D (ghar-img/<model>-<storeys>-<stage>.webp, t: small).
    epPhoto(el, {m, f, k, alt, small, still}) shows one; if it can't be loaded, the drawn house above stands in.
    A picture is kept by the browser under its name, so a changed picture needs a new name. */
 (function(){
@@ -306,7 +306,7 @@ window.epPhoto=function(el,o){
 };
 function drawn(el,o){ // no picture (offline and never opened): the drawing
   if(!window.epHouse)return;var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
-  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small||typeof o.k==="string"?6:o.k,thumb:o.small?1:0,alt:o.alt});
+  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
 }
 window.epPhoto.models=MODELS;
 window.epPhoto.get=function(o){var i=new Image();i.src=src(o);return i;};
