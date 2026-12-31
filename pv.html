@@ -8,6 +8,8 @@ const q=new URLSearchParams(location.search);const sets={
  n:[["index.html",{home:1,cat:"brick"},0],["index.html",{home:1,menu:1,grp:"Interior"},0],["index.html",{home:1,menu:1,grp:"MEP"},0]],
  p:[["index.html",{},0],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},0],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},"site",2]],
  e:[["index.html",{home:1},0],["ghar.html",{len:"60",wid:"30",fl:"3",lv:"good"},0],["ghar.html",{bud:"40",fl:"1.5",lv:"basic"},0]],
+ x:[["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},0],["ghar.html",{len:"40",wid:"25",fl:"2",lv:"good",md:"slope"},0],["ghar.html",{bud:"60",fl:"1.5",lv:"mid",md:"terrace"},0]],
+ y:[["index.html",{},0],["index.html",{home:1},0],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid",md:"tower"},"site",2]],
  d:[["index.html",{},0],["index.html",{home:1},0],["ghar.html",{},0]]};
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{for(const [u,o,at,st] of sets[q.get("s")||"a"]){try{localStorage.clear();sessionStorage.clear();if(indexedDB.databases)for(const x of await indexedDB.databases())indexedDB.deleteDatabase(x.name)}catch(e){}
@@ -19,6 +21,7 @@ const W=ms=>new Promise(r=>setTimeout(r,ms));
  if(u!=="ghar.html"){await W(500);continue;}
  if(o.bud){d.querySelector('[data-mode=budget]').click();I("bud",o.bud);}if(o.len){I("len",o.len);I("wid",o.wid);}
  if(o.fl)d.querySelector('#fl [data-v="'+o.fl+'"]').click();if(o.lv)d.querySelector('#lv [data-v="'+o.lv+'"]').click();
+ if(o.md)d.querySelector('#md [data-v="'+o.md+'"]').click();
  await W(600);if(at){d.getElementById(at).scrollIntoView();w.scrollBy(0,at==="site"?-10:0);await W(300);if(st!=null){d.querySelector('.tl [data-st="'+st+'"]').click();}}}
  await W(2500);document.title="ready";})();
 </script></body></html>

@@ -1,16 +1,19 @@
 /* EstimatePro: a house drawn from its own measurements.
-   epHouse(el, {l, w, f, lv, k, dims}) draws into el.
+   epHouse(el, {l, w, f, m, lv, k, dims}) draws into el.
    l, w: front and depth in feet. f: storeys (1, 1.5, 2, 3). lv: basic | mid | good.
+   m: which of the modern designs in epHouse.models. They are our own drawings, only a picture: no cost depends on them.
    k: how far it is built, -1 (empty site) to 6 (finished); same order as the seven stages of the cost.
    dims: write the measurements on it, for example {l:"32 फिट", w:"26 फिट"}. */
 (function(){
 "use strict";
 var OX=.5,OY=.26,H=10,G=212,SOIL=220,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,uid=0;
 var LOOK={
-  basic:{wall:"#f2dfb4",side:"#d3bd8c",frame:"#7a4a2a",glass:"#9cc3cc",door:"#7a4a2a",rail:"#8b8f90"},
-  mid:{wall:"#ee9d62",side:"#c97842",frame:"#ffffff",glass:"#8fc4d4",door:"#5b3320",rail:"#ffffff"},
-  good:{wall:"#f7f3ea",side:"#d5cfc2",frame:"#2c3437",glass:"#7fb8cb",door:"#4a2a1c",rail:"#2c3437"}
+  basic:{wall:"#f3ecdd",side:"#d2c8b3",band:"#fffdf7",bandS:"#c9c1b0",acc:"#7f959b",accS:"#64797f",frame:"#ffffff",glass:"#7fb0bf",door:"#8a5a34",roof:"#6d7f86"},
+  mid:{wall:"#fbfaf6",side:"#d3d8d9",band:"#ffffff",bandS:"#bfc7ca",acc:"wood",accS:"woodS",frame:"#38434a",glass:"#6fa5b8",door:"#9a6335",roof:"#46535a"},
+  good:{wall:"#f5f4ef",side:"#c8cac8",band:"#353f45",bandS:"#232b30",acc:"stone",accS:"stoneS",frame:"#1d2528",glass:"#5f98ae",door:"#a8703c",roof:"#2c363b"}
 };
+var MODELS=[["box","बक्स घर"],["open","खुला बार्दली"],["slope","भिरालो छाना"],["tower","ठाडो सहरी"],["terrace","छत बगैँचा"]];
+var TOP={box:3.6,open:3.4,slope:8.6,tower:7.4,terrace:10.6};
 var css=".eph{display:block;width:100%;height:100%;overflow:visible}"+
   ".eph .p{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.9,.3,1.15),opacity .3s}"+
   ".eph text{font:700 13px 'Anek Devanagari',Mukta,sans-serif}";
@@ -21,101 +24,237 @@ css+="@keyframes ephnew{from{opacity:0;transform:translateY(-34px)}}.eph .nw{ani
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 function draw(o,oldN){
-  var L=o.l,W=o.w,n=Math.ceil(o.f),half=o.f%1>0,c=LOOK[o.lv]||LOOK.mid,id=o.id,out=[];
-  var full=L+OX*W+12.2,s=Math.min(340/full,198/(n*H+OY*W+6),58/(OY*W)),x0=12+6.8*s+(340-full*s)/2;
+  var L=o.l,W=o.w,n=Math.ceil(o.f),half=o.f%1>0,c=LOOK[o.lv]||LOOK.mid,id=o.id,out=[],M=TOP[o.m]?o.m:"box",good=o.lv==="good",plain=o.lv==="basic";
+  var full=L+OX*W+12.2,s=Math.min(340/full,200/(n*H+TOP[M]+OY*W+1.5),58/(OY*W)),x0=12+6.8*s+(340-full*s)/2;
   function X(x,z){return x0+(x+OX*z)*s;}function Y(y,z){return G-(y+OY*z)*s;}
   function pt(a){return X(a[0],a[2]).toFixed(1)+","+Y(a[1],a[2]).toFixed(1);}
-  function poly(a,fill,x){return '<polygon points="'+a.map(pt).join(" ")+'" fill="'+fill+'"'+(x||"")+'/>';}
+  function mat(f){return /^(wood|stone)/.test(f)?"url(#"+id+f+")":f;}
+  function poly(a,fill,x){return '<polygon points="'+a.map(pt).join(" ")+'" fill="'+mat(fill)+'"'+(x||"")+'/>';}
   function front(x1,x2,y1,y2,z,fill,x){return poly([[x1,y1,z],[x2,y1,z],[x2,y2,z],[x1,y2,z]],fill,x);}
   function side(z1,z2,y1,y2,x,fill,e){return poly([[x,y1,z1],[x,y1,z2],[x,y2,z2],[x,y2,z1]],fill,e);}
   function top(x1,x2,z1,z2,y,fill){return poly([[x1,y,z1],[x2,y,z1],[x2,y,z2],[x1,y,z2]],fill);}
+  function edge(f){return ' stroke="'+mat(f)+'" stroke-width=".9"';} // paint covers the brick right to its edges
   function box(x1,x2,y1,y2,z1,z2,a,b,d){return top(x1,x2,z1,z2,y2,a)+side(z1,z2,y1,y2,x2,d)+front(x1,x2,y1,y2,z1,b);}
-  function add(stage,floor,m){out.push('<g class="p p'+stage+(oldN&&floor>=oldN?" nw":"")+'">'+m+"</g>");}
-  var nb=Math.max(1,Math.min(6,Math.round(L/12))),nd=Math.max(1,Math.min(4,Math.round(W/13))),i,b,m,g,q;
-  var brick="url(#"+id+"b)",brickS="url(#"+id+"c)",O=3;
+  function line(p,col,w){return '<path d="'+p.map(function(q){return "M"+q.map(pt).join("L");}).join("")+'" fill="none" stroke="'+col+'" stroke-width="'+w.toFixed(2)+'"/>';}
+  function add(stage,floor,m){if(m)out.push('<g class="p p'+stage+(oldN&&floor>=oldN?" nw":"")+'">'+m+"</g>");}
+  var brick="url(#"+id+"b)",brickS="url(#"+id+"c)",B0=1.4,fw=Math.max(.9,.32*s),i,b;
 
-  // जग: footings in the cut ground, then the plinth
-  m="";for(b=0;b<=nb;b++){var fx=X(L*b/nb,0);m+='<path d="M'+(fx-2.4)+' '+SOIL+'h4.8v17h5.6v7h-16v-7h5.6z" fill="#cfcdc6"/>';}
-  add(0,0,m);
-  add(0,0,box(-1,L+1,0,1.5,-1,W,"#d9d7d0","#b4b2ab","#98968f"));
-
-  for(i=0;i<n;i++){
-    var a=half&&i===n-1?L*.45:0,y=1.5+i*H,t=y+H-.8,bays=a?Math.max(1,Math.round(nb*.55)):nb,bw=(L-a)/bays,cw=Math.max(.9,2/s);
-    // पिल्लर
-    m="";for(b=0;b<=bays;b++)m+=front(a+b*bw-(b?cw:0),a+b*bw+(b?0:cw),y,t,W,"#a9a79f");
-    for(b=nd;b>0;b--)m+=side(W*b/nd-cw,W*b/nd,y,t,L,"#8f8d86");
-    for(b=0;b<=bays;b++){q=a+b*bw-(b===bays?cw:b?cw/2:0);m+=front(q,q+cw,y,t,0,"#c3c1b9");}
-    add(1,i,m);
-    // गारो, त्यसमाथि रङ
-    add(2,i,side(0,W,y,t,L,brickS)+front(a,L,y,t,0,brick));
-    m=side(0,W,y,t,L,c.side)+front(a,L,y,t,0,c.wall);
-    if(o.lv==="good")m+=front(a,a+bw*.3,y,t,0,"url(#"+id+"s)");
-    if(o.lv==="basic")m+=side(0,W,y,y+2.6,L,"#a8583a")+front(a,L,y,y+2.6,0,"#c06a45");
-    add(6,i,m);
-    // झ्याल र ढोका
-    m=g="";var big=o.lv==="good",door=i===0?Math.floor(bays/2):-1,ww=big?.6:.46,sl=y+(big?1.6:3),hd=y+7.6,fr=Math.max(.35,1/s);
-    for(b=0;b<bays;b++){
-      var wx=a+b*bw+bw*(big&&!b?.36:(1-ww)/2),we=Math.min(wx+bw*ww,a+(b+1)*bw-.8);
-      if(b===door){q=Math.min(4,bw*.4);wx=a+b*bw+(bw-q)/2;
-        m+=front(wx-fr,wx+q+fr,y,y+7.6,0,c.frame)+front(wx,wx+q,y,y+7.2,0,c.door)+'<circle cx="'+X(wx+q*.8,0).toFixed(1)+'" cy="'+Y(y+3.4,0).toFixed(1)+'" r="1.1" fill="#f0c04a"/>';continue;}
-      m+=front(wx-fr,we+fr,sl-fr,hd+fr,0,c.frame)+front(wx,we,sl,hd,0,c.glass)+front((wx+we-fr)/2,(wx+we+fr)/2,sl,hd,0,c.frame);
-      g+=front(wx,(wx+we-fr)/2,sl,hd,0,"#ffd978")+front((wx+we+fr)/2,we,sl,hd,0,"#ffe6a3");
-    }
-    for(b=0;b<nd;b++){var dz=W/nd,z1=b*dz+dz*.28,z2=b*dz+dz*.72;
-      m+=side(z1-fr,z2+fr,sl-fr,hd+fr,L,c.frame)+side(z1,z2,sl,hd,L,c.glass);g+=side(z1,z2,sl,hd,L,"#f3c65c");}
-    add(3,i,m);add(5,i,'<g opacity=".62">'+g+"</g>");
-    // छत ढलान, छज्जासहित
-    add(1,i,box(a-(a?0:O),L+O,t,y+H,-O,W,"#dedcd5","#c6c4bc","#a2a099"));
-    // बार्दली वा छतको रेलिङ
-    var up=i<n-1,rx=up&&half&&i===n-2?L*.45:null;
-    if(up){m="";var ry=y+H,e=rx!==null?rx:L+O;
-      for(q=-O;q<=e+.01;q+=Math.max(2.4,(e+O)/16))m+=front(q,q+Math.max(.25,.9/s),ry,ry+3,-O,c.rail);
-      m+=front(-O,e,ry+2.7,ry+3.1,-O,c.rail);if(rx===null){for(q=0;q<=W;q+=Math.max(3,W/8))m+=side(q,q+Math.max(.4,1.4/s),ry,ry+3,L+O,c.rail);m+=side(-O,W,ry+2.7,ry+3.1,L+O,c.rail);}
-      out.push("@"+(i+1)+"@"+m);}
+  /* ---- the parts every design is put together from ---- */
+  // columns, then brick, then paint; f and d are the front and the side finish
+  function wall(i,a,b,z0,z1,y,t,f,d){
+    var nb=Math.max(1,Math.min(6,Math.round((b-a)/12))),nd=Math.max(1,Math.min(4,Math.round((z1-z0)/13))),cw=Math.max(.9,2/s),m="",k,q;
+    for(k=nd;k>0;k--)m+=side(z0+(z1-z0)*k/nd-cw,z0+(z1-z0)*k/nd,y,t,b,"#8f8d86");
+    for(k=0;k<=nb;k++){q=a+(b-a)*k/nb-(k===nb?cw:k?cw/2:0);m+=front(q,q+cw,y,t,z0,"#c3c1b9");}
+    add(1,i,m);add(2,i,side(z0,z1,y,t,b,brickS)+front(a,b,y,t,z0,brick));add(6,i,side(z0,z1,y,t,b,d||c.side,edge(d||c.side))+front(a,b,y,t,z0,f||c.wall,edge(f||c.wall)));
   }
-  // माथिल्लो छत
-  var ra=half?L*.45:0,R=1.5+n*H,P=2.8;
-  function par(f,sd,inn){return front(ra,L,R,R+P,W,inn)+(ra?"":side(0,W,R,R+P,ra,inn));}
-  function parF(f,sd){return side(0,W,R,R+P,L,sd)+front(ra,L,R,R+P,0,f);}
-  add(2,n-1,par(0,0,brickS));add(6,n-1,par(0,0,c.side));
-  var tx=X(ra+(L-ra)*.7,W*.62),ty=Y(R,W*.62),r=Math.max(5,Math.min(10,2.2*s));
-  m='<rect x="'+(tx-r)+'" y="'+(ty-r*2.3)+'" width="'+2*r+'" height="'+r*2.3+'" fill="#2b2f31"/><ellipse cx="'+tx+'" cy="'+(ty-r*2.3)+'" rx="'+r+'" ry="'+r*.32+'" fill="#4a5053"/><path d="M'+(tx-r)+' '+(ty-r*1.5)+'h'+2*r+'M'+(tx-r)+' '+(ty-r*.8)+'h'+2*r+'" stroke="#4a5053" stroke-width="1"/>';
-  if(o.lv!=="basic"){var sx=X(ra+(L-ra)*.28,W*.6),sy=Y(R,W*.6),u=r*1.5;
-    m+='<path d="M'+(sx-u)+' '+(sy-2)+'h'+2*u+'l'+u*.5+' -'+u*1.05+'h-'+2*u+'z" fill="#24507e" stroke="#cfe3ee" stroke-width="1"/><path d="M'+(sx-u*.33)+' '+(sy-2)+'l'+u*.5+' -'+u*1.05+'M'+(sx+u*.33)+' '+(sy-2)+'l'+u*.5+' -'+u*1.05+'" stroke="#cfe3ee" stroke-width=".8"/>';}
-  add(5,n-1,m);
-  add(2,n-1,parF(brick,brickS));add(6,n-1,parF(c.wall,c.side)+front(ra-.4,L+.4,R+P-.4,R+P+.3,-.3,"#ffffff"));
-  // भुइँ र टाइल: the tiled steps at the door
-  var db=Math.floor(nb/2)*(L/nb)+(L/nb)/2,sw=Math.min(5,L/nb*.4);
-  add(4,0,box(db-sw,db+sw,0,.75,-4.6,-1,"#e9d9c4","#b98b63","#94694a")+box(db-sw+.8,db+sw-.8,.75,1.5,-2.8,-1,"#f1e5d4","#c89a72","#94694a"));
-  // तुलसीको मठ
-  var qx=X(L*.93,-5),qy=Y(0,-5),z=Math.max(.8,Math.min(1.3,s/6));
-  add(6,0,'<g transform="translate('+qx.toFixed(1)+' '+qy.toFixed(1)+') scale('+z+')"><path d="M-6 0h12l-1.5-9h-9z" fill="#c2553a"/><path d="M-7-9h14v-2.4h-14z" fill="#f2dfb4"/><path d="M0-11c-6-1-7-7-4-9 0-4 6-5 7-1 4 1 4 8-3 10z" fill="#2f6b4f"/></g>');
-  // railings go in front of the storey above them
-  var html="",hold=null;
-  for(i=0;i<out.length;i++){if(out[i].charAt(0)==="@"){q=out[i].split("@");hold='<g class="p p6'+(oldN&&+q[1]>=oldN?" nw":"")+'">'+q[2]+"</g>";continue;}
-    html+=out[i];if(hold&&out[i].indexOf('class="p p5')>0){html+=hold;hold=null;}}
-  if(hold)html+=hold;
+  // a slab: concrete first, painted at the end
+  function slab(i,x1,x2,y1,y2,z0,z1,fl){
+    add(1,i,box(x1,x2,y1,y2,z0,z1,"#dedcd5","#c6c4bc","#a2a099"));
+    add(6,i,box(x1,x2,y1,y2,z0,z1,fl||(good?"#c9ccca":"#e9ebe9"),c.band,c.bandS));
+  }
+  function lid(i,a,b,z0,z1,y){add(1,i,top(a,b,z0,z1,y,"#dedcd5"));add(6,i,top(a,b,z0,z1,y,good?"#c9ccca":"#eceeec"));}
+  function clad(i,m){add(6,i,m);}
+  function glass(i,x1,x2,y1,y2,z,p){
+    if(x2-x1<.8)return;p=p||Math.max(1,Math.round((x2-x1)/4.6));var g=[],k,w=x2-x1,h=y2-y1;
+    for(k=1;k<p;k++)g.push([[x1+w*k/p,y1,z],[x1+w*k/p,y2,z]]);g.push([[x1,y1,z],[x2,y1,z],[x2,y2,z],[x1,y2,z],[x1,y1,z]]);
+    add(3,i,front(x1,x2,y1,y2,z,c.glass)+poly([[x1+w*.12,y1,z],[x1+w*.34,y1,z],[x1+w*.62,y2,z],[x1+w*.4,y2,z]],"#fff",' opacity=".2"')+line(g,c.frame,fw));
+    add(5,i,front(x1,x2,y1,y1+h*.98,z,"url(#"+id+"g)"));
+  }
+  function glassS(i,z1,z2,y1,y2,x){
+    add(3,i,side(z1,z2,y1,y2,x,c.glass)+line([[[x,y1,z1],[x,y1,z2],[x,y2,z2],[x,y2,z1],[x,y1,z1]],[[x,y1,(z1+z2)/2],[x,y2,(z1+z2)/2]]],c.frame,fw*.9));
+    add(5,i,side(z1,z2,y1,y2,x,"url(#"+id+"g)"));
+  }
+  function sideWins(i,z0,z1,y,t,x){var nd=Math.max(1,Math.min(3,Math.round((z1-z0)/14))),d=(z1-z0)/nd,k;for(k=0;k<nd;k++)glassS(i,z0+k*d+d*.26,z0+k*d+d*.74,y+(good?1:2.6),t-1.3,x);}
+  function door(x,y,z){var q=3.6;add(3,0,front(x-.35,x+q+.35,y,y+7.7,z,c.frame)+front(x,x+q,y,y+7.4,z,c.door)+line([[[x+q*.8,y+2,z],[x+q*.8,y+5,z]]],"#f3e6c8",Math.max(1.1,.3*s)));}
+  function rail(i,x1,x2,y,z,zs,xs){ // along the front, and along the right side from z to zs
+    var m="",g=[],k,h=3,col=plain?"#8d989c":good?"#2c363b":"#7b878c";
+    if(plain){for(k=1;k<4;k++)g.push([[x1,y+h*k/3,z],[x2,y+h*k/3,z]].concat(zs!=null?[[x2,y+h*k/3,zs]]:[]));}
+    else{m+=(zs!=null?side(z,zs,y,y+h,x2,"rgba(150,200,214,.42)"):"")+front(x1,x2,y,y+h,z,"rgba(176,219,231,.5)");g.push([[x1,y+h,z],[x2,y+h,z]].concat(zs!=null?[[x2,y+h,zs]]:[]));}
+    var np=Math.max(1,Math.round((x2-x1)/7));for(k=0;k<=np;k++)g.push([[x1+(x2-x1)*k/np,y,z],[x1+(x2-x1)*k/np,y+h,z]]);
+    if(zs!=null)g.push([[x2,y,zs],[x2,y+h,zs]]);
+    add(6,i,m+line(g,col,Math.max(.9,.26*s)));
+  }
+  // thin upright strips in front of a wall
+  function fins(i,x1,x2,y1,y2,z,col,gap){var g=[],q;gap=Math.max(gap||1.1,2.6/s);for(q=x1;q<=x2+.01;q+=gap)g.push([[q,y1,z],[q,y2,z]]);add(6,i,line(g,col,Math.max(1,.42*s)));}
+  function post(i,x,y1,y2,z,col){var w=Math.max(.55,1.6/s);add(1,i,front(x,x+w,y1,y2,z,"#a9a79f"));add(6,i,box(x,x+w,y1,y2,z,z+w,col,col,"#1b2226"));}
+  // an opening set back into the wall: we look in from the right and from above
+  function recess(i,x1,x2,y1,y2,z,d,back,fl,p){
+    var bx=x2-OX*d,by=y2-OY*d;
+    add(2,i,front(x1,x2,y1,y2,z,"#7c7a73"));
+    add(6,i,front(x1,bx,y1,by,z+d,back)+poly([[x1,y1,z],[x1,y1,z+d],[x1,by,z+d],[x1,y2,z]],c.side)+poly([[x1,y1,z],[x2,y1,z],[bx,y1,z+d],[x1,y1,z+d]],fl||"#d9c3a4")+poly([[x1,y2,z],[x2,y2,z],[bx,by,z+d],[x1,by,z+d]],good?"#8a5f3a":"#c9cdcc")+poly([[x2,y1,z],[x2,y2,z],[bx,by,z+d],[bx,y1,z+d]],good?"#4d5558":"#aeb6b8"));
+    if(bx-x1>3)glass(i,x1+(bx-x1)*.16,bx-(bx-x1)*.06,y1,by-.5,z+d,p);
+  }
+  function bush(i,x,y,z,k){var a=X(x,z),b=Y(y,z),v=k*s;add(6,i,'<g transform="translate('+a.toFixed(1)+" "+b.toFixed(1)+") scale("+v.toFixed(3)+')"><path d="M-2 0q-1.4-1.6 0-2.6-.2-2 1.6-2 1.4-1.4 2.6 0 1.8 0 1.4 2 1.3 1.2 0 2.6z" fill="#3c7a52"/><path d="M-1.2-.9q-.4-1.4.8-1.7 0-1.5 1.4-1.3" fill="none" stroke="#6fae7c" stroke-width=".5" stroke-linecap="round"/></g>');}
+  // water tank and solar panels on a flat roof
+  function roofKit(i,a,b,y,z0,z1){
+    var r=Math.max(4,Math.min(8,1.7*s)),tx=X(a+(b-a)*.8,z0+(z1-z0)*.72),ty=Y(y,z0+(z1-z0)*.72);
+    var m='<rect x="'+(tx-r)+'" y="'+(ty-r*2)+'" width="'+2*r+'" height="'+r*2+'" fill="#30383b"/><ellipse cx="'+tx+'" cy="'+(ty-r*2)+'" rx="'+r+'" ry="'+r*.32+'" fill="#59646a"/><path d="M'+(tx-r)+' '+(ty-r*1.2)+'h'+2*r+'" stroke="#59646a"/>';
+    if(!plain){var k,w=Math.min(5,(b-a)*.16),x=a+(b-a)*.14,zm=z0+(z1-z0)*.45,h=2.4;for(k=0;k<3;k++){var u=x+k*(w+.4);m+=poly([[u,y+.3,zm],[u+w,y+.3,zm],[u+w,y+h,zm+3.6],[u,y+h,zm+3.6]],"#24507e",' stroke="#cfe3ee" stroke-width=".9"');}}
+    add(5,i,m);
+  }
+  function roof(i,a,b,y,z0,z1,P){ // flat roof with a low wall round it
+    var th=.5;add(6,i,front(a,b,y,y+P,z1,c.side)+side(z0,z1,y,y+P,a,c.side));
+    roofKit(i,a,b,y,z0,z1);
+    add(2,i,side(z0,z1,y,y+P,b,brickS)+front(a,b,y,y+P,z0,brick));
+    add(6,i,side(z0,z1,y,y+P,b,c.side,edge(c.side))+front(a,b,y,y+P,z0,c.wall,edge(c.wall))+side(z0,z1,y+P-th,y+P+.15,b+.2,c.bandS)+front(a-.2,b+.2,y+P-th,y+P+.15,z0-.2,c.band));
+  }
+
+  /* ---- the ground: footings in the cut earth, plinth, steps ---- */
+  var nb=Math.max(1,Math.min(6,Math.round(L/12))),m="";
+  for(b=0;b<=nb;b++)m+='<path d="M'+(X(L*b/nb,0)-2.4)+' '+SOIL+'h4.8v17h5.6v7h-16v-7h5.6z" fill="#cfcdc6"/>';
+  add(0,0,m);
+  function plinth(x1,x2,z0){add(0,0,box(x1,x2,0,B0,z0,W,"#d9d7d0","#b4b2ab","#98968f"));add(4,0,box(x1,x2,B0-.3,B0,z0,W,"#e8dcc8","#c9b698","#a08d72"));}
+  function steps(x,z){var q=Math.max(2.6,Math.min(4.6,L*.12));add(4,0,box(x-q,x+q,0,B0*.5,z-3.2,z,"#e6dccd","#b9a88f","#8f8069")+box(x-q+.6,x+q-.6,B0*.5,B0,z-1.7,z,"#efe7da","#c6b59b","#8f8069"));}
+  function yo(i){return B0+i*H;}
+  function lo(i){return half&&i===n-1?L*.45:0;}
+  var R=yo(n),A=lo(n-1);
+
+  if(M==="box"){ // a framed box that hangs forward over a set back ground floor
+    plinth(-1,L+1,n>1?-1:-2);
+    if(n===1){
+      wall(0,0,L*.46,1.5,W,B0,R-.9,c.acc,c.accS);door(L*.27,B0,1.5);glass(0,L*.05,L*.2,B0+2.6,R-2.4,1.5,1);
+      slab(0,-2,L*.5,R-.9,R,-2.5,W);
+      wall(0,L*.4,L+1.4,-3.4,W,B0+.5,R+1.2);sideWins(0,1,W,B0,R,L+1.4);
+      recess(0,L*.4+1.2,L+.3,B0+1.4,R-.2,-3.4,2.6,c.acc);
+      roof(0,0,L*.4,R,-1,W,1.2);lid(0,L*.4,L+1.4,-3.4,W,R+1.2);roofKit(0,L*.4,L+1.4,R+1.2,-3.4,W);
+      steps(L*.27+1.8,-2);
+    }else{
+      wall(0,0,L,3,W,B0,yo(1)-.9,null,null);clad(0,front(0,L*.36,B0,yo(1)-.9,3,c.acc));door(L*.42,B0,3);
+      glass(0,L*.6,L*.96,B0+(plain?2.4:.6),yo(1)-1.8,3);glass(0,L*.08,L*.27,B0+3,yo(1)-2.4,3,2);sideWins(0,3,W,B0,yo(1)-.9,L);
+      post(0,-.6,B0,yo(1)-.9,-2.4,c.frame==="#ffffff"?"#8d989c":c.frame);post(0,L*.98,B0,yo(1)-.9,-2.4,c.frame==="#ffffff"?"#8d989c":c.frame);
+      steps(L*.42+1.8,-1);
+      for(i=1;i<n;i++){var a=lo(i),y=yo(i)-.9,t=yo(i+1)-(i===n-1?-.6:.9),sh=i%2?0:Math.min(5,L*.12),fr=1.25;
+        if(a){slab(i-1,-1.6,a+1,y,y+.9,-3.6,W);rail(i,-1.4,a,y+.9,-3.4);}
+        else if(sh){slab(i-1,-1.6,L+2,y,y+.9,-3.6,W);rail(i,-1.4,sh,y+.9,-3.4);}
+        a=a||sh-(sh?0:1.6);
+        var dark=i%2===0;
+        slab(i-1,a,L+2,y-.15,y+.6,-3.6,W);
+        wall(i,a,L+2,-3.6,W,y+.6,t,dark?c.acc:c.wall,dark?c.accS:c.side);
+        sideWins(i,2,W,yo(i),t-.6,L+2);
+        var mid=a+(L+2-a)*.4;
+        recess(i,mid,L+2-fr,y+fr+.4,t-fr,-3.6,2.8,dark?c.wall:c.acc);rail(i,mid,L+2-fr,y+fr+.4,-3.6);
+        glass(i,a+(mid-a)*.24,a+(mid-a)*.76,y+(good?2:3.4),t-fr-.6,-3.6,2);
+      }
+      lid(n-1,A||(n%2?Math.min(5,L*.12):-1.6),L+2,-3.6,W,R+.6);roofKit(n-1,A,L,R+.6,0,W);
+    }
+  }
+  else if(M==="open"){ // long thin slabs, glass from wall to wall
+    plinth(-2,L+3,-4);steps(L*.2,-4);
+    for(i=0;i<n;i++){var a=lo(i),y=yo(i),t=yo(i+1)-.8,sp=L-a;
+      wall(i,a,L,0,W,y,t);clad(i,front(a,a+sp*.13,y,t,0,c.acc));
+      if(i===0){door(L*.2-1.8,B0,0);glass(0,L*.36,L*.98,y+(plain?1.6:.2),t-.5,0);}
+      else glass(i,a+sp*.2,a+sp*.98,y+(plain?1.6:.2),t-.5,0);
+      if(plain)glassS(i,W*.3,W*.62,y+2.6,t-1.2,L);else{glassS(i,W*.03,W*.36,y+.2,t-.5,L);glassS(i,W*.56,W*.82,y+2.6,t-1.2,L);}
+      post(i,L+2,y,t,-3.6,good?"#2c363b":"#f0f1ef");if(!a)post(i,-1.6,y,t,-3.6,good?"#2c363b":"#f0f1ef");
+      if(i)rail(i,(a?a-1.6:-1.8),L+2.8,y,-4,W*.4);
+      if(a)rail(i,-1.8,a-1.6,y,-4);
+      slab(i,a-(a?2:2.4),L+3.2,t,yo(i+1),-4.6,W+1);
+    }
+    if(n>1&&!plain)fins(n-1,A+(L-A)*.03,A+(L-A)*.13,yo(n-1),R-.8,-3.9,o.lv==="mid"?"#a06a3a":"#8a5f3a");
+    roofKit(n-1,A,L,R,0,W);
+  }
+  else if(M==="slope"){ // two roof slopes at different heights with a strip of glass between
+    plinth(-1,L+1,-1);
+    for(i=0;i<n;i++){var a=lo(i),y=yo(i),last=i===n-1,t=yo(i+1)-(last?0:.8),sp=L-a,md=a+sp*.54;
+      wall(i,a,L,0,W,y,t);
+      if(i===0){door(L*.36,B0,0);glass(0,L*.07,L*.29,y+(good?.6:2.6),y+7.8,0);clad(0,front(L*.33,L*.36+4.6,y+8,t,0,c.acc));}
+      else glass(i,a+sp*.08,a+sp*.4,y+(good?.6:2.6),y+7.6,0);
+      sideWins(i,0,W,y,t,L);
+      clad(i,front(md,md+sp*.1,y,t,0,c.acc));glass(i,md+sp*.12,L-sp*.05,y+(plain?2.4:.3),y+8.2,0);
+      if(!last){slab(i,-2,L+2,t,yo(i+1),-2.6,W);
+        var nx=lo(i+1);if(nx){rail(i+1,-1.8,nx,yo(i+1),-2.4);}else rail(i+1,md,L+1.8,yo(i+1),-2.4,1);}
+    }
+    var a1=A,rg=A+(L-A)*.56,hl=Math.min(5.6,(L-A)*.2+1),e=2.2,hr=hl-2.2,eR=.4;
+    // front and right walls up to the slopes
+    var gl=[[a1,R,0],[rg,R,0],[rg,R+hl,0],[a1,R+.5,0]],gr=[[rg,R,0],[L,R,0],[L,R+eR,0],[rg,R+hr,0]];
+    add(2,n-1,poly(gl,brick)+poly(gr,brick));add(6,n-1,poly(gl,c.wall,edge(c.wall))+poly(gr,c.acc,edge(c.acc)));
+    if(hl>2.6)add(3,n-1,poly([[rg-(rg-a1)*.42,R+.2,0],[rg-.9,R+.2,0],[rg-.9,R+hl-1,0],[rg-(rg-a1)*.42,R+.5+(hl-.5)*.58-1,0]],c.glass)+line([[[rg-(rg-a1)*.42,R+.2,0],[rg-.9,R+.2,0],[rg-.9,R+hl-1,0],[rg-(rg-a1)*.42,R+.5+(hl-.5)*.58-1,0],[rg-(rg-a1)*.42,R+.2,0]]],c.frame,fw));
+    var sl=(hl-.5)/(rg-a1),sr=(hr-eR)/(L-rg),lx=a1-e,ly=R+.5-sl*e,rx=L+e,ry=R+eR-sr*e,z0=-e-.6,z1=W+1,th=.75;
+    // the strip of glass faces right, so it is seen above the lower slope
+    var lf=poly([[lx,ly+th,z0],[rg+.5,R+hl+th,z0],[rg+.5,R+hl+th,z1],[lx,ly+th,z1]],c.roof),fa=poly([[lx,ly,z0],[rg+.5,R+hl,z0],[rg+.5,R+hl+th,z0],[lx,ly+th,z0]],c.band);
+    add(1,n-1,poly([[lx,ly+th,z0],[rg+.5,R+hl+th,z0],[rg+.5,R+hl+th,z1],[lx,ly+th,z1]],"#c9c7c0")+poly([[lx,ly,z0],[rg+.5,R+hl,z0],[rg+.5,R+hl+th,z0],[lx,ly+th,z0]],"#a9a79f"));
+    add(6,n-1,lf);
+    add(3,n-1,side(0,W,R+hr,R+hl,rg,c.glass)+line([0,.25,.5,.75,1].map(function(q){return[[rg,R+hr,W*q],[rg,R+hl,W*q]];}),c.frame,fw*.8));add(5,n-1,side(0,W,R+hr,R+hl,rg,"url(#"+id+"g)"));
+    add(6,n-1,fa+side(z0,z1,R+hl,R+hl+th,rg+.5,c.bandS));
+    var rt=[[rg,R+hr+th,z0],[rx,ry+th,z0],[rx,ry+th,z1],[rg,R+hr+th,z1]],rf=[[rg,R+hr,z0],[rx,ry,z0],[rx,ry+th,z0],[rg,R+hr+th,z0]];
+    add(1,n-1,poly(rt,"#d3d1ca")+poly(rf,"#a9a79f"));
+    var seams=[];for(b=1;b<7;b++)seams.push([[rg,R+hr+th,z0+(z1-z0)*b/7],[rx,ry+th,z0+(z1-z0)*b/7]]);
+    add(6,n-1,poly(rt,plain?"#83969d":good?"#46535a":"#5f6f77")+line(seams,"rgba(255,255,255,.28)",Math.max(.8,.16*s))+side(z0,z1,ry,ry+th,rx,c.bandS)+poly(rf,c.band));
+    if(!plain){m="";for(b=0;b<2;b++){var u1=rg+(L-rg)*(.12+b*.4),u2=u1+(L-rg)*.34,za=W*.34,zb=W*.72;function yy(x){return R+hr+th+.15-sr*(x-rg);}m+=poly([[u1,yy(u1),za],[u2,yy(u2),za],[u2,yy(u2),zb],[u1,yy(u1),zb]],"#24507e",' stroke="#cfe3ee" stroke-width=".9"');}add(5,n-1,m);}
+    steps(L*.36+1.8,-1);
+  }
+  else if(M==="tower"){ // a tall stair wall with one long window, and upright strips
+    plinth(-1,L+1,-2);var tw=Math.max(6,Math.min(L*.27,13)),TT=R+5.2;
+    for(i=0;i<n;i++)if(lo(i))wall(i,0,tw,0,W*.45,yo(i),yo(i+1),c.acc,c.accS);
+    for(i=0;i<n;i++){var a=Math.max(tw,lo(i)),y=yo(i),t=yo(i+1)-.8,sp=L-a;
+      if(lo(i))rail(i,tw,a,y,-1.4);
+      wall(i,a,L,0,W,y,t);sideWins(i,0,W,y,t,L);
+      if(i===0){door(a+sp*.07,B0,0);glass(0,a+sp*.4,L-sp*.07,y+(plain?2.4:.4),t-1,0);}
+      else{glass(i,a+sp*.06,a+sp*.42,y+(good?.4:1.8),t-1,0);
+        clad(i,front(a+sp*.5,L,y,t,0,c.acc));glass(i,a+sp*.54,L-sp*.05,y+1,t-1,0);fins(i,a+sp*.5,L-.1,y,t,-.9,plain?"#ffffff":good?"#2c363b":"#8f5f35",1.5);
+        slab(i-1,a,a+sp*.47,y-.8,y,-3.6,0);rail(i,a,a+sp*.47,y,-3.6,0);}
+      slab(i,a-(lo(i)?1:0),L+1.2,t,yo(i+1),-1.4,W);
+    }
+    roof(n-1,Math.max(tw,A),L,R,0,W,1.8);
+    // the stair wall stands in front, so it comes last
+    for(i=0;i<=n;i++){var y=i?yo(i):B0,t=i<n?yo(i+1):TT;wall(Math.min(i,n-1),0,tw,-2,i<n?0:W*.45,y,t,c.acc,c.accS);}
+    add(1,n-1,top(0,tw,-2,W*.45,TT,"#dedcd5"));
+    add(6,n-1,box(-.3,tw+.3,TT,TT+.6,-2.3,W*.45,good?"#c9ccca":"#eceeec",c.band,c.bandS));
+    glass(n-1,tw*.36,tw*.66,B0+3,TT-1.6,-2,1);
+    m=[];for(b=B0+3+3.2;b<TT-2;b+=3.2)m.push([[tw*.36,b,-2],[tw*.66,b,-2]]);add(3,n-1,line(m,c.frame,fw));
+    steps(Math.max(tw,lo(0))+(L-tw)*.07+1.8,-2);
+  }
+  else{ // terrace: every storey steps back, green on the open roof
+    plinth(-1,L+1,-2);var stp=Math.min(5,W*.16);
+    for(i=0;i<n;i++){var a=lo(i),y=yo(i),t=yo(i+1)-.8,sp=L-a,z=i?stp*Math.min(i,2):0;
+      wall(i,a,L,z,W,y,t,i%2?c.acc:null,i%2?c.accS:null);sideWins(i,z,W,y,t,L);
+      if(i===0){clad(0,front(L*.7,L,y,t,0,c.acc));door(L*.52,B0,0);glass(0,L*.06,L*.46,y+(plain?2.4:.4),t-.9,0);glass(0,L*.77,L*.93,y+2.8,t-1.2,0,1);}
+      else glass(i,a+sp*.12,a+sp*.9,y+(plain?2.2:.3),t-.9,z);
+      if(i){var zf=i>1?stp*(i-1)-1.8:-1.8;rail(i,-1.2,L+1.2,y,zf,z+W*.12);
+        for(b=0;b<3;b++)bush(i,L*(.06+b*.13),y,zf+.7,.62);}
+      slab(i,a-(a?.8:1.4),L+1.4,t,yo(i+1),z-2,W);
+    }
+    var zt=n>1?stp*Math.min(n-1,2)-1.8:-1.8,xa=A+(L-A)*.4,xb=L,za=Math.min(zt+3,W*.3),zb=W*.86,ph=7.6,col=plain?"#8d989c":good?"#2c363b":"#9a6335",pw=Math.max(1.2,.6*s);
+    roofKit(n-1,A,A+(L-A)*.42,R,zt+W*.2,W);
+    add(1,n-1,line([[[xa,R,zb],[xa,R+ph,zb]],[[xb,R,zb],[xb,R+ph,zb]]],col,pw));
+    add(4,n-1,top(xa-1,xb,za-1,zb,R+.1,good?"#b98a5c":"#d8c3a2"));
+    add(6,n-1,box(xa+(xb-xa)*.25,xa+(xb-xa)*.75,R,R+1.5,(za+zb)/2-1.4,(za+zb)/2+1.4,"#f3efe6","#d9d0bf","#b5aa95"));
+    m=[];for(b=0;b<=6;b++){var q=xa-.8+(xb-xa+1.6)*b/6;m.push([[q,R+ph+.5,za-1.2],[q,R+ph+.5,zb+.8]]);}
+    add(1,n-1,line([[[xa,R,za],[xa,R+ph,za]],[[xb,R,za],[xb,R+ph,za]]],col,pw)+line([[[xa-1,R+ph,za],[xb+1,R+ph,za]],[[xa-1,R+ph,zb],[xb+1,R+ph,zb]]],col,pw*1.1));
+    add(6,n-1,line(m,plain?"#a9b4b8":good?"#46535a":"#b67a45",pw));
+    rail(n-1,A-(A?.8:1.2),L+1.2,R,zt,W*.9);
+    for(b=0;b<5;b++)bush(n-1,A+(L-A)*(.05+b*.075),R,zt+.8,.68+(b%2)*.16);
+    steps(L*.52+1.8,-2);
+  }
+  for(b=0;b<3;b++)bush(0,L*(.82+b*.08),0,-4.4,.62+(b%2)*.2);
+
+  var html=out.join("");
   // मान्छे: 5.6 फिट, घर कत्रो छ भन्ने देखाउन
   var ph=5.6*s,man="";
-  if(ph>7){var mx=X(-O-3,-.5),my=Y(0,-.5),v=ph/28;man='<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+') scale('+v.toFixed(3)+')"><path d="M-4 0l1-12h6l1 12h-3l-1-9-1 9z" fill="#26343a"/><path d="M-5-12q0-9 5-9t5 9z" fill="#2f6b4f"/><circle cy="-24" r="3.6" fill="#a86b45"/><path d="M-3.8-25.4l.8-3.4 6.4 1.2.4 2.2z" fill="#b4482e"/></g>';}
+  if(ph>7&&!o.thumb){var mx=X(-6,-.5),my=Y(0,-.5),v=ph/28;man='<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+') scale('+v.toFixed(3)+')"><path d="M-4 0l1-12h6l1 12h-3l-1-9-1 9z" fill="#26343a"/><path d="M-5-12q0-9 5-9t5 9z" fill="#2f6b4f"/><circle cy="-24" r="3.6" fill="#a86b45"/><path d="M-3.8-25.4l.8-3.4 6.4 1.2.4 2.2z" fill="#b4482e"/></g>';}
   var d="";
-  if(o.dims){var xa=X(0,0),xb=X(L,0),wy=259,ex=L+O+2.4,p1=[X(ex,0),Y(0,0)],p2=[X(ex,W),Y(0,W)];
-    d='<g stroke="#fff" stroke-width="1.4" fill="none"><path d="M'+xa+' '+(wy-5)+'v10M'+xb+' '+(wy-5)+'v10M'+xa+' '+wy+'H'+((xa+xb)/2-26)+'M'+((xa+xb)/2+26)+' '+wy+'H'+xb+'"/></g><text x="'+(xa+xb)/2+'" y="'+(wy+4.6)+'" text-anchor="middle" fill="#fff">'+o.dims.l+'</text>'+
+  if(o.dims){var x1=X(0,0),x2=X(L,0),wy=259,ex=L+5.4,p1=[X(ex,0),Y(0,0)],p2=[X(ex,W),Y(0,W)];
+    d='<g stroke="#fff" stroke-width="1.4" fill="none"><path d="M'+x1+' '+(wy-5)+'v10M'+x2+' '+(wy-5)+'v10M'+x1+' '+wy+'H'+((x1+x2)/2-26)+'M'+((x1+x2)/2+26)+' '+wy+'H'+x2+'"/></g><text x="'+(x1+x2)/2+'" y="'+(wy+4.6)+'" text-anchor="middle" fill="#fff">'+o.dims.l+'</text>'+
       '<path d="M'+(p1[0]-4)+' '+p1[1]+'h8M'+(p2[0]-4)+' '+p2[1]+'h8M'+p1+'L'+p2+'" stroke="#1d3a2b" stroke-width="1.4"/><text x="'+((p1[0]+p2[0])/2+8)+'" y="'+((p1[1]+p2[1])/2+9)+'" fill="#17302a">'+o.dims.w+'</text>';}
-  return '<defs><pattern id="'+id+'b" width="12" height="8" patternUnits="userSpaceOnUse"><path fill="#dfae95" d="M0 0h12v8H0z"/><path fill="#b4482e" d="M0 0h11v3.2H0zM0 4h5v3.2H0zM6 4h6v3.2H6z"/></pattern>'+
-    '<pattern id="'+id+'c" width="12" height="8" patternUnits="userSpaceOnUse" patternTransform="skewY(-27.5)"><path fill="#b98670" d="M0 0h12v8H0z"/><path fill="#8c3721" d="M0 0h11v3.2H0zM0 4h5v3.2H0zM6 4h6v3.2H6z"/></pattern>'+
-    '<pattern id="'+id+'s" width="16" height="10" patternUnits="userSpaceOnUse"><path fill="#6d706c" d="M0 0h16v10H0z"/><path fill="#9a9c95" d="M0 0h9v4.4H0zM10 0h6v4.4h-6zM0 5.2h4v4.2H0zM5 5.2h11v4.2H5z"/></pattern></defs>'+
+  function pat(k,w,h,skew,body){return '<pattern id="'+id+k+'" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse"'+(skew?' patternTransform="skewY(-27.5)"':"")+'>'+body+'</pattern>';}
+  var ww=Math.max(2.4,Math.min(4,s)).toFixed(1);
+  return '<defs>'+pat("b",12,8,0,'<path fill="#dfae95" d="M0 0h12v8H0z"/><path fill="#b4482e" d="M0 0h11v3.2H0zM0 4h5v3.2H0zM6 4h6v3.2H6z"/>')+
+    pat("c",12,8,1,'<path fill="#b98670" d="M0 0h12v8H0z"/><path fill="#8c3721" d="M0 0h11v3.2H0zM0 4h5v3.2H0zM6 4h6v3.2H6z"/>')+
+    pat("wood",ww,40,0,'<path fill="#b67a45" d="M0 0h9v40H0z"/><path fill="#8f5c30" d="M0 0h.8v40H0z"/>')+pat("woodS",ww,40,0,'<path fill="#8d5c33" d="M0 0h9v40H0z"/><path fill="#6f4625" d="M0 0h.8v40H0z"/>')+
+    pat("stone",18,8,0,'<path fill="#4b5356" d="M0 0h18v8H0z"/><path fill="#69726f" d="M0 0h10v3.3H0zM11 0h7v3.3h-7zM0 4h4v3.3H0zM5 4h13v3.3H5z"/><path fill="#7d8582" d="M11 0h7v3.3h-7zM5 4h6v3.3H5z"/>')+pat("stoneS",18,8,1,'<path fill="#363d40" d="M0 0h18v8H0z"/><path fill="#4c5452" d="M0 0h10v3.3H0zM11 0h7v3.3h-7zM0 4h4v3.3H0zM5 4h13v3.3H5z"/>')+
+    '<linearGradient id="'+id+'g" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#ffe2a0" stop-opacity=".12"/><stop offset="1" stop-color="#ffcf73" stop-opacity=".78"/></linearGradient></defs>'+
     man+html+d;
 }
 function paint(el,o,oldN){
   var svg=el._svg;if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 400 270");svg.setAttribute("role","img");el._svg=svg;el._id="eph"+(++uid);el.appendChild(svg);}
+  if(o.thumb){svg.setAttribute("viewBox","0 11 400 210");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.setAttribute("aria-hidden","true");}
   o.id=el._id;svg.setAttribute("aria-label",o.alt||"घरको चित्र");svg.innerHTML=draw(o,oldN);stage(el,o.k);
 }
 function stage(el,k){el._svg.setAttribute("class","eph k"+(k<0?"x":k));}
 window.epHouse=function(el,o){
-  o=Object.assign({f:1,lv:"mid",k:6},o);o.l=Math.max(8,o.l);o.w=Math.max(8,o.w);
+  o=Object.assign({f:1,lv:"mid",m:"box",k:6},o);o.l=Math.max(8,o.l);o.w=Math.max(8,o.w);
   var p=el._h;el._h=o;
-  var same=p&&p.f===o.f&&p.lv===o.lv&&p.l===o.l&&p.w===o.w&&JSON.stringify(p.dims)===JSON.stringify(o.dims);
+  var same=p&&p.f===o.f&&p.lv===o.lv&&p.m===o.m&&p.l===o.l&&p.w===o.w&&JSON.stringify(p.dims)===JSON.stringify(o.dims);
   if(same){stage(el,o.k);return;}
   cancelAnimationFrame(el._r);
   var oldN=p&&o.f>p.f?Math.ceil(p.f):0;
@@ -125,6 +264,7 @@ window.epHouse=function(el,o){
     if(e===1||(t||0)-last>30){last=t||0;el._cl=a.l+(o.l-a.l)*v;el._cw=a.w+(o.w-a.w)*v;paint(el,Object.assign({},o,{l:el._cl,w:el._cw,k:el._h.k}),0);}
     if(e<1)el._r=requestAnimationFrame(step);else el._cl=el._cw=0;})(0);
 };
+window.epHouse.models=MODELS;
 // build it up from the empty site once
 window.epBuild=function(el,o,ms,each,done){
   if(still){epHouse(el,o);if(done)done();return function(){};}
