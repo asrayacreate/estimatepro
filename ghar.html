@@ -59,6 +59,18 @@
   .opts button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
   .unit{float:right}
   .unit button{border:0;background:none;color:var(--leaf);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+  .models{padding:14px 0 12px}
+  .models .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 16px}
+  .models h2{font-size:20px;margin:0}
+  .models .top span{color:var(--soft);font-weight:600;font-size:15.5px;white-space:nowrap}
+  .md{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+  .md::-webkit-scrollbar{display:none}
+  .md button{flex:1 0 106px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 0 6px;font-size:15.5px;font-weight:700;line-height:1.25;overflow:hidden;transition:transform .12s,border-color .15s,background .15s}
+  .md button:active{transform:scale(.97)}
+  .md button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
+  .md i{display:block;height:74px;margin-bottom:5px;background:linear-gradient(#cdebf0 60%,#8fb36c 60%);pointer-events:none}
+  .md .eph{overflow:hidden}
+  .models .hint{padding:0 16px;margin-top:4px}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
@@ -95,7 +107,7 @@
   @media(max-width:359px){.res .big{font-size:33px}h1{font-size:28px}}
   @media(min-width:700px){h1{font-size:42px}header .in{padding-top:28px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{.foot,.tabs,.noprint,#form,.land,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
+  @media print{.foot,.tabs,.noprint,#form,.models,.land,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
 </style>
 </head>
 <body>
@@ -104,6 +116,10 @@
   <p>तीन कुरा राख्नुस्, अनुमान तुरुन्तै आउँछ। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
 </div><div class="land"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="hero"></div></div></header>
 <main>
+  <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span>5 वटा मोडल</span></div>
+    <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
+    <span class="hint">चित्र नमुना मात्र हो, मोडल फेर्दा यहाँको अनुमान फेरिँदैन।</span>
+  </section>
   <section class="card" id="form">
     <div class="tabs">
       <button type="button" data-mode="size" aria-pressed="true">घरको नापबाट</button>
@@ -164,14 +180,15 @@ const STAGES=[
   ["बिजुली र धारापानी",13,"तार, स्विच, पाइप, बाथरुमका सामान"],
   ["रङ र अन्तिम काम",8,"पुट्टी, रङ, रेलिङ, सरसफाइ"]
 ];
-const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid"};
+const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid",md:"box"};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ep-ghar"))||{});}catch(e){}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
+const MD=window.epHouse?epHouse.models:[];if(!MD.some(m=>m[0]===S.md))S.md="box";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
 const lakh=n=>{const l=n/1e5;if(l>=100)return (Math.round(l/100*100)/100).toLocaleString("en-IN")+" करोड";return (Math.round(l*10)/10).toLocaleString("en-IN")+" लाख";};
 const from=a=>"रू "+lakh(a)+" देखि सुरु",rs=n=>"रू "+n.toLocaleString("en-IN");
 const area=n=>Math.round(n).toLocaleString("en-IN");
-const SW={basic:"linear-gradient(#f2dfb4 58%,#c06a45 58%)",mid:"linear-gradient(90deg,#ee9d62 62%,#fff 62% 68%,#8fc4d4 68%)",good:"linear-gradient(90deg,#8a8d87 34%,#f7f3ea 34% 60%,#2c3437 60% 65%,#7fb8cb 65%)"};
+const SW={basic:"linear-gradient(90deg,#f3ecdd 60%,#7f959b 60%)",mid:"linear-gradient(90deg,#b67a45 34%,#fbfaf6 34% 62%,#38434a 62% 67%,#6fa5b8 67%)",good:"linear-gradient(90deg,#5a6362 34%,#f5f4ef 34% 60%,#1d2528 60% 66%,#5f98ae 66%)"};
 $("lv").innerHTML=Object.keys(RATE).map(k=>`<button type="button" data-v="${k}"><i style="background:${SW[k]};border:1px solid #b9c6c3"></i><span>${RATE[k].nm}<small>${RATE[k].d}। ${rs(RATE[k].r)} प्रति वर्गफिट देखि</small></span></button>`).join("");
 function calc(){
   const f=num(S.fl)||1,k=S.m?1/0.3048:1;
@@ -187,8 +204,8 @@ function calc(){
 }
 function side(plinth){const w=Math.sqrt(plinth/1.2);return Math.round(w*1.2)+" × "+Math.round(w)+" फिट";}
 function text(c){
-  if(c.A)return `घर बनाउने कुरा गर्न चाहन्छु।\nनाप: ${Math.round(c.l)} × ${Math.round(c.w)} फिट, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)\nस्तर: ${RATE[S.lv].nm}\nअनुमान: ${from(c.lo)}`;
-  if(c.b)return `घर बनाउने कुरा गर्न चाहन्छु।\nबजेट: रू ${lakh(c.b)}, ${c.f} तला\nस्तर: ${RATE[S.lv].nm}`;
+  if(c.A)return `घर बनाउने कुरा गर्न चाहन्छु।\nनाप: ${Math.round(c.l)} × ${Math.round(c.w)} फिट, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)\nस्तर: ${RATE[S.lv].nm}\nमोडल: ${mdName()}\nअनुमान: ${from(c.lo)}`;
+  if(c.b)return `घर बनाउने कुरा गर्न चाहन्छु।\nबजेट: रू ${lakh(c.b)}, ${c.f} तला\nस्तर: ${RATE[S.lv].nm}\nमोडल: ${mdName()}`;
   return "घर बनाउने कुरा गर्न चाहन्छु।";
 }
 /* घरको चित्र: hero shows the finished house, the site card shows it stage by stage */
@@ -198,7 +215,8 @@ function dims(c){
   if(c.b){const w=Math.sqrt(c.b/RATE[S.lv].r/SLAB/c.f/1.2);return{l:w*1.2,w,d:[Math.round(w*1.2)+" फिट",Math.round(w)+" फिट"]};}
   return{l:30,w:25,d:null};
 }
-function pic(c){const d=dims(c);return{l:Math.min(d.l,120),w:Math.min(d.w,120),f:num(S.fl)||1,lv:S.lv,k:6,dims:d.d&&{l:d.d[0],w:d.d[1]},alt:RATE[S.lv].nm+" स्तरको "+S.fl+" तले घर"};}
+function pic(c){const d=dims(c);return{l:Math.min(d.l,120),w:Math.min(d.w,120),f:num(S.fl)||1,lv:S.lv,m:S.md,k:6,dims:d.d&&{l:d.d[0],w:d.d[1]},alt:RATE[S.lv].nm+" स्तरको "+S.fl+" तले "+mdName()};}
+function mdName(){const m=MD.find(m=>m[0]===S.md);return m?m[1]:"घर";}
 function sums(c){let t=0;return STAGES.map(s=>[c.lo*s[1]/100,t+=c.lo*s[1]/100]);}
 function stageName(i){return i===STAGES.length-1&&RATE[S.lv].kit?"रङ, किचन र अन्तिम काम":STAGES[i][0];}
 function setStage(i,c){
@@ -209,6 +227,14 @@ function setStage(i,c){
 }
 function play(c){if(stop)stop();if(!window.epBuild)return;
   stop=epBuild($("site"),Object.assign(pic(c),{dims:null}),1100,k=>setStage(k,calc()),()=>{stop=null;});}
+/* मोडलका साना चित्र: same storeys and finish as chosen, drawn again only when those change */
+let mdKey="";
+$("md").innerHTML=MD.map(m=>`<button type="button" data-v="${m[0]}"><i></i>${m[1]}</button>`).join("");
+if(!MD.length)document.querySelector(".models").hidden=true;
+function models(){
+  const key=S.fl+S.lv;document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.md);
+    if(key!==mdKey)epHouse(b.firstChild,{l:34,w:24,f:num(S.fl)||1,lv:S.lv,m:b.dataset.v,k:6,thumb:1});});mdKey=key;
+}
 let shown=0,cnt=0;
 function count(to){cancelAnimationFrame(cnt);const a=shown,el=$("figN");let t0;
   if(!a||matchMedia("(prefers-reduced-motion:reduce)").matches){shown=to;el.textContent=from(to);return;}
@@ -218,6 +244,7 @@ function render(){
   $("qSize").hidden=S.mode!=="size";$("qBudget").hidden=S.mode!=="budget";
   document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",num(b.dataset.v)===num(S.fl)));
   document.querySelectorAll("#lv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.lv));
+  models();
   const un=S.m?"मिटर":"फिट";document.querySelector(".u").textContent=un+" लामो";document.querySelector(".u2").textContent=un+" चौडा";
   $("unit").textContent=S.m?"फिटमा लेख्ने":"मिटरमा लेख्ने";$("len").placeholder=S.m?"9":"30";$("wid").placeholder=S.m?"7.5":"25";
   const c=calc(),L=RATE[S.lv];let h="";
@@ -265,6 +292,8 @@ const watch=window.IntersectionObserver?new IntersectionObserver(es=>{if(!seen&&
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.mode;render();}));
 document.querySelectorAll("#fl button").forEach(b=>b.addEventListener("click",()=>{S.fl=num(b.dataset.v);render();}));
 document.querySelectorAll("#lv button").forEach(b=>b.addEventListener("click",()=>{S.lv=b.dataset.v;render();}));
+document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();hs();hs=epBuild($("hero"),pic(calc()),130);
+  b.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}));
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();
 </script>
