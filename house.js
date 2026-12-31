@@ -97,7 +97,7 @@ function draw(o,oldN){
   if(hold)html+=hold;
   // मान्छे: 5.6 फिट, घर कत्रो छ भन्ने देखाउन
   var ph=5.6*s,man="";
-  if(ph>7){var mx=X(-O-3.4,-4),my=Y(0,-4),v=ph/28;man='<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+') scale('+v.toFixed(3)+')"><path d="M-4 0l1-12h6l1 12h-3l-1-9-1 9z" fill="#26343a"/><path d="M-5-12q0-9 5-9t5 9z" fill="#2f6b4f"/><circle cy="-24" r="3.6" fill="#a86b45"/><path d="M-3.8-25.4l.8-3.4 6.4 1.2.4 2.2z" fill="#b4482e"/></g>';}
+  if(ph>7){var mx=X(-O-3,-.5),my=Y(0,-.5),v=ph/28;man='<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+') scale('+v.toFixed(3)+')"><path d="M-4 0l1-12h6l1 12h-3l-1-9-1 9z" fill="#26343a"/><path d="M-5-12q0-9 5-9t5 9z" fill="#2f6b4f"/><circle cy="-24" r="3.6" fill="#a86b45"/><path d="M-3.8-25.4l.8-3.4 6.4 1.2.4 2.2z" fill="#b4482e"/></g>';}
   var d="";
   if(o.dims){var xa=X(0,0),xb=X(L,0),wy=259,ex=L+O+2.4,p1=[X(ex,0),Y(0,0)],p2=[X(ex,W),Y(0,W)];
     d='<g stroke="#fff" stroke-width="1.4" fill="none"><path d="M'+xa+' '+(wy-5)+'v10M'+xb+' '+(wy-5)+'v10M'+xa+' '+wy+'H'+((xa+xb)/2-26)+'M'+((xa+xb)/2+26)+' '+wy+'H'+xb+'"/></g><text x="'+(xa+xb)/2+'" y="'+(wy+4.6)+'" text-anchor="middle" fill="#fff">'+o.dims.l+'</text>'+
