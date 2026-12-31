@@ -322,3 +322,25 @@ window.epPlay=function(el,o,ks,ms,each,done){
   return function(){off=true;clearTimeout(t);};
 };
 })();
+
+/* The strip that runs like on TV: who to call for building a house or an interior. epTicker(el) */
+(function(){
+"use strict";
+var st=document.createElement("style");st.textContent=
+  ".eptk{overflow:hidden;background:#17252b;color:#fff;font-family:'Anek Devanagari',Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}"+
+  ".eptk .run{display:inline-flex;animation:eptk 54s linear infinite;will-change:transform}.eptk:hover .run,.eptk:focus-within .run,.eptk.hold .run{animation-play-state:paused}"+
+  ".eptk .one{display:inline-flex;align-items:center;gap:22px;padding:0 22px 0 0}"+
+  ".eptk a{color:#ffc65c;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 0 5px;font-variant-numeric:tabular-nums}.eptk svg{width:15px;height:15px;flex:none}"+
+  ".eptk .one::after{content:'';width:7px;height:7px;border-radius:50%;background:#a63f27}"+
+  "@keyframes eptk{to{transform:translateX(-50%)}}"+
+  "@media(prefers-reduced-motion:reduce){.eptk{overflow-x:auto}.eptk .run{animation:none}.eptk .one+.one{display:none}}@media print{.eptk{display:none!important}}";
+document.head.appendChild(st);
+window.epTicker=function(el){
+  var ph='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  function one(hid){var t=hid?' tabindex="-1"':'';return '<span class="one"'+(hid?' aria-hidden="true"':'')+'><span>घर बनाउनु परे, इन्टेरियर गर्नु परे प्रेरकलाई सम्झनुहोस्</span><a href="tel:+9779801069733"'+t+'>'+ph+'9801069733</a><a href="tel:+9779855069733"'+t+'>'+ph+'9855069733</a></span>';}
+  // twice the same, so that it runs on without a gap; two copies in each half for wide screens
+  el.classList.add("eptk","no-tr");el.innerHTML='<div class="run">'+one()+one(1)+one(1)+one(1)+one(1)+one(1)+'</div>';
+  el.addEventListener("touchstart",function(){el.classList.add("hold");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("hold");},2500);},{passive:true});
+};
+var a=document.querySelectorAll("[data-ticker]");for(var i=0;i<a.length;i++)epTicker(a[i]);
+})();
