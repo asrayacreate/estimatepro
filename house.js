@@ -247,7 +247,7 @@ function draw(o,oldN){
 }
 function paint(el,o,oldN){
   var svg=el._svg;if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 400 270");svg.setAttribute("role","img");el._svg=svg;el._id="eph"+(++uid);el.appendChild(svg);}
-  if(o.thumb){svg.setAttribute("viewBox","0 11 400 210");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.setAttribute("aria-hidden","true");}
+  if(o.thumb){svg.setAttribute("viewBox","24 2 326 221");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.setAttribute("aria-hidden","true");}
   o.id=el._id;svg.setAttribute("aria-label",o.alt||"घरको चित्र");svg.innerHTML=draw(o,oldN);stage(el,o.k);
 }
 function stage(el,k){el._svg.setAttribute("class","eph k"+(k<0?"x":k));}
@@ -271,5 +271,54 @@ window.epBuild=function(el,o,ms,each,done){
   var k=-1,t;epHouse(el,Object.assign({},o,{k:-1}));
   (function go(){t=setTimeout(function(){k++;epHouse(el,Object.assign({},el._h,{k:k}));if(each)each(k);if(k<6)go();else if(done)done();},k<0?200:ms);})();
   return function(){clearTimeout(t);};
+};
+})();
+
+/* Pictures of the same kind of houses, made by us in 3D (ghar-img/<model>-<storeys>-<stage>.webp, t: small, xc xb xs xw xa: see-through with one part in colour).
+   epPhoto(el, {m, f, k, alt, small, still}) shows one; if it can't be loaded, the drawn house above stands in.
+   A picture is kept by the browser under its name, so a changed picture needs a new name. */
+(function(){
+"use strict";
+var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,FL=[1,1.5,2,2.5,3];
+var MODELS=[["curve","गोलो आर्क"],["tower","इँटाको टावर"],["stone","कालो ढुङ्गा"],["classic","क्लासिक खम्बा"],["box","बक्स घर"],["corner","गोलो कुना"],
+  ["louver","काठको जाली"],["open","खुला बार्दली"],["slope","भिरालो छाना"],["terrace","छत बगैँचा"],["shutter","तल पसल"],["newa","नेवारी इँटा"]];
+var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",stone:"tower",shutter:"tower",newa:"slope",corner:"open"};
+var st=document.createElement("style");st.textContent=
+  ".eppic{position:relative;overflow:hidden;background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
+  ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.in{opacity:1}"+
+  ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
+  "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
+document.head.appendChild(st);
+function floors(f){f=parseFloat(f)||1;return FL.reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a;});}
+function src(o){return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+".webp";}
+window.epPhoto=function(el,o){
+  o=Object.assign({m:"curve",f:1,k:6},o);var u=src(o);
+  if(!el.classList.contains("eppic"))el.classList.add("eppic");
+  if(el._u===u){if(el._im&&!o.small)el._im.alt=o.alt||"";return;}
+  el._u=u;
+  var im=new Image();im.decoding="async";if(o.small)im.loading="lazy";im.alt=o.small?"":o.alt||"घरको चित्र";
+  function show(){if(el._u!==u){im.remove();return;}
+    if(el._svg){el._svg.remove();el._svg=el._h=null;}
+    im.classList.add("in");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
+  im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
+  im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
+  el._im=im;el.appendChild(im);im.src=u;
+};
+function drawn(el,o){ // no picture (offline and never opened): the drawing
+  if(!window.epHouse)return;var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
+  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small||typeof o.k==="string"?6:o.k,thumb:o.small?1:0,alt:o.alt});
+}
+window.epPhoto.models=MODELS;
+window.epPhoto.get=function(o){var i=new Image();i.src=src(o);return i;};
+// one stage after the other; the next picture is fetched ahead and waited for
+window.epPlay=function(el,o,ks,ms,each,done){
+  var i=0,t,off=false;if(still){ks=[ks[ks.length-1]];}
+  var ims=ks.map(function(k){return epPhoto.get(Object.assign({},o,{k:k}));});
+  (function go(){if(off)return;if(i>=ks.length){if(done)done();return;}
+    var im=ims[i],k=ks[i++],t0=Date.now();
+    (function wait(){if(off)return;if(!im.complete&&Date.now()-t0<6000){t=setTimeout(wait,80);return;}
+      epPhoto(el,Object.assign({},o,{k:k}));if(each)each(k);t=setTimeout(go,i<ks.length?ms:0);})();
+  })();
+  return function(){off=true;clearTimeout(t);};
 };
 })();
