@@ -35,7 +35,12 @@
   .turn{position:absolute;z-index:2;right:10px;top:10px;border:0;border-radius:999px;background:var(--brick);color:#fff;font-size:16px;font-weight:700;padding:9px 15px 7px;min-height:44px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(20,34,40,.3)}
   .turn[hidden]{display:none}.turn svg{width:20px;height:20px}
   .shot.on3{aspect-ratio:1/1;max-height:min(70vh,560px)}
-  .parts{padding:12px 16px 2px;max-width:640px;margin:0 auto}
+  .fls{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto;padding:10px 14px}
+  .fls span{font-weight:700;font-size:16px;white-space:nowrap;margin-right:4px}
+  .fls button{flex:1;min-width:0;min-height:44px;border:2px solid #fff;background:#fff;border-radius:9px;padding:5px 2px 3px;font-size:18px;font-weight:750;line-height:1.2;transition:transform .12s}
+  .fls button:active{transform:scale(.96)}
+  .fls button[aria-pressed=true]{border-color:var(--brick);background:var(--brick);color:#fff}
+  .parts{padding:2px 16px 10px;max-width:640px;margin:0 auto}
   .pt{display:flex;flex-wrap:wrap;gap:7px}
   .pt button{display:flex;align-items:center;gap:7px;border:2px solid #fff;background:#fff;border-radius:9px;padding:7px 11px 6px;font-size:16px;font-weight:700;line-height:1.3;min-height:44px}
   .pt button[hidden]{display:none}
@@ -74,7 +79,7 @@
   .models .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 16px}
   .models h2{font-size:20px;margin:0}
   .models .top span{color:var(--soft);font-weight:600;font-size:15.5px;white-space:nowrap}
-  .md{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:142px;gap:8px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+  .md{display:grid;grid-auto-flow:column;grid-auto-columns:136px;gap:8px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
   .md::-webkit-scrollbar{display:none}
   .md button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:0 0 6px;font-size:15.5px;font-weight:700;line-height:1.25;overflow:hidden;transition:transform .12s,border-color .15s,background .15s}
   .md button:active{transform:scale(.97)}
@@ -127,12 +132,13 @@
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
   <p>तीन कुरा राख्नुस्, अनुमान तुरुन्तै आउँछ। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
 </div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
+<div class="fls noprint" id="fls" role="group" aria-label="कति तला?"><span>कति तला?</span><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div>
 <div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite"></p></div></header>
 <main>
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
-    <span class="hint">छानेको मोडल र तलाको घर माथि देखिन्छ। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा अनुमान फेरिँदैन।</span>
+    <span class="hint">घरको चित्र छुनुस्, माथि ठूलो देखिन्छ। तला चित्रकै तल फेर्नुस्। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा अनुमान फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
     <div class="tabs">
@@ -170,8 +176,8 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
-<script src="house.js?v=14"></script>
-<script src="ghar3d.js?v=14"></script>
+<script src="house.js?v=15"></script>
+<script src="ghar3d.js?v=15"></script>
 <script>
 "use strict";
 /* ===== दर: यहाँ मात्र बदल्ने =====
@@ -280,7 +286,7 @@ function count(to){cancelAnimationFrame(cnt);const a=shown,el=$("figN");let t0;
 function render(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));
   $("qSize").hidden=S.mode!=="size";$("qBudget").hidden=S.mode!=="budget";
-  document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",num(b.dataset.v)===num(S.fl)));
+  document.querySelectorAll("#fl button,#fls button").forEach(b=>b.setAttribute("aria-pressed",num(b.dataset.v)===num(S.fl)));
   document.querySelectorAll("#lv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.lv));
   if(MD.length)models();
   const un=S.m?"मिटर":"फिट";document.querySelector(".u").textContent=un+" लामो";document.querySelector(".u2").textContent=un+" चौडा";
@@ -328,10 +334,13 @@ function render(){
 const watch=window.IntersectionObserver?new IntersectionObserver(es=>{if(!seen&&es.some(e=>e.isIntersecting)){seen=true;watch.disconnect();const c=calc();if(c.A)play(c);}},{threshold:.7}):null;
 ["len","wid","bud"].forEach(id=>{$(id).value=S[id];$(id).addEventListener("input",e=>{S[id]=e.target.value;render();});});
 document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{S.mode=b.dataset.mode;render();}));
-document.querySelectorAll("#fl button").forEach(b=>b.addEventListener("click",()=>{S.fl=num(b.dataset.v);render();}));
+document.querySelectorAll("#fl button,#fls button").forEach(b=>b.addEventListener("click",()=>{S.fl=num(b.dataset.v);render();}));
 document.querySelectorAll("#lv button").forEach(b=>b.addEventListener("click",()=>{S.lv=b.dataset.v;render();}));
-document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();
-  b.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}));
+document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md!==b.dataset.v){S.md=b.dataset.v;render();}
+  const how=matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",md=$("md");
+  if(md.scrollTo)md.scrollTo({left:b.offsetLeft-md.offsetLeft-(md.clientWidth-b.offsetWidth)/2,behavior:how});
+  /* the big picture and its storey buttons come back into view together */
+  const shot=document.querySelector(".shot"),y=shot.getBoundingClientRect().top;if(y<0&&window.scrollTo)window.scrollTo({top:Math.max(0,scrollY+y),behavior:how});}));
 document.querySelectorAll("#gr button").forEach(b=>b.addEventListener("click",()=>{gr=b.dataset.g;models();$("md").scrollLeft=0;}));
 $("turn").addEventListener("click",()=>view3("x"));
 document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()=>view3(b.dataset.v)));
