@@ -1217,6 +1217,35 @@
     .lg-by{padding-top:20px}
     .lg-form{padding:28px 26px}
   }
+  /* ===== the drawn house on the first screen and the home page (house.js) ===== */
+  .login-gate{background:#dbe8e5}.login-gate::before,.login-gate::after{display:none}
+  .lg-card{box-shadow:0 18px 50px rgba(23,37,43,.22)}
+  .lg-brand{background:linear-gradient(#bfe4ec,#e6f4f0);color:#17252b;padding:30px 28px 0}
+  .lg-brand::after{display:none}
+  .lg-bname{color:#17252b;margin-top:14px}.lg-bname span{color:#a63f27}
+  .lg-tag{opacity:1;color:#2b4650;font-size:13.5px}
+  .lg-feats{margin-top:18px;gap:9px}.lg-feats li .fi{background:#fff;border-color:#c9dcd9;color:#1f5a45}
+  .lg-by{opacity:1;color:#2b4650;padding:16px 0 0}.lg-by b{color:#17252b}.lg-by a{color:#1f5a45}
+  .lg-scene{position:relative;margin:auto -28px 0;height:240px;background:linear-gradient(transparent 56%,#8fb36c 56%,#7aa259 81.5%,#6f4a33 81.5%,#5d3d2a)}
+  .hills{position:absolute;left:0;right:0;bottom:44%;width:100%;height:26%;pointer-events:none}
+  .lg-scene .house{position:relative;height:100%}
+  .lg-form .ghar-link{background:#a63f27;color:#fff;padding:15px 16px;margin-bottom:18px;transition:transform .12s}.lg-form .ghar-link:active{transform:scale(.98)}
+  .lg-form .ghar-link b{font-size:18px}.lg-form .ghar-link span{font-size:14.5px;color:#ffe3d6}
+  .home-hero{background:linear-gradient(to top,#5d3d2a,#6f4a33 28px,#7aa259 28px,#8fb36c 66px,#e6f4f0 66px,#bfe4ec);color:#17252b;box-shadow:none;padding:20px 20px 74px;min-height:178px}
+  .home-hero::before,.home-hero::after{display:none}
+  .home-hero p{opacity:1;color:#2b4650}
+  .home-hero .hh-logo{background:#fff;border-color:#c9dcd9;color:#17252b;box-shadow:none}
+  .home-hero .hh-txt{padding-right:190px;min-width:0}
+  .home-hero .hh-house{position:absolute;right:4px;bottom:0;width:222px;height:150px;z-index:0}
+  @media(max-width:640px){
+    .lg-card{max-height:none;min-height:100%;border-radius:0;box-shadow:none;align-content:start}
+    .login-gate{padding:0;align-items:stretch;background:#fff;overflow-y:auto}
+    .lg-brand{padding:20px 20px 0}.lg-logo{display:none}.lg-bname{margin-top:0}
+    .lg-feats,.lg-by{display:none}
+    .lg-scene{height:clamp(200px,58vw,260px);margin:-6px -20px 0}
+    .lg-form{padding:20px 20px 28px;justify-content:flex-start}
+    .home-hero{padding:16px 16px 134px}.home-hero .hh-txt{padding-right:0}.home-hero .hh-logo{width:48px;height:48px;border-radius:12px;font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -1287,13 +1316,14 @@
       <div class="ws-col" id="homeView">
         <div class="notice-board" id="noticeBoard" role="status" style="display:none">
           <span class="nb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l3.3 3.3a1 1 0 0 0 1.7-.7V7.4a1 1 0 0 0-1.7-.7L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19.5 6.5a7 7 0 0 1 0 11"/></svg></span>
-          <span class="nb-txt"><b>What's new</b>  <span class="no-tr">नेपाली मेनु, मिटरमा नाप, र घरको मोटामोटी खर्च हेर्ने पाना थपियो।</span></span>
+          <span class="nb-txt"><b>What's new</b>  <span class="no-tr">घर बन्दै गरेको चित्रसहित घरको मोटामोटी खर्च हेर्ने पाना आयो।</span></span>
           <a class="nb-cta" id="noticeWa" href="https://wa.me/9779801069733?text=Hi%20Asraya%20Create%2C%20I%20need%20EstimatePro%20ERP%20license%2Fsupport." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg><span>Chat support</span></a>
           <button class="nb-x" id="noticeClose" aria-label="Dismiss notice">×</button>
         </div>
         <div class="home-hero">
+          <div class="hh-house" id="homeHouse" aria-hidden="true"></div>
           <div class="hh-logo" id="homeLogo"></div>
-          <div>
+          <div class="hh-txt">
             <h2 id="homeWelcome">Welcome</h2>
             <p id="homeTag"></p>
           </div>
@@ -1542,6 +1572,7 @@
         <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-9"/></svg></span>Works fully offline on any device</li>
       </ul>
       <div class="lg-by">Powered by <b>Asraya Create</b><br><a href="https://wa.me/9779801069733?text=Hi%20Asraya%20Create%2C%20I%20use%20EstimatePro%20ERP." target="_blank" rel="noopener">WhatsApp 9801069733</a> · asrayacreate.ac@gmail.com</div>
+      <div class="lg-scene"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="gateHouse"></div></div>
     </div>
     <div class="lg-form">
       <h2 id="lgTitle">Welcome 👋</h2>
@@ -3624,7 +3655,7 @@ function gateEl(id){return document.getElementById(id);}
 function configGate(){
   const lg=gateEl("lgLogo");if(lg){lg.innerHTML='<svg viewBox="0 0 120 120" style="width:100%;height:100%"><use href="#ep-emblem"></use></svg>';lg.style.background="#fff";lg.style.padding="4px";}
 }
-function showGate(){configGate();gateEl("loginGate").style.display="flex";setTimeout(()=>{const f=gateEl("lgName");if(f)f.focus();},150);}
+function showGate(){configGate();gateEl("loginGate").style.display="flex";setTimeout(()=>{const f=gateEl("lgName");if(f&&(!window.matchMedia||matchMedia("(hover:hover)").matches))f.focus();},150);}
 function finishGate(msg){gateEl("loginGate").style.display="none";if(msg)toast(msg);afterLogin();}
 function handleGate(){
   const nEl=gateEl("lgName"),name=nEl.value.trim();
@@ -4594,6 +4625,18 @@ if('serviceWorker' in navigator){
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;makeBtn();});
   window.addEventListener('appinstalled',function(){removeBtn();deferred=null;});
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
+})();
+</script>
+<script src="house.js"></script>
+<script>
+// the house on the first screen and the home page; only a picture, nothing depends on it
+(function(){
+  if(!window.epBuild)return;
+  var g=document.getElementById("gateHouse"),h=document.getElementById("homeHouse"),done=false;
+  function home(){if(done||!h.offsetWidth)return;done=true;epBuild(h,{l:34,w:24,f:1.5,lv:"mid"},200);}
+  var gate=document.getElementById("loginGate");
+  function look(){if(gate&&gate.offsetWidth){if(!g._h)epBuild(g,{l:36,w:26,f:2,lv:"mid"},420);}else home();}
+  look();if(gate)new MutationObserver(look).observe(gate,{attributes:true});
 })();
 </script>
 </body>
