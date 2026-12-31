@@ -2248,6 +2248,7 @@ function renderHome(){
     const r=document.createElement("div");r.className="lg-r";
     list.forEach(([key,c])=>tile(key,c,r));lg.append(t,r);
   });else Object.entries(CATS).forEach(([key,c])=>tile(key,c,lg));
+  if(window.epTiles)epTiles(lg);
 }
 document.getElementById("homeOpenBoq").addEventListener("click",()=>{renderQuote();overlay.classList.add("open");});
 document.getElementById("homeEditProfile").addEventListener("click",()=>openProfile(false));
