@@ -1,9 +1,9 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v2";
+const CACHE = "estimatepro-v3";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-const ASSETS = ["./", "manifest.json",
+const ASSETS = ["./", "ghar", "lang-ne.js", "manifest.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
 const CDN = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
@@ -36,11 +36,25 @@ self.addEventListener("fetch", e => {
     (req.headers.get("accept") || "").includes("text/html");
   if (isDoc) {
     e.respondWith(
-      fetch(req).then(res => {
+      // "no-cache" asks the server every time, so a new version shows at once
+      fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(res => {
+        if (res.redirected) return Response.redirect(res.url);
         const copy = res.clone();
         if (res.ok) caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
       }).catch(() => caches.match(req).then(r => r || caches.match("./")))
+    );
+    return;
+  }
+
+  // Our own scripts change with the page: network-first as well.
+  if (url.origin === location.origin && url.pathname.endsWith(".js")) {
+    e.respondWith(
+      fetch(req.url, { cache: "no-cache" }).then(res => {
+        const copy = res.clone();
+        if (res.ok) caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }

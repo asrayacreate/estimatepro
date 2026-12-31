@@ -86,6 +86,12 @@
   .ws-top .wt h2 .chip{background:var(--navy);color:#fff;font-size:10px;font-family:var(--mono);font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.04em}
   .ws-top .wt p{font-size:12px;color:var(--ink-soft);margin-top:3px}
   .ws-top .spacer{flex:1}
+  .lang-btn{border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:13px;padding:10px 12px;border-radius:11px;cursor:pointer;flex:none}
+  .ghar-link{display:block;text-decoration:none;color:#2a1c00;background:#f6d48f;border-radius:12px;padding:13px 15px;margin:0 0 14px;line-height:1.45}
+  .ghar-link b{display:block;font-size:16px}.ghar-link span{font-size:13.5px}
+  .ghar-link.home{margin:16px 0 4px}
+  .lg-or{font-size:13px;color:#55617a;margin:0 0 12px}
+  .rate-date{font-size:13px;margin:0 0 12px;padding:9px 12px;border-radius:9px;background:#e8f3ec;color:#1c5a35}.rate-date.old{background:#fdf1dc;color:#7a4b00}
   .boq-btn{border:none;background:var(--navy);color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.15s;box-shadow:0 4px 14px rgba(26,58,110,.25)}
   .boq-btn:hover{background:var(--navy-d);transform:translateY(-1px)}
   .boq-btn svg{width:16px;height:16px}
@@ -1260,6 +1266,7 @@
         <p id="wsSub">Welcome</p>
       </div>
       <div class="spacer"></div>
+      <button class="lang-btn no-tr" id="langBtn" type="button" title="भाषा / Language"></button>
       <button class="boq-btn" id="quoteBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
         BOQ / Quotation <span class="badge" id="quoteBadge">0</span>
@@ -1270,7 +1277,7 @@
       <div class="ws-col" id="homeView">
         <div class="notice-board" id="noticeBoard" role="status" style="display:none">
           <span class="nb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l3.3 3.3a1 1 0 0 0 1.7-.7V7.4a1 1 0 0 0-1.7-.7L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a3 3 0 0 1 0 6M19.5 6.5a7 7 0 0 1 0 11"/></svg></span>
-          <span class="nb-txt"><b>What's new</b> — Premium dashboard polish &amp; NPR (रू) pricing now live. Need a license or support?</span>
+          <span class="nb-txt"><b>What's new</b> </span><span class="nb-txt no-tr">नेपाली मेनु, मिटरमा नाप, र घरको मोटामोटी खर्च हेर्ने पाना थपियो।</span>
           <a class="nb-cta" id="noticeWa" href="https://wa.me/9779801069733?text=Hi%20Asraya%20Create%2C%20I%20need%20EstimatePro%20ERP%20license%2Fsupport." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6 0-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5 0-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg><span>Chat support</span></a>
           <button class="nb-x" id="noticeClose" aria-label="Dismiss notice">×</button>
         </div>
@@ -1286,6 +1293,7 @@
           <div class="dash-panel"><div class="dash-pt">Quotation Status <span class="tot" id="chartTot"></span></div><div id="homeChart"></div></div>
           <div class="dash-panel"><div class="dash-pt">Recent Projects</div><div id="homeRecent"></div></div>
         </div>
+        <a class="ghar-link home" href="ghar"><b>घरको मोटामोटी खर्च</b><span>लम्बाइ, चौडाइ र तलाबाट पूरा घरको अनुमान →</span></a>
         <div class="home-sec-t">Start an estimate</div>
         <div class="launch-grid" id="launchGrid"></div>
         <div class="home-actions">
@@ -1528,6 +1536,8 @@
     <div class="lg-form">
       <h2 id="lgTitle">Welcome 👋</h2>
       <div class="lg-sub" id="lgSub">Set up your access — everything stays on this device.</div>
+      <a class="ghar-link" href="ghar"><b>घर बनाउँदै हुनुहुन्छ?</b><span>कति खर्च लाग्छ, यहाँ थिचेर तुरुन्तै हेर्नुस् →</span></a>
+      <div class="lg-or no-tr">ठेकेदार वा इन्जिनियर भए नाम लेखेर भित्र जानुस्</div>
       <div class="lg-field" id="lgNameField"><label>Your name</label><input id="lgName" autocomplete="name" placeholder="e.g. Ramesh Thapa"></div>
       <button class="lg-enter" id="lgEnter"><span id="lgEnterTxt">Enter</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="lg-note" id="lgNote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Stored privately on this device — no account needed.</div>
@@ -1679,6 +1689,7 @@
       <div id="matTabMat">
         <div class="pm-sec">Material master — global default rates</div>
         <div class="dm-note" style="margin:0 0 14px">Set once here. Every estimate auto-pulls these rates. Convertible items have a unit dropdown; switching unit keeps the math exact.</div>
+        <div class="rate-date" id="rateDate"></div>
         <div class="mat-tbl" id="matRates"></div>
         <div class="pm-sec" style="margin-top:20px">Labour wages</div>
         <div class="mat-tbl" id="matLabor"></div>
@@ -1703,7 +1714,7 @@
   <div class="lock-card onboard-card">
     <div class="ob-logo" style="background:#fff;padding:6px;overflow:hidden"><svg viewBox="0 0 120 120" style="width:100%;height:100%"><use href="#ep-emblem"></use></svg></div>
     <h2>EstimatePro ERP मा स्वागत छ! 👋</h2>
-    <p class="ob-intro">इस्टिमेट र BOQ कोटेशन बनाउन यी ू सजिला स्टेप फलो गर्नुहोस्:</p>
+    <p class="ob-intro">इस्टिमेट र BOQ कोटेशन बनाउन यी सजिला स्टेप फलो गर्नुहोस्:</p>
     <div class="ob-steps">
       <div class="ob-step"><span class="obn">१</span><span class="obt">मेनुबाट क्याटेगरी छानेर नाप <b>(L×B×H)</b> हाल्नुहोस्।</span></div>
       <div class="ob-step"><span class="obn">२</span><span class="obt"><b>BOQ Builder</b> मा गएर थप कामहरू छान्नुहोस्।</span></div>
@@ -1774,6 +1785,7 @@
   </div>
 </div>
 
+<script src="lang-ne.js"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -1837,6 +1849,10 @@ const CATS={
       const volCft=Q*(t/304.8),volM3=volCft/35.3147;
       const adhKg=(Q/10.7639)*5,adhBags=Math.ceil(adhKg/40*w); // 4–6 kg/m², 40kg bag
       return{rows:[ro("AAC blocks 600×200×"+t+"mm",blocks,"pcs","aac"+t,true),ro("Adhesive (40kg)",adhBags,"bags","aacglue",true)],sub:`${fx(Q,0)} sq.ft / ${fx(Q/10.7639,1)} m² net · ${t}mm (${Math.round(t/25.4*10)/10}") wall · ${fx(volCft,1)} cu.ft / ${fx(volM3,2)} m³ · ${fx(adhKg,0)} kg adhesive · rate guide रू${AACR[t]||"—"}/pc`};}},
+  soling:{nm:"Stone Soling",full:true,desc:"Stone soling under floor / footing",grp:"Structure",measure:"area",rowDef:{no:1,l:12,h:10},
+    calc(Q,s,w){return{rows:[ro("Soling area",Q,"sq.ft","soling")],sub:`${fx(Q,0)} sq.ft net · stone soling`};}},
+  waterproof:{nm:"Waterproofing",full:true,desc:"Roof / wet area waterproofing",grp:"Structure",measure:"area",rowDef:{no:1,l:30,h:20},
+    calc(Q,s,w){return{rows:[ro("Waterproofed area",Q,"sq.ft","waterproof")],sub:`${fx(Q,0)} sq.ft net · waterproofing`};}},
   plaster:{nm:"Plaster Work",desc:"Wall / ceiling plaster — cement &amp; sand",grp:"Finishing",measure:"area",rowDef:{no:1,l:10,h:9},
     calc(Q,s,w){const wet=Q*(s.thick/304.8),dry=wet*DRYP,sum=1+s.mortar;
       return{rows:[ro("Cement",dry/sum/BAG*w,"bags","cement"),ro("Sand",dry*s.mortar/sum*w,"cu.ft","sand")],sub:`${fx(Q,0)} sq.ft net · ${s.thick}mm · 1:${s.mortar}`};}},
@@ -1855,6 +1871,10 @@ const CATS={
       return{rows:[ro("CGI sheets",sheets,"sheets","sheet",true),ro("Truss steel",Q*s.truss*w,"kg","trussRate"),ro("Purlin / angle",Q*s.purlin*w,"kg","purlin"),ro("Ridge cover",Math.ceil(ridge*w),"r.ft","ridge"),ro("J-hook bolts",sheets*8,"pcs","bolt",true),ro("MS Primer &amp; Enamel",steelKg*0.02,"litre","mspaint")],sub:`${fx(Q,0)} sq.ft sheet area${s.roofSlope?` (${s.roofSlope}° slope)`:""} · truss ${s.truss}+purlin ${s.purlin} kg/sqft`};}},
   upvc:{nm:"UPVC Window/Door",full:true,desc:"Frame area — sliding / casement",grp:"Interior",measure:"area",rowDef:{no:2,l:4,h:4},
     calc(Q,s,w){return{rows:[ro("UPVC area",Q,"sq.ft",UPVC_RATE[s.upvcType]||"upvc"),ro("Approx panels",Math.ceil(Q/15),"units",null,true)],sub:`${fx(Q,0)} sq.ft net · ${s.upvcType}`};}},
+  door:{nm:"Wooden Door",full:true,desc:"Flush doors with frame and fittings",grp:"Interior",measure:"count",countLabel:"No. of doors",countUnit:"nos",countStep:"1",countDef:1,
+    calc(Q,s,w){return{rows:[ro("Doors",Q,"nos","door",true)],sub:`${fx(Q,0)} doors`};}},
+  railing:{nm:"Railing",full:true,desc:"SS / glass railing by running length",grp:"Interior",measure:"lin",rowDef:{no:1,l:15},
+    calc(Q,s,w){return{rows:[ro("Railing length",Q,"r.ft","railing")],sub:`${fx(Q,1)} r.ft net · railing`};}},
   kitchen:{nm:"Modular Kitchen",full:true,desc:"Cabinet run length — base + wall units",grp:"Interior",measure:"lin",rowDef:{no:1,l:14},
     calc(Q,s,w){return{rows:[ro("Cabinet run",Q,"r.ft",KITCHEN_RATE[s.kitchenFin]||"kitchen"),ro("Plywood (included)",Math.ceil(Q*0.9),"sheets",null,true)],sub:`${fx(Q,1)} r.ft net · ${s.kitchenFin} finish`};}},
   wardrobe:{nm:"Wardrobe",full:true,desc:"Storage face area — ply &amp; laminate",grp:"Interior",measure:"area",rowDef:{no:1,l:8,h:7},
@@ -1893,6 +1913,7 @@ const RATEMETA={
   earth:{label:"Excavation",grp:"vol"},bindwire:{label:"Binding wire",fixed:"kg"},formwork:{label:"Shuttering",grp:"area"},
   dpc:{label:"DPC",grp:"area"},aac75:{label:"AAC block 75mm (3\")",fixed:"pc"},aac100:{label:"AAC block 100mm (4\")",fixed:"pc"},aac125:{label:"AAC block 125mm (5\")",fixed:"pc"},aac150:{label:"AAC block 150mm (6\")",fixed:"pc"},aac175:{label:"AAC block 175mm (7\")",fixed:"pc"},aac200:{label:"AAC block 200mm (8\")",fixed:"pc"},aac230:{label:"AAC block 230mm (9\")",fixed:"pc"},aacglue:{label:"AAC adhesive",fixed:"bag"},
   prefab:{label:"Prefab panel",grp:"area"},parquet:{label:"Parquet 8mm",grp:"area"},underlay:{label:"Underlay foam",grp:"area"},skylight:{label:"Skylight",grp:"area"},
+  soling:{label:"Stone soling",grp:"area"},waterproof:{label:"Waterproofing",grp:"area"},door:{label:"Wooden door",fixed:"nos"},railing:{label:"Railing",grp:"len"},
 };
 // material row; cost auto-converts when rate's unit differs from the imperial base qty
 function ro(n,val,u,key,int){
@@ -1907,7 +1928,7 @@ function ro(n,val,u,key,int){
 }
 function gradeName(x){return({"1:2:4":"15","1:1.5:3":"20","1:1:2":"25"})[x]||"";}
 function whKey(tubes){return tubes<=20?"wh20":tubes<=24?"wh24":"wh30";}
-function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aac"+(state.settings.aacSize||100),"aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:[UPVC_RATE[state.settings.upvcType]||"upvc"],kitchen:[KITCHEN_RATE[state.settings.kitchenFin]||"kitchen"],wardrobe:["wardrobe"],solar:["solar"],elec:["elec"],plumb:["plumb"],solarwh:[whKey(Math.round(netQty("solarwh"))),"whFit"]})[c]||[];}
+function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aac"+(state.settings.aacSize||100),"aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:[UPVC_RATE[state.settings.upvcType]||"upvc"],kitchen:[KITCHEN_RATE[state.settings.kitchenFin]||"kitchen"],wardrobe:["wardrobe"],soling:["soling"],waterproof:["waterproof"],door:["door"],railing:["railing"],solar:["solar"],elec:["elec"],plumb:["plumb"],solarwh:[whKey(Math.round(netQty("solarwh"))),"whFit"]})[c]||[];}
 // BOQ material/labour line — qty shown in the rate's unit so qty × rate = amount exactly
 function boqMat(r){
   if(r.lab){const u=r.u||"day",lbl=laborUnitLabel(u);return{qty:fx(r.val,2)+" "+lbl,rate:r.rate?money(r.rate)+" /"+(u==="day"?"day":lbl):"—",amt:r.cost>0?money(r.cost):"—"};}
@@ -1933,7 +1954,7 @@ const DEFAULT_PROFILE={
   phone:"",phone2:"",email:"info@yourcompany.com",initials:"YC",logoImg:"",currency:"रू",pin:"",theme:"prerak",
   license:{plan:"Pro",validUntil:"Lifetime",key:""},
   contract:"1. This agreement is valid for 15 days from the date of proposal.\n2. Payment milestones: 40% advance to commence work, 40% on completion of structure/mid-stage, 20% on final handover.\n3. Scope covers only the items listed in the BOQ/schedule above; any additional work will be quoted separately.\n4. Material rates may vary with market conditions; major variations will be communicated in advance.\n5. Project timeline will be mutually agreed in writing before commencement.\n6. Any dispute shall be settled amicably as per prevailing local laws.",
-  rates:{cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},wh20:{v:2500,u:"tube"},wh24:{v:3000,u:"tube"},wh30:{v:3500,u:"tube"},whFit:{v:0,u:"job"},upvc:{v:950,u:"sft"},upvcCas:{v:950,u:"sft"},upvcFix:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},kitchenAcr:{v:1850,u:"rft"},kitchenPU:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac75:{v:120,u:"pc"},aac100:{v:145,u:"pc"},aac125:{v:170,u:"pc"},aac150:{v:200,u:"pc"},aac175:{v:232,u:"pc"},aac200:{v:265,u:"pc"},aac230:{v:305,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
+  rates:{soling:{v:100,u:"sft"},waterproof:{v:120,u:"sft"},door:{v:8500,u:"nos"},railing:{v:950,u:"rft"},cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},wh20:{v:2500,u:"tube"},wh24:{v:3000,u:"tube"},wh30:{v:3500,u:"tube"},whFit:{v:0,u:"job"},upvc:{v:950,u:"sft"},upvcCas:{v:950,u:"sft"},upvcFix:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},kitchenAcr:{v:1850,u:"rft"},kitchenPU:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac75:{v:120,u:"pc"},aac100:{v:145,u:"pc"},aac125:{v:170,u:"pc"},aac150:{v:200,u:"pc"},aac175:{v:232,u:"pc"},aac200:{v:265,u:"pc"},aac230:{v:305,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
   labor:{mason:{v:1200,u:"day"},helper:{v:800,u:"day"},carpenter:{v:1400,u:"day"},fabricator:{v:25,u:"kg"},fitter:{v:1300,u:"day"},tiler:{v:1300,u:"day"},painter:{v:1100,u:"day"},electrician:{v:1300,u:"day"},plumber:{v:1300,u:"day"}},
 };
 function normLabor(lab){const out={};for(const k in DEFAULT_PROFILE.labor){const dv=DEFAULT_PROFILE.labor[k];let cur=lab&&lab[k];if(cur==null)out[k]={v:dv.v,u:dv.u};else if(typeof cur==="number")out[k]={v:cur,u:"day"};else out[k]={v:cur.v!=null?cur.v:dv.v,u:cur.u||dv.u};}return out;}
@@ -2047,7 +2068,7 @@ const sbNav=document.getElementById("sbNav");
 function renderNav(){
   sbNav.innerHTML="";
   // Home / Dashboard at top
-  const home=document.createElement("button");home.className="nav-item";home.setAttribute("aria-current",state.cat==="home");
+  const home=document.createElement("button");home.className="nav-item nav-home";home.setAttribute("aria-current",state.cat==="home");
   home.innerHTML=`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg><span class="nm">Home / Dashboard</span>`;
   home.addEventListener("click",()=>{goCat("home");});
   sbNav.appendChild(home);
@@ -2086,7 +2107,7 @@ function renderNav(){
 }
 function goCat(key){
   state.cat=key;save();
-  sbNav.querySelectorAll(".nav-item").forEach(t=>t.setAttribute("aria-current",(t.dataset.key||(t.querySelector('.nm').textContent.includes('Home')?'home':''))===key));
+  sbNav.querySelectorAll(".nav-item").forEach(t=>t.setAttribute("aria-current",(t.dataset.key||(t.classList.contains('nav-home')?'home':''))===key));
   document.body.classList.remove("nav-open");
   switchCat();
 }
@@ -2368,7 +2389,7 @@ function patchTotals(cat){
   outEl.textContent=a.total>0?money(a.total):"—";
 }
 function bindAnalysis(cat){
-  analysisEl.querySelectorAll(".mrate").forEach(i=>i.addEventListener("input",e=>{profile.rates[e.target.dataset.rk].v=parseFloat(e.target.value)||0;saveProfile();rateToLib(e.target.dataset.rk);patchTotals(cat);}));
+  analysisEl.querySelectorAll(".mrate").forEach(i=>i.addEventListener("input",e=>{profile.rates[e.target.dataset.rk].v=parseFloat(e.target.value)||0;stampRates();saveProfile();rateToLib(e.target.dataset.rk);patchTotals(cat);}));
   analysisEl.querySelectorAll(".msel").forEach(s=>s.addEventListener("change",e=>{profile.rates[e.target.dataset.rk].u=e.target.value;saveProfile();rateToLib(e.target.dataset.rk);patchTotals(cat);}));
   analysisEl.querySelectorAll(".lwage").forEach(i=>i.addEventListener("input",e=>{const role=e.target.dataset.role;if(!profile.labor)profile.labor={};if(typeof profile.labor[role]!=="object")profile.labor[role]={v:0,u:"day"};profile.labor[role].v=parseFloat(e.target.value)||0;saveProfile();patchTotals(cat);}));
   analysisEl.querySelectorAll(".lunit").forEach(s=>s.addEventListener("change",e=>{const role=e.target.dataset.role;if(typeof profile.labor[role]!=="object")profile.labor[role]={v:0,u:"day"};profile.labor[role].u=e.target.value;saveProfile();renderResults();}));
@@ -2595,7 +2616,8 @@ function seedServiceLib(){const out=[];SERVICES.forEach(([grp,items])=>items.for
 if(!Array.isArray(SERVICE_LIB)||!SERVICE_LIB.length){SERVICE_LIB=seedServiceLib();localStorage.setItem("prerak-services",JSON.stringify(SERVICE_LIB));}
 function saveServiceLib(){localStorage.setItem("prerak-services",JSON.stringify(SERVICE_LIB));}
 // the same work appears as a category and in the service list: changing one price changes the other
-const LINKED_RATE={earth:["Earthwork Excavation","Cft"],upvc:["UPVC Window (Sliding)","Sft"],kitchen:["Modular Kitchen","Rft"],wardrobe:["Wardrobe","Sft"],solar:["Solar PV System","Watt"],elec:["Electrical Point Wiring","Pcs"],plumb:["Plumbing Point","Pcs"]};
+const LINKED_RATE={earth:["Earthwork Excavation","Cft"],upvc:["UPVC Window (Sliding)","Sft"],kitchen:["Modular Kitchen","Rft"],wardrobe:["Wardrobe","Sft"],solar:["Solar PV System","Watt"],elec:["Electrical Point Wiring","Pcs"],plumb:["Plumbing Point","Pcs"],soling:["Stone Soiling","Sft"],waterproof:["Roof Membrane Waterproofing","Sft"],door:["Wooden Flush Door","Nos"],railing:["SS / Glass Railing","Rft"]};
+function stampRates(){if(profile)profile.ratesAt=Date.now();}
 function rateToLib(k){const L=LINKED_RATE[k],r=profile&&profile.rates[k];if(!L||!r)return;const it=SERVICE_LIB.find(x=>x.name===L[0]&&x.unit===L[1]);if(!it)return;
   const g=RATEMETA[k].grp,v=Math.round((g?convertRate(r.v,r.u,IMP[g],g):r.v)*100)/100;if(it.rate!==v){it.rate=v;saveServiceLib();initBuilder();}}
 function libToRate(it){const k=Object.keys(LINKED_RATE).find(x=>LINKED_RATE[x][0]===it.name&&LINKED_RATE[x][1]===it.unit);if(!k||!profile.rates[k])return;
@@ -3249,13 +3271,21 @@ function doConv(){const type=document.getElementById("convFrom").dataset.type,c=
   document.getElementById("convNote").textContent=`${v} ${document.getElementById("convFrom").value} = ${(Math.round(res*100000)/100000).toLocaleString('en-IN')} ${document.getElementById("convTo").value}`;
 }
 ["convIn","convFrom","convTo"].forEach(id=>document.getElementById(id).addEventListener("input",doConv));
+function renderRateDate(){
+  const el=document.getElementById("rateDate");if(!el)return;const en=window.epLang==="en",t=profile.ratesAt,days=t?Math.floor((Date.now()-t)/864e5):0;
+  el.classList.toggle("old",!t||days>90);
+  if(!t){el.textContent=en?"These are starting rates. Set your own area's prices before quoting.":"यी सुरुका दर हुन्। कोटेसन दिनुअघि आफ्नो ठाउँको भाउ राख्नुस्।";return;}
+  const d=new Date(t),ad=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),bs=bsFromAD(ad);
+  el.textContent=(en?"Rates last changed: ":"दर अन्तिम पटक बदलेको: ")+(bs?bs+(en?" BS":""):ad)+(days>90?(en?". Over 3 months old, check today's prices.":"। 3 महिना नाघ्यो, आजको भाउ हेर्नुस्।"):"");
+}
 function renderMaterials(){
+  renderRateDate();
   const cur=profile.currency,rg=document.getElementById("matRates");rg.innerHTML="";
   Object.keys(RATEMETA).forEach(k=>{const meta=RATEMETA[k],rate=profile.rates[k];if(!rate)return;
     const row=document.createElement("div");row.className="mat-row";
     const unitCtl=meta.grp?`<select class="unit-sel">`+GROUP_UNITS[meta.grp].map(([code,label])=>`<option value="${code}" ${rate.u===code?"selected":""}>/${label}</option>`).join("")+`</select>`:`<span class="unit-fixed">/${meta.fixed}</span>`;
     row.innerHTML=`<span class="ml">${meta.label}</span><div class="rate-ctl"><div class="numbox"><span class="pre">${cur}</span><input type="number" min="0" step="any" value="${rate.v}"></div>${unitCtl}</div>`;
-    row.querySelector("input").addEventListener("input",e=>{rate.v=parseFloat(e.target.value)||0;saveProfile();rateToLib(k);if(typeof renderResults==="function")renderResults();});
+    row.querySelector("input").addEventListener("input",e=>{rate.v=parseFloat(e.target.value)||0;stampRates();saveProfile();rateToLib(k);if(typeof renderResults==="function")renderResults();});
     const sel=row.querySelector("select");if(sel)sel.addEventListener("change",e=>{const oldU=rate.u,newU=e.target.value;rate.v=convertRate(rate.v,oldU,newU,meta.grp);rate.u=newU;saveProfile();renderMaterials();renderResults();toast("Rate auto-converted: "+profile.currency+" "+fx(rate.v,2)+"/"+newU);});
     rg.appendChild(row);
   });
@@ -3263,13 +3293,13 @@ function renderMaterials(){
   Object.keys(DEFAULT_PROFILE.labor).forEach(role=>{const lr=profile.labor[role];if(!lr)return;
     const row=document.createElement("div");row.className="mat-row";
     row.innerHTML=`<span class="ml">${WAGEROLE[role]}</span><div class="rate-ctl"><div class="numbox"><span class="pre">${cur}</span><input type="number" min="0" step="any" value="${lr.v}"></div><span class="unit-fixed">/${lr.u}</span></div>`;
-    row.querySelector("input").addEventListener("input",e=>{lr.v=parseFloat(e.target.value)||0;saveProfile();renderResults();});
+    row.querySelector("input").addEventListener("input",e=>{lr.v=parseFloat(e.target.value)||0;stampRates();saveProfile();renderResults();});
     lg.appendChild(row);
   });
 }
 document.getElementById("matClose").addEventListener("click",()=>matOverlay.classList.remove("open"));
 matOverlay.addEventListener("click",e=>{if(e.target===matOverlay)matOverlay.classList.remove("open");});
-document.getElementById("matReset").addEventListener("click",()=>{if(!confirm("Reset all material rates & wages to suggested defaults?"))return;profile.rates=JSON.parse(JSON.stringify(DEFAULT_PROFILE.rates));profile.labor=JSON.parse(JSON.stringify(DEFAULT_PROFILE.labor));saveProfile();Object.keys(LINKED_RATE).forEach(rateToLib);renderMaterials();renderResults();toast("Rates reset ✓");});
+document.getElementById("matReset").addEventListener("click",()=>{if(!confirm("Reset all material rates & wages to suggested defaults?"))return;profile.rates=JSON.parse(JSON.stringify(DEFAULT_PROFILE.rates));profile.labor=JSON.parse(JSON.stringify(DEFAULT_PROFILE.labor));delete profile.ratesAt;saveProfile();Object.keys(LINKED_RATE).forEach(rateToLib);renderMaterials();renderResults();toast("Rates reset ✓");});
 
 //// ===== Service & Work Library manager =====
 function matSwitchTab(tab){
@@ -3294,7 +3324,7 @@ function renderServiceLib(){
       row.innerHTML=`<input class="sv-name" value="${esc(s.name)}"><select class="sv-unit">${BOQ_UNITS.map(u=>`<option ${u===s.unit?"selected":""}>${u}</option>`).join("")}</select><input class="sv-rate" type="number" min="0" step="any" value="${s.rate}"><button class="sv-del" title="Delete service">✕</button>`;
       row.querySelector(".sv-name").addEventListener("input",e=>{s.name=e.target.value;syncServiceUI();});
       row.querySelector(".sv-unit").addEventListener("change",e=>{s.unit=e.target.value;syncServiceUI();});
-      row.querySelector(".sv-rate").addEventListener("input",e=>{s.rate=parseFloat(e.target.value)||0;syncServiceUI();libToRate(s);});
+      row.querySelector(".sv-rate").addEventListener("input",e=>{s.rate=parseFloat(e.target.value)||0;syncServiceUI();libToRate(s);stampRates();saveProfile();});
       row.querySelector(".sv-del").addEventListener("click",()=>{if(confirm("Delete “"+s.name+"” from library?")){SERVICE_LIB.splice(gi,1);syncServiceUI();renderServiceLib();}});
       wrap.appendChild(row);
     });
@@ -3469,8 +3499,19 @@ function renderPhotos(grid,p){
 
 //// templates
 const TEMPLATES={
-  house1:{nm:"1-Storey House",desc:"Footing base, RCC slab, brick walls, plaster (2 faces) & paint",icon:'<path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/>',
-    fill:{pcc:[{no:1,l:30,w:20,h:0.33}],rcc:[{no:1,l:30,w:20,h:0.42}],brick:[{no:1,l:100,h:9}],plaster:[{no:2,l:100,h:9}],paint:[{no:2,l:100,h:9}]},start:"rcc"},
+  // 30×20 ft plan, 12 pillars, 100 ft outer wall + 45 ft inner wall (all counted as 9"), flat roof with 1 ft projection
+  house1:{nm:"1-Storey House",desc:"Whole house: excavation to paint, doors, windows, wiring and water. Change the sizes to yours.",icon:'<path d="M3 11l9-8 9 8M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/>',
+    fill:{earth:[{no:12,l:4.5,w:4.5,h:4.5},{no:1,l:100,w:1.5,h:1}],
+      soling:[{no:12,l:4.5,h:4.5},{no:1,l:28.5,h:18.5}],
+      pcc:[{no:12,l:4.5,w:4.5,h:0.25},{no:1,l:28.5,w:18.5,h:0.25}],
+      rcc:[{no:12,l:4,w:4,h:1},{no:12,l:1,w:1,h:13},{no:1,l:145,w:0.75,h:1},{no:1,l:145,w:0.75,h:0.75},{no:1,l:32,w:22,h:0.42}],
+      formwork:[{no:12,l:16,h:1},{no:12,l:4,h:13},{no:2,l:145,h:1},{no:2,l:145,h:0.75},{no:1,l:32,h:22}],
+      dpc:[{no:1,l:145,h:0.75}],
+      brick:{rows:[{no:1,l:133,h:9},{no:1,l:100,h:2}],ded:[{no:6,l:4,h:4},{no:1,l:3.5,h:7},{no:4,l:3,h:7}]},
+      plaster:{rows:[{no:1,l:100,h:11.5},{no:1,l:97,h:9.5},{no:2,l:45,h:9.5},{no:1,l:28,h:18}],ded:[{no:6,l:4,h:4},{no:1,l:3.5,h:7},{no:4,l:3,h:7}]},
+      tile:[{no:1,l:28,h:18},{no:1,l:24,h:7},{no:1,l:10,h:2}],
+      paint:{rows:[{no:1,l:100,h:11.5},{no:1,l:97,h:9.5},{no:2,l:45,h:9.5},{no:1,l:28,h:18}],ded:[{no:6,l:4,h:4},{no:1,l:3.5,h:7},{no:4,l:3,h:7}]},
+      waterproof:[{no:1,l:32,h:22}],upvc:[{no:6,l:4,h:4}],door:{qty:5},elec:{qty:30},plumb:{qty:10}},start:"rcc"},
   wall:{nm:"Compound Wall",desc:"100  ft boundary wall — PCC base, brick wall, both-side plaster",icon:'<path d="M3 21h18M5 21v-6h4v6M15 21v-6h4v6M4 9h16v6H4zM8 3h8v6H8z"/>',
     fill:{pcc:[{no:1,l:100,w:1.5,h:0.5}],brick:[{no:1,l:100,h:6}],plaster:[{no:2,l:100,h:6}]},start:"brick"},
   room:{nm:"Single Room (12×12)",desc:"RCC roof slab, brick walls, plaster & paint for one room",icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',
@@ -3484,11 +3525,13 @@ function renderTemplates(){
 }
 function applyTemplate(key){
   const t=TEMPLATES[key];if(!t)return;
-  Object.entries(t.fill).forEach(([cat,rows])=>{if(CATS[cat])state.vals[cat]={rows:JSON.parse(JSON.stringify(rows)),ded:[]};});
+  Object.entries(t.fill).forEach(([cat,rows])=>{if(CATS[cat])state.vals[cat]=JSON.parse(JSON.stringify(Array.isArray(rows)?{rows,ded:[]}:rows));});
   state.cat=t.start;save();
   tplOverlay.classList.remove("open");
   renderNav();switchCat();
   toast(t.nm+" applied ✓");
+  const keys=Object.keys(t.fill).filter(k=>CATS[k]),sum=keys.reduce((a,k)=>a+analyze(k).total,0),en=window.epLang==="en";
+  setTimeout(()=>{if(confirm(en?`Add all ${keys.length} works to the quotation?\nTotal about ${money(sum)}`:`यी ${keys.length} वटै काम कोटेसनमा थप्ने?\nजम्मा करिब ${money(sum)}`)){keys.forEach(pushAnalysis);renderQuote();overlay.classList.add("open");}},250);
 }
 
 //// ===== offline licensing (7-day trial + lifetime keys) =====
@@ -3546,7 +3589,7 @@ function renderTrialBanner(){const b=document.getElementById("trialBanner");if(!
   const d=daysLeft();b.style.display="";b.className="trial-banner"+(d<=2?" urgent":"");
   b.innerHTML=`<span class="tb-txt">Trial Version — <b>${d}</b> day${d===1?"":"s"} left</span><button id="tbUpgrade">Upgrade Now</button>`;
   const u=document.getElementById("tbUpgrade");if(u)u.addEventListener("click",()=>{ if(isExpired())showExpiry(); else openProfile(false); });}
-const NOTICE_VER="ep-notice-v15";
+const NOTICE_VER="ep-notice-v16";
 function initNoticeBoard(){
   const nb=document.getElementById("noticeBoard");if(!nb)return;
   if(localStorage.getItem(NOTICE_VER)==="dismissed"){nb.style.display="none";return;}
@@ -3592,6 +3635,9 @@ function boot(){
   __freshProfile=!profile;
   if(!profile)profile=JSON.parse(JSON.stringify(DEFAULT_PROFILE));
   dropOldPin();
+  // works added later start from the price already in the user's own service list
+  if(!profile.links2){["soling","waterproof","door","railing"].forEach(k=>{const L=LINKED_RATE[k],it=SERVICE_LIB.find(x=>x.name===L[0]&&x.unit===L[1]);if(it&&it.rate>0)profile.rates[k]={v:it.rate,u:DEFAULT_PROFILE.rates[k].u};});profile.links2=1;if(!__freshProfile)saveProfile();}
+  {const b=document.getElementById("langBtn");b.textContent=window.epLang==="en"?"नेपाली":"English";b.onclick=()=>{save();window.epSetLang&&window.epSetLang(window.epLang==="en"?"ne":"en");};}
   applyTheme();renderNav();switchCat();renderQuote();applyProfile();renderNav();
   renderTrialBanner();syncLicUI();
   initNoticeBoard();
