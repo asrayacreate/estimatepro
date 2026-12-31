@@ -252,13 +252,16 @@ function tag(c){const d=dims(c).d;$("tag").textContent=mdName()+" · "+S.fl+" �
 function mdName(){const m=MD.find(m=>m[0]===S.md);return m?m[1]:"घर";}
 function sums(c){let t=0;return STAGES.map(s=>[c.lo*s[1]/100,t+=c.lo*s[1]/100]);}
 function stageName(i){return i===STAGES.length-1&&RATE[S.lv].kit?"रङ, किचन र अन्तिम काम":STAGES[i][0];}
+/* houses whose stage pictures are not drawn yet: the amounts stand without a picture */
+const PEND="prerak-1.5,stoneb-1.5,towerb-1.5,jaali-1.5,jaali-3,frameb-1.5,frameb-3,slopet-1.5,slopet-3,roundb-1.5,roundb-3,porch-1.5,porch-3,sada-1.5,sada-3,pasal-1.5,pasal-3,dachib-1.5,dachib-3,narrow-1.5,narrow-3,rang-1.5,rang-3,jasta-1.5,jasta-3";
+function pend(){return PEND.split(",").includes(S.md+"-"+(num(S.fl)||1));}
 function setStage(i,c){
   ST=i;const e=$("site");if(!e||!c.A)return;
-  if(window.epPhoto)epPhoto(e,Object.assign(pic(),{k:i}));
+  e.style.display=pend()?"none":"";if(window.epPhoto&&!pend())epPhoto(e,Object.assign(pic(),{k:i}));
   document.querySelectorAll("[data-st]").forEach(b=>{const n=+b.dataset.st;b.classList.toggle("on",n<=i);if(n===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
   const v=sums(c)[i];$("now").innerHTML=`<b>${stageName(i)}</b><span class="a">कम्तीमा रू ${lakh(v[0])}</span><small>${STAGES[i][2]||"चौकोस, पल्ला र सिसा"}</small><small class="sum">यहाँसम्म जम्मा कम्तीमा रू ${lakh(v[1])}</small>`;
 }
-function play(c){if(stop)stop();if(!window.epPlay)return;
+function play(c){if(stop)stop();if(!window.epPlay||pend())return;
   stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],1300,k=>setStage(k,calc()),()=>{stop=null;});}
 /* मोडलका साना चित्र: same storeys as chosen */
 $("mdN").textContent=MD.length+" वटा मोडल";
