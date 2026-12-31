@@ -1,6 +1,8 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>body{margin:0;background:#c5cbd0;display:flex;gap:16px;padding:16px}iframe{border:0;width:375px;height:920px;border-radius:14px;background:#fff;flex:none}</style></head><body><script>
 /* test frames: each item is page|steps */
 const q=new URLSearchParams(location.search);const sets={
+ i1:[["index.html",{in:0},0],["index.html",{in:1},0],["index.html",{in:2},0],["index.html",{in:3},0]],
+ i2:[["index.html",{sk:1},0],["index.html",{sk:1,home:1},0]],
  k1:[["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",tap:"towerb",t2:"3"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"x"},0]],
  h1:[["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"x"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"0"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"1"},0]],
  h2:[["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"c"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"b"},0],["ghar.html",{len:"40",wid:"25",lv:"mid",fl:"2",md:"prerak",pt:"w"},0]],
@@ -26,7 +28,9 @@ const q=new URLSearchParams(location.search);const sets={
  d:[["index.html",{},0],["index.html",{home:1},0],["ghar.html",{},0]]};
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{for(const [u,o,at,st] of sets[q.get("s")||"a"]){try{localStorage.clear();sessionStorage.clear();if(indexedDB.databases)for(const x of await indexedDB.databases())indexedDB.deleteDatabase(x.name)}catch(e){}
- const f=document.createElement("iframe");if(q.get("h"))f.style.height=q.get("h")+"px";f.src=u;document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument,w=f.contentWindow,I=(i,v)=>{const e=d.getElementById(i);e.value=v;e.dispatchEvent(new w.Event("input"))};
+ const f=document.createElement("iframe");if(q.get("w"))f.style.width=q.get("w")+"px";if(q.get("h"))f.style.height=q.get("h")+"px";f.src=u;document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument,w=f.contentWindow,I=(i,v)=>{const e=d.getElementById(i);e.value=v;e.dispatchEvent(new w.Event("input"))};
+ if(o.in!=null){for(let i=0;i<o.in;i++){d.querySelector(".epin0 .nx").click();await W(900);}}
+ if(o.sk){const b=d.querySelector(".epin0 .sk");if(b)b.click();}
  if(o.home){const n=d.getElementById("lgName");n.value="नमुना";d.getElementById("lgEnter").click();await W(700);d.querySelectorAll(".overlay.open").forEach(x=>x.classList.remove("open"));}
  if(o.menu){d.getElementById("hamburger").click();if(o.grp){d.querySelectorAll(".nav-sec.on .nav-head").forEach(h=>h.click());d.querySelector('[data-grp="'+o.grp+'"] .nav-head').click();}}
  if(o.tiles){d.querySelector(".home-sec-t").scrollIntoView();}
