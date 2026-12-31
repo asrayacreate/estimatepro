@@ -5,7 +5,7 @@
    dims: write the measurements on it, for example {l:"32 फिट", w:"26 फिट"}. */
 (function(){
 "use strict";
-var OX=.5,OY=.26,H=10,G=236,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,uid=0;
+var OX=.5,OY=.26,H=10,G=212,SOIL=220,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,uid=0;
 var LOOK={
   basic:{wall:"#f2dfb4",side:"#d3bd8c",frame:"#7a4a2a",glass:"#9cc3cc",door:"#7a4a2a",rail:"#8b8f90"},
   mid:{wall:"#ee9d62",side:"#c97842",frame:"#ffffff",glass:"#8fc4d4",door:"#5b3320",rail:"#ffffff"},
@@ -22,7 +22,7 @@ var st=document.createElement("style");st.textContent=css;document.head.appendCh
 
 function draw(o,oldN){
   var L=o.l,W=o.w,n=Math.ceil(o.f),half=o.f%1>0,c=LOOK[o.lv]||LOOK.mid,id=o.id,out=[];
-  var s=Math.min(236/(L+OX*W+8),186/(n*H+OY*W+5),42/(OY*W)),x0=200-(L+OX*W)*s/2;
+  var full=L+OX*W+12.2,s=Math.min(340/full,198/(n*H+OY*W+6),58/(OY*W)),x0=12+6.8*s+(340-full*s)/2;
   function X(x,z){return x0+(x+OX*z)*s;}function Y(y,z){return G-(y+OY*z)*s;}
   function pt(a){return X(a[0],a[2]).toFixed(1)+","+Y(a[1],a[2]).toFixed(1);}
   function poly(a,fill,x){return '<polygon points="'+a.map(pt).join(" ")+'" fill="'+fill+'"'+(x||"")+'/>';}
@@ -35,7 +35,7 @@ function draw(o,oldN){
   var brick="url(#"+id+"b)",brickS="url(#"+id+"c)",O=3;
 
   // जग: footings in the cut ground, then the plinth
-  m="";for(b=0;b<=nb;b++){var fx=X(L*b/nb,0);m+='<path d="M'+(fx-2.2)+' '+G+'h4.4v28h5v7h-14.4v-7h5z" fill="#cfcdc6"/>';}
+  m="";for(b=0;b<=nb;b++){var fx=X(L*b/nb,0);m+='<path d="M'+(fx-2.4)+' '+SOIL+'h4.8v17h5.6v7h-16v-7h5.6z" fill="#cfcdc6"/>';}
   add(0,0,m);
   add(0,0,box(-1,L+1,0,1.5,-1,W,"#d9d7d0","#b4b2ab","#98968f"));
 
@@ -63,7 +63,7 @@ function draw(o,oldN){
     }
     for(b=0;b<nd;b++){var dz=W/nd,z1=b*dz+dz*.28,z2=b*dz+dz*.72;
       m+=side(z1-fr,z2+fr,sl-fr,hd+fr,L,c.frame)+side(z1,z2,sl,hd,L,c.glass);g+=side(z1,z2,sl,hd,L,"#f3c65c");}
-    add(3,i,m);add(5,i,g);
+    add(3,i,m);add(5,i,'<g opacity=".62">'+g+"</g>");
     // छत ढलान, छज्जासहित
     add(1,i,box(a-(a?0:O),L+O,t,y+H,-O,W,"#dedcd5","#c6c4bc","#a2a099"));
     // बार्दली वा छतको रेलिङ
@@ -99,7 +99,7 @@ function draw(o,oldN){
   var ph=5.6*s,man="";
   if(ph>7){var mx=X(-O-3.4,-4),my=Y(0,-4),v=ph/28;man='<g transform="translate('+mx.toFixed(1)+' '+my.toFixed(1)+') scale('+v.toFixed(3)+')"><path d="M-4 0l1-12h6l1 12h-3l-1-9-1 9z" fill="#26343a"/><path d="M-5-12q0-9 5-9t5 9z" fill="#2f6b4f"/><circle cy="-24" r="3.6" fill="#a86b45"/><path d="M-3.8-25.4l.8-3.4 6.4 1.2.4 2.2z" fill="#b4482e"/></g>';}
   var d="";
-  if(o.dims){var xa=X(0,0),xb=X(L,0),wy=288,ex=L+O+2.4,p1=[X(ex,0),Y(0,0)],p2=[X(ex,W),Y(0,W)];
+  if(o.dims){var xa=X(0,0),xb=X(L,0),wy=259,ex=L+O+2.4,p1=[X(ex,0),Y(0,0)],p2=[X(ex,W),Y(0,W)];
     d='<g stroke="#fff" stroke-width="1.4" fill="none"><path d="M'+xa+' '+(wy-5)+'v10M'+xb+' '+(wy-5)+'v10M'+xa+' '+wy+'H'+((xa+xb)/2-26)+'M'+((xa+xb)/2+26)+' '+wy+'H'+xb+'"/></g><text x="'+(xa+xb)/2+'" y="'+(wy+4.6)+'" text-anchor="middle" fill="#fff">'+o.dims.l+'</text>'+
       '<path d="M'+(p1[0]-4)+' '+p1[1]+'h8M'+(p2[0]-4)+' '+p2[1]+'h8M'+p1+'L'+p2+'" stroke="#1d3a2b" stroke-width="1.4"/><text x="'+((p1[0]+p2[0])/2+8)+'" y="'+((p1[1]+p2[1])/2+9)+'" fill="#17302a">'+o.dims.w+'</text>';}
   return '<defs><pattern id="'+id+'b" width="12" height="8" patternUnits="userSpaceOnUse"><path fill="#dfae95" d="M0 0h12v8H0z"/><path fill="#b4482e" d="M0 0h11v3.2H0zM0 4h5v3.2H0zM6 4h6v3.2H6z"/></pattern>'+
@@ -108,20 +108,21 @@ function draw(o,oldN){
     man+html+d;
 }
 function paint(el,o,oldN){
-  var svg=el._svg;if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 400 300");svg.setAttribute("role","img");el._svg=svg;el._id="eph"+(++uid);el.appendChild(svg);}
+  var svg=el._svg;if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 400 270");svg.setAttribute("role","img");el._svg=svg;el._id="eph"+(++uid);el.appendChild(svg);}
   o.id=el._id;svg.setAttribute("aria-label",o.alt||"घरको चित्र");svg.innerHTML=draw(o,oldN);stage(el,o.k);
 }
 function stage(el,k){el._svg.setAttribute("class","eph k"+(k<0?"x":k));}
 window.epHouse=function(el,o){
   o=Object.assign({f:1,lv:"mid",k:6},o);o.l=Math.max(8,o.l);o.w=Math.max(8,o.w);
-  var p=el._h;el._h=o;cancelAnimationFrame(el._r);
+  var p=el._h;el._h=o;
   var same=p&&p.f===o.f&&p.lv===o.lv&&p.l===o.l&&p.w===o.w&&JSON.stringify(p.dims)===JSON.stringify(o.dims);
   if(same){stage(el,o.k);return;}
+  cancelAnimationFrame(el._r);
   var oldN=p&&o.f>p.f?Math.ceil(p.f):0;
   if(!p||still||(p.l===o.l&&p.w===o.w)){paint(el,o,still?0:oldN);return;}
   var a={l:el._cl||p.l,w:el._cw||p.w},t0=0,last=0;
   (function step(t){if(!t0)t0=t||performance.now();var e=Math.min(1,((t||t0)-t0)/320),v=1-Math.pow(1-e,3);
-    if(e===1||(t||0)-last>30){last=t||0;el._cl=a.l+(o.l-a.l)*v;el._cw=a.w+(o.w-a.w)*v;paint(el,Object.assign({},o,{l:el._cl,w:el._cw}),0);}
+    if(e===1||(t||0)-last>30){last=t||0;el._cl=a.l+(o.l-a.l)*v;el._cw=a.w+(o.w-a.w)*v;paint(el,Object.assign({},o,{l:el._cl,w:el._cw,k:el._h.k}),0);}
     if(e<1)el._r=requestAnimationFrame(step);else el._cl=el._cw=0;})(0);
 };
 // build it up from the empty site once
