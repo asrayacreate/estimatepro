@@ -284,7 +284,7 @@ var MODELS=[["curve","गोलो आर्क"],["tower","इँटाको �
   ["louver","काठको जाली"],["open","खुला बार्दली"],["slope","भिरालो छाना"],["terrace","छत बगैँचा"],["shutter","तल पसल"],["newa","नेवारी इँटा"]];
 var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",stone:"tower",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
-  ".eppic{position:relative;overflow:hidden;background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
+  ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
   ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
@@ -298,14 +298,14 @@ window.epPhoto=function(el,o){
   el._u=u;
   var im=new Image();im.decoding="async";if(o.small)im.loading="lazy";im.alt=o.small?"":o.alt||"घरको चित्र";
   function show(){if(el._u!==u){im.remove();return;}
-    if(el._svg){el._svg.remove();el._svg=el._h=null;}
+    if(el._svg){el._svg.remove();el._svg=el._h=null;el.classList.remove("epd");}
     im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
   im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
   im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
   el._im=im;el.appendChild(im);im.src=u;
 };
 function drawn(el,o){ // no picture (offline and never opened): the drawing
-  if(!window.epHouse)return;var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
+  if(!window.epHouse)return;el.classList.add("epd");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
   epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
 }
 window.epPhoto.models=MODELS;
