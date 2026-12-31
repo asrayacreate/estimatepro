@@ -37,6 +37,7 @@
   .box{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:#fff;padding:0 12px}
   .box:focus-within{border-color:var(--navy)}
   .box input{border:0;outline:0;width:100%;min-width:0;font:700 22px/1 Mukta,system-ui,sans-serif;color:var(--ink);padding:13px 4px 11px;background:transparent}
+  .box input::placeholder{color:#b4bdcc;font-weight:600}
   .box span{color:var(--soft);font-weight:600;white-space:nowrap}
   .hint{display:block;font-size:14px;color:var(--soft);margin-top:4px;font-weight:400}
   .opts{display:grid;gap:8px}
@@ -62,6 +63,7 @@
   .call{background:var(--gold);color:#2a1c00}.wa{background:var(--ok);color:#fff}
   .ghost{background:#fff;border:2px solid var(--line);color:var(--ink)}
   .note{font-size:15px;color:var(--soft)}
+  .box input{-moz-appearance:textfield}.box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .foot{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   .foot .in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .err{color:#b3261e;font-weight:600;margin:0}
