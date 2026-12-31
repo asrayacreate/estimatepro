@@ -214,6 +214,7 @@
   .mg-in{display:inline-flex;align-items:center;background:var(--canvas);border:1px solid var(--line-strong);border-radius:7px;overflow:hidden}
   .mg-in span{font-size:9px;color:var(--ink-soft);padding:0 1px 0 7px}
   .mg-in input{border:none;background:transparent;outline:none;width:72px;font-family:var(--mono);font-size:12px;font-weight:700;text-align:right;padding:6px 7px 6px 2px;color:var(--ink)}
+  .mg-note{font-size:12px;padding:9px 12px;color:#8a5a00}
   .mg-in input::-webkit-outer-spin-button,.mg-in input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .boq-tbl.pro7 tr.ffe-row td{background:color-mix(in srgb,var(--gold) 8%,#fff);padding:0 7px 9px}
   .ffe-meta{display:flex;gap:10px;flex-wrap:wrap}
@@ -526,6 +527,10 @@
 
   /* ---------- measurement book ---------- */
   .mbook{display:flex;flex-direction:column;gap:9px}
+  .mb-unit{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+  .mb-unit button{border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:7px 13px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer}
+  .mb-unit button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .mb-cell input::placeholder{color:#a5adbb;font-weight:400;font-size:12px}
   .mb-cap{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;display:flex;align-items:center;gap:7px}
   .mb-cap.ded{color:#c0392b}
   .mb-cap::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -853,6 +858,20 @@
   .de-imgbar button:hover{border-color:var(--navy)}
   .de-tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
   table.de-tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:860px}
+  @media(max-width:820px){
+    .de-wrap>div{min-width:0}
+    table.de-tbl{min-width:0;display:block}
+    .de-tbl thead{display:none}
+    .de-tbl tbody{display:block}
+    .de-tbl tr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;border-bottom:6px solid var(--canvas)}
+    .de-tbl td{border:none;padding:0;display:block;min-width:0}
+    .de-tbl td[data-l]::before{content:attr(data-l);display:block;font-size:10px;font-weight:700;color:var(--ink-soft);margin-bottom:2px;text-align:left}
+    .de-tbl td.d-full{grid-column:1/-1}
+    .de-tbl td.d-half{grid-column:span 2}
+    .de-tbl td input,.de-tbl td select{width:100%!important;min-width:0!important;border:1px solid var(--line);background:#fff;font-size:16px;padding:8px 6px}
+    .de-tbl .de-qty,.de-tbl .de-amt{text-align:left;font-size:14px}
+    .de-dimu{text-align:left}
+  }
   .de-tbl th{background:var(--navy);color:#fff;font-weight:600;padding:9px 7px;text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em}
   .de-tbl th.num,.de-tbl td.num{text-align:right}
   .de-tbl td{border-bottom:1px solid var(--line);padding:3px 5px}
@@ -1318,6 +1337,7 @@
         <div class="cfield"><label>Client name</label><input id="cName" list="clientList" placeholder="ग्राहकको नाम"></div>
         <div class="cfield"><label>Phone</label><input id="cPhone" placeholder="98········"></div>
         <div class="cfield"><label>Site address</label><input id="cSite" placeholder="ठेगाना"></div>
+        <div class="cfield"><label>Quotation No.</label><input id="cQno" placeholder="आफैं बस्छ (Q-2083-001)"></div>
         <div class="cfield"><label>Project name</label><input id="cProject" placeholder="e.g. Mr. Ram Villa"></div>
         <div class="cfield"><label>English date (AD)</label><input type="date" id="cDateAD"></div>
         <div class="cfield" style="position:relative"><label>Nepali date (BS)</label><div class="npc-trigger"><input id="cDateBS" placeholder="२०८३-०३-१२" inputmode="text" readonly><button type="button" id="cDateBSbtn" title="पात्रो खोल्नुहोस्"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div>
@@ -1428,7 +1448,8 @@
         <div class="cfield"><label>Website</label><input id="pfWebsite" placeholder="www.yourcompany.com"></div>
         <div class="cfield"><label>Phone 1</label><input id="pfPhone" placeholder="Phone"></div>
         <div class="cfield"><label>Phone 2</label><input id="pfPhone2"></div>
-        <div class="cfield full"><label>Email</label><input id="pfEmail" placeholder="info@yourcompany.com"></div>
+        <div class="cfield"><label>PAN / VAT No.</label><input id="pfPan" inputmode="numeric" placeholder="बिल र कोटेसनमा छापिन्छ"></div>
+        <div class="cfield"><label>Email</label><input id="pfEmail" placeholder="info@yourcompany.com"></div>
         <div class="cfield"><label>Logo initials</label><input id="pfInitials" maxlength="4"></div>
         <div class="cfield"><label>Currency</label>
           <span class="chips" id="pfCurrency"><button data-val="Rs">Rs</button><button data-val="रू">रू</button><button data-val="₹">₹</button><button data-val="$">$</button></span>
@@ -1828,8 +1849,10 @@ const CATS={
     calc(Q,s,w){const pa=g(s.gypW)*g(s.gypH)||32,boards=Math.ceil(Q*w/pa);
       return{rows:[ro("Gypsum board",boards,"pcs",null,true),ro("Board area",Q*w,"sq.ft","gypsum"),ro("GI framing",Q*1.3,"r.ft","channel")],sub:`${fx(Q,0)} sq.ft net · ${s.gypW}×${s.gypH}ft board`};}},
   roof:{nm:"Roofing / Truss",desc:"CGI sheets + steel truss, purlin, ridge, paint",grp:"Structure",measure:"area",rowDef:{no:1,l:30,h:24},
-    calc(Q,s,w){const sheets=Math.ceil(Q*w/s.coverage),steelKg=(s.truss+s.purlin)*Q*w;
-      return{rows:[ro("CGI sheets",sheets,"sheets","sheet",true),ro("Truss steel",Q*s.truss*w,"kg","trussRate"),ro("Purlin / angle",Q*s.purlin*w,"kg","purlin"),ro("Ridge cover",Math.ceil(Math.sqrt(Q)*1.15),"r.ft","ridge"),ro("J-hook bolts",sheets*8,"pcs","bolt",true),ro("MS Primer &amp; Enamel",steelKg*0.02,"litre","mspaint")],sub:`${fx(Q,0)} sq.ft net · truss ${s.truss}+purlin ${s.purlin} kg/sqft`};}},
+    calc(Q0,s,w){const Q=Q0/Math.cos((s.roofSlope||0)*Math.PI/180); // plan area -> sloped sheet area
+      const ridge=(state.vals.roof.rows||[]).reduce((t,r)=>g(r.l)&&g(r.h)?t+n1(r.no)*Math.max(g(r.l),g(r.h)):t,0); // ridge runs along the long side
+      const sheets=Math.ceil(Q*w/s.coverage),steelKg=(s.truss+s.purlin)*Q*w;
+      return{rows:[ro("CGI sheets",sheets,"sheets","sheet",true),ro("Truss steel",Q*s.truss*w,"kg","trussRate"),ro("Purlin / angle",Q*s.purlin*w,"kg","purlin"),ro("Ridge cover",Math.ceil(ridge*w),"r.ft","ridge"),ro("J-hook bolts",sheets*8,"pcs","bolt",true),ro("MS Primer &amp; Enamel",steelKg*0.02,"litre","mspaint")],sub:`${fx(Q,0)} sq.ft sheet area${s.roofSlope?` (${s.roofSlope}° slope)`:""} · truss ${s.truss}+purlin ${s.purlin} kg/sqft`};}},
   upvc:{nm:"UPVC Window/Door",full:true,desc:"Frame area — sliding / casement",grp:"Interior",measure:"area",rowDef:{no:2,l:4,h:4},
     calc(Q,s,w){return{rows:[ro("UPVC area",Q,"sq.ft",UPVC_RATE[s.upvcType]||"upvc"),ro("Approx panels",Math.ceil(Q/15),"units",null,true)],sub:`${fx(Q,0)} sq.ft net · ${s.upvcType}`};}},
   kitchen:{nm:"Modular Kitchen",full:true,desc:"Cabinet run length — base + wall units",grp:"Interior",measure:"lin",rowDef:{no:1,l:14},
@@ -1846,8 +1869,8 @@ const CATS={
     calc(Q,s,w){const panels=Math.ceil(Q*1000/s.panelW);
       return{rows:[ro("Capacity",Q*1000,"watt","solar"),ro("Panels",panels,`@${s.panelW}W`,null,true),ro("Inverter",Math.ceil(Q),"kW",null,true)],sub:`${fx(Q,1)} kW · ${panels}× ${s.panelW}W panel`};}},
   solarwh:{nm:"Solar Water Heater",desc:"Tube-type heater — priced per tube by system size",grp:"MEP",measure:"count",countLabel:"No. of tubes",countUnit:"tube",countStep:"1",countDef:24,
-    calc(Q,s,w){const tubes=Math.round(Q),per=whRate(tubes),sets=Math.max(1,Math.round(tubes/(s.whTubes||24)));
-      return{rows:[{n:"Solar tubes",val:tubes,u:"tube",int:true,rate:per,rateU:"tube",grp:null,rateKey:null,cost:tubes*per},{n:"System set",val:sets,u:`${s.whTubes||24}-tube`,int:true,rate:0,rateU:null,grp:null,rateKey:null,cost:0}],sub:`${tubes} tubes · ${profile.currency} ${per}/tube`};}},
+    calc(Q,s,w){const tubes=Math.round(Q),wk=whKey(tubes),per=profile.rates[wk].v,sets=tubes?Math.max(1,Math.round(tubes/(s.whTubes||24))):0;
+      return{rows:[ro("Solar tubes",tubes,"tube",wk,true),ro("Fitting &amp; pipe",sets,"job","whFit",true),{n:"System set",val:sets,u:`${s.whTubes||24}-tube`,int:true,rate:0,rateU:null,grp:null,rateKey:null,cost:0}],sub:`${tubes} tubes · ${profile.currency} ${per}/tube`};}},
   elec:{nm:"Electrical",full:true,desc:"Concealed wiring by point count",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:30,
     calc(Q,s,w){return{rows:[ro("Points",Q,"pts","elec",true),ro("Wire",Q*15,"metre",null)],sub:`${fx(Q,0)} points · ${fx(Q*15,0)}m wire`};}},
   plumb:{nm:"Plumbing",full:true,desc:"Water + drain points, CPVC/PPR",grp:"MEP",measure:"count",countLabel:"Points",countUnit:"pts",countStep:"1",countDef:14,
@@ -1863,6 +1886,7 @@ const RATEMETA={
   gypsum:{label:"Gypsum board",grp:"area"},channel:{label:"GI framing",grp:"len"},sheet:{label:"CGI sheet",fixed:"pc"},
   trussRate:{label:"Truss steel",fixed:"kg"},purlin:{label:"Purlin",fixed:"kg"},ridge:{label:"Ridge",grp:"len"},
   bolt:{label:"J-bolt",fixed:"pc"},upvc:{label:"UPVC — Sliding",grp:"area"},upvcCas:{label:"UPVC — Casement",grp:"area"},upvcFix:{label:"UPVC — Fixed",grp:"area"},kitchen:{label:"Kitchen — Laminate",grp:"len"},kitchenAcr:{label:"Kitchen — Acrylic",grp:"len"},kitchenPU:{label:"Kitchen — PU",grp:"len"},
+  wh20:{label:"Solar WH — up to 20 tubes",fixed:"tube"},wh24:{label:"Solar WH — 21–24 tubes",fixed:"tube"},wh30:{label:"Solar WH — over 24 tubes",fixed:"tube"},whFit:{label:"Solar WH fitting &amp; pipe",fixed:"job"},
   mspaint:{label:"MS Primer &amp; Enamel",fixed:"L"},
   wardrobe:{label:"Wardrobe",grp:"area"},solar:{label:"Solar",fixed:"watt"},
   elec:{label:"Elec point",fixed:"pt"},plumb:{label:"Plumb point",fixed:"pt"},
@@ -1882,8 +1906,8 @@ function ro(n,val,u,key,int){
   return{n,val,u,int:!!int,rate,rateU,grp,rateKey:key||null,cost};
 }
 function gradeName(x){return({"1:2:4":"15","1:1.5:3":"20","1:1:2":"25"})[x]||"";}
-function whRate(tubes){if(tubes<=20)return 2500;if(tubes<=24)return 3000;return 3500;}
-function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aac"+(state.settings.aacSize||100),"aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:[UPVC_RATE[state.settings.upvcType]||"upvc"],kitchen:[KITCHEN_RATE[state.settings.kitchenFin]||"kitchen"],wardrobe:["wardrobe"],solar:["solar"],elec:["elec"],plumb:["plumb"]})[c]||[];}
+function whKey(tubes){return tubes<=20?"wh20":tubes<=24?"wh24":"wh30";}
+function catRateKeys(c){return({rcc:["cement","sand","agg","steel"],pcc:["cement","sand","agg"],brick:["brick","cement","sand"],earth:["earth"],rebar:["steel","bindwire"],formwork:["formwork"],dpc:["dpc"],aac:["aac"+(state.settings.aacSize||100),"aacglue"],prefab:["prefab"],parquet:["parquet","underlay"],skylight:["skylight"],plaster:["cement","sand"],tile:["tile","cement","sand"],paint:["paint","primer","putty"],gypsum:["gypsum","channel"],roof:["sheet","trussRate","purlin","ridge","bolt","mspaint"],upvc:[UPVC_RATE[state.settings.upvcType]||"upvc"],kitchen:[KITCHEN_RATE[state.settings.kitchenFin]||"kitchen"],wardrobe:["wardrobe"],solar:["solar"],elec:["elec"],plumb:["plumb"],solarwh:[whKey(Math.round(netQty("solarwh"))),"whFit"]})[c]||[];}
 // BOQ material/labour line — qty shown in the rate's unit so qty × rate = amount exactly
 function boqMat(r){
   if(r.lab){const u=r.u||"day",lbl=laborUnitLabel(u);return{qty:fx(r.val,2)+" "+lbl,rate:r.rate?money(r.rate)+" /"+(u==="day"?"day":lbl):"—",amt:r.cost>0?money(r.cost):"—"};}
@@ -1909,7 +1933,7 @@ const DEFAULT_PROFILE={
   phone:"",phone2:"",email:"info@yourcompany.com",initials:"YC",logoImg:"",currency:"रू",pin:"",theme:"prerak",
   license:{plan:"Pro",validUntil:"Lifetime",key:""},
   contract:"1. This agreement is valid for 15 days from the date of proposal.\n2. Payment milestones: 40% advance to commence work, 40% on completion of structure/mid-stage, 20% on final handover.\n3. Scope covers only the items listed in the BOQ/schedule above; any additional work will be quoted separately.\n4. Material rates may vary with market conditions; major variations will be communicated in advance.\n5. Project timeline will be mutually agreed in writing before commencement.\n6. Any dispute shall be settled amicably as per prevailing local laws.",
-  rates:{cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},upvc:{v:950,u:"sft"},upvcCas:{v:950,u:"sft"},upvcFix:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},kitchenAcr:{v:1850,u:"rft"},kitchenPU:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac75:{v:120,u:"pc"},aac100:{v:145,u:"pc"},aac125:{v:170,u:"pc"},aac150:{v:200,u:"pc"},aac175:{v:232,u:"pc"},aac200:{v:265,u:"pc"},aac230:{v:305,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
+  rates:{cement:{v:800,u:"bag"},sand:{v:60,u:"cft"},agg:{v:80,u:"cft"},steel:{v:110,u:"kg"},brick:{v:18,u:"pc"},tile:{v:95,u:"sft"},paint:{v:650,u:"L"},primer:{v:350,u:"L"},putty:{v:45,u:"kg"},gypsum:{v:85,u:"sft"},channel:{v:60,u:"rft"},sheet:{v:950,u:"pc"},trussRate:{v:115,u:"kg"},purlin:{v:115,u:"kg"},ridge:{v:140,u:"rft"},bolt:{v:15,u:"pc"},mspaint:{v:550,u:"L"},wh20:{v:2500,u:"tube"},wh24:{v:3000,u:"tube"},wh30:{v:3500,u:"tube"},whFit:{v:0,u:"job"},upvc:{v:950,u:"sft"},upvcCas:{v:950,u:"sft"},upvcFix:{v:950,u:"sft"},kitchen:{v:1850,u:"rft"},kitchenAcr:{v:1850,u:"rft"},kitchenPU:{v:1850,u:"rft"},wardrobe:{v:1600,u:"sft"},solar:{v:90,u:"watt"},elec:{v:1200,u:"pt"},plumb:{v:1500,u:"pt"},earth:{v:35,u:"cft"},bindwire:{v:120,u:"kg"},formwork:{v:55,u:"sft"},dpc:{v:48,u:"sft"},aac75:{v:120,u:"pc"},aac100:{v:145,u:"pc"},aac125:{v:170,u:"pc"},aac150:{v:200,u:"pc"},aac175:{v:232,u:"pc"},aac200:{v:265,u:"pc"},aac230:{v:305,u:"pc"},aacglue:{v:680,u:"bag"},prefab:{v:185,u:"sft"},parquet:{v:165,u:"sft"},underlay:{v:18,u:"sft"},skylight:{v:850,u:"sft"}},
   labor:{mason:{v:1200,u:"day"},helper:{v:800,u:"day"},carpenter:{v:1400,u:"day"},fabricator:{v:25,u:"kg"},fitter:{v:1300,u:"day"},tiler:{v:1300,u:"day"},painter:{v:1100,u:"day"},electrician:{v:1300,u:"day"},plumber:{v:1300,u:"day"}},
 };
 function normLabor(lab){const out={};for(const k in DEFAULT_PROFILE.labor){const dv=DEFAULT_PROFILE.labor[k];let cur=lab&&lab[k];if(cur==null)out[k]={v:dv.v,u:dv.u};else if(typeof cur==="number")out[k]={v:cur,u:"day"};else out[k]={v:cur.v!=null?cur.v:dv.v,u:cur.u||dv.u};}return out;}
@@ -1945,10 +1969,11 @@ function saveProfile(){
 //// ===== estimate state =====
 const DEFAULT_CONTRACT="1. This agreement is valid for 15 days from the date of proposal.\n2. Payment milestones: 40% advance to commence work, 40% on completion of structure/mid-stage, 20% on final handover.\n3. Scope covers only the items listed in the BOQ/schedule above; any additional work will be quoted separately.\n4. Material rates may vary with market conditions; major variations will be communicated in advance.\n5. Project timeline will be mutually agreed in writing before commencement.\n6. Any dispute shall be settled amicably as per prevailing local laws.";
 const DEFAULT_TERMS="1. Validity: 15 days from quotation date.\n2. Payment: 40% advance, 40% on progress, 20% on completion.\n3. Rates may vary with site conditions & market price.\n4. Material/labour scope as listed above only.";
+function blankRow(c){const r={};Object.keys(c.rowDef).forEach(k=>r[k]=k==="no"?1:"");return r;}
 function fresh(){
   const vals={};for(const[k,c]of Object.entries(CATS)){
-    if(c.measure==="count")vals[k]={qty:c.countDef};
-    else vals[k]={rows:[Object.assign({},c.rowDef)],ded:[]};
+    if(c.measure==="count")vals[k]={qty:""};
+    else vals[k]={rows:[blankRow(c)],ded:[]};
   }
   return{cat:"home",vals,
     settings:{grade:"1:1.5:3",pccGrade:"1:2:4",steel:80,brickWall:9,brickMortar:6,brickSize:"9,4.5,3",aacSize:100,thick:12,mortar:4,tileSize:2,tileW:2,tileH:2,gypW:8,gypH:4,coats:2,cover:120,coverage:21,truss:3,purlin:0.9,upvcType:"Sliding",kitchenFin:"Laminate",panelW:550,wastage:5,decimals:1,tp:2,profit:15,
@@ -1975,8 +2000,8 @@ function load(){try{const s=JSON.parse(localStorage.getItem("prerak-est"));if(s&
 function mig(s){const b=fresh();s.settings=Object.assign({},b.settings,s.settings);s.settings.units=Object.assign({},b.settings.units,s.settings.units);s.quote=Object.assign({},b.quote,s.quote);if(!s.quote.docType)s.quote.docType="Quotation";if(s.quote.terms===undefined)s.quote.terms=DEFAULT_TERMS;if(!s.overrides)s.overrides={};if(s.quote.mode&&!s.quote.view)s.quote.view=s.quote.mode==="detailed"?"detailed":"client";
   s.vals=s.vals||{};
   for(const k of Object.keys(CATS)){const c=CATS[k],cur=s.vals[k];
-    if(c.measure==="count"){if(!cur||cur.qty===undefined)s.vals[k]={qty:c.countDef};}
-    else{if(!cur||!Array.isArray(cur.rows))s.vals[k]={rows:[Object.assign({},c.rowDef)],ded:[]};else if(!Array.isArray(cur.ded))cur.ded=[];}
+    if(c.measure==="count"){if(!cur||cur.qty===undefined)s.vals[k]={qty:""};}
+    else{if(!cur||!Array.isArray(cur.rows))s.vals[k]={rows:[blankRow(c)],ded:[]};else if(!Array.isArray(cur.ded))cur.ded=[];}
   }
   if(!CATS[s.cat])s.cat="home";return s;}
 function save(){localStorage.setItem("prerak-est",JSON.stringify(state));}
@@ -2075,7 +2100,7 @@ function addCustomCategory(){
   const cc={key,nm:name,measure,rate:0};
   CUSTOMCATS.push(cc);saveCustomCats();makeCustomCat(cc);
   if(profile){if(!profile.rates[key])profile.rates[key]={v:0,u:IMP[(MEASURE[measure]||MEASURE.vol).grp]};saveProfile();}
-  state.vals[key]={rows:[Object.assign({},CATS[key].rowDef)],ded:[]};save();
+  state.vals[key]={rows:[blankRow(CATS[key])],ded:[]};save();
   renderNav();goCat(key);toast(name+" added ✓ — set the rate in Rate Analysis");
 }
 function deleteCustomCat(key,ev){
@@ -2122,7 +2147,7 @@ function renderHome(){
   document.getElementById("homeStats").innerHTML=metrics.map(m=>`<div class="metric" style="--mc:${m.c}"><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${m.i}</svg></div><div class="mv">${m.v}</div><div class="ml">${m.l}</div></div>`).join("");
   // ---- status bar chart ----
   const stcfg=[["Draft","#6b7689"],["Sent","#d9911f"],["Approved","#1c7a44"]];
-  const counts={Draft:0,Sent:0,Approved:0};PROJECTS.forEach(pr=>{const s=pr.status||"Draft";if(counts[s]!=null)counts[s]++;});
+  const counts={Draft:0,Sent:0,Approved:0};PROJECTS.forEach(pr=>{const s=pr.status||"Draft";counts[counts[s]!=null?s:"Approved"]++;});
   const maxc=Math.max(1,...Object.values(counts));
   document.getElementById("chartTot").textContent=PROJECTS.length?PROJECTS.length+" total":"";
   const chart=document.getElementById("homeChart");
@@ -2155,11 +2180,15 @@ function renderMB(){
   mbookEl.innerHTML="";
   if(c.measure==="count"){
     const f=document.createElement("div");f.className="count-field";
-    f.innerHTML=`<label>${c.countLabel}</label><div class="inwrap"><input type="number" inputmode="decimal" min="0" step="${c.countStep}" value="${v.qty}"><span class="unit">${c.countUnit}</span></div>`;
+    f.innerHTML=`<label>${c.countLabel}</label><div class="inwrap"><input type="number" inputmode="decimal" min="0" step="${c.countStep}" value="${v.qty}" placeholder="${c.countDef||0}"><span class="unit">${c.countUnit}</span></div>`;
     f.querySelector("input").addEventListener("input",e=>{v.qty=e.target.value;renderResults();save();});
     mbookEl.appendChild(f);return;
   }
   const mc=MEASURE[c.measure];
+  const ut=document.createElement("div");ut.className="mb-unit";
+  ut.innerHTML=`<span>नाप लेख्ने एकाइ</span>`+[["ft","फिट"],["m","मिटर"]].map(([u,l])=>`<button type="button" data-u="${u}" aria-pressed="${inM()===(u==="m")}">${l}</button>`).join("");
+  ut.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{state.settings.inUnit=b.dataset.u;["vol","area","len"].forEach(k=>state.settings.units[k]=b.dataset.u==="m"?"met":"imp");save();renderMB();renderResults();}));
+  mbookEl.appendChild(ut);
   mbookEl.appendChild(buildMBTable("rows",v.rows,mc,false));
   if(mc.deduct){if(!Array.isArray(v.ded))v.ded=[];mbookEl.appendChild(buildMBTable("ded",v.ded,mc,true));}
   const net=document.createElement("div");net.className="mb-net";
@@ -2167,6 +2196,12 @@ function renderMB(){
   mbookEl.appendChild(net);
   updateNet();
 }
+function inM(){return state.settings.inUnit==="m";}
+const M_UNIT={vol:"m³",area:"m²",len:"m"};
+function mbUnit(mc){return inM()?M_UNIT[mc.grp]:mc.unit;}
+function mbVal(q,mc){return fx(inM()?q*FACTOR[mc.grp]:q,2);}
+function dimShow(v){if(v===undefined||v===""||v===null)return"";if(!inM())return v;const n=parseFloat(v);return isFinite(n)?Math.round(n*0.3048*1000)/1000:"";}
+function dimStore(t){if(t===""||!inM())return t;const n=parseFloat(t);return isFinite(n)?n/0.3048:"";}
 function mbCols(mc){return mc.dims.map((d,i)=>i===0?"52px":"1fr").join(" ")+" 64px 22px";}
 function buildMBTable(kind,arr,mc,isDed){
   const wrap=document.createElement("div");wrap.style.cssText="display:flex;flex-direction:column;gap:6px";
@@ -2175,8 +2210,8 @@ function buildMBTable(kind,arr,mc,isDed){
   const cols=mbCols(mc);
   if(arr.length>0){
     const head=document.createElement("div");head.className="mb-grid head";head.style.gridTemplateColumns=cols;
-    mc.dims.forEach(d=>{const s=document.createElement("span");s.textContent=d[1];head.appendChild(s);});
-    const qh=document.createElement("span");qh.textContent=mc.unit;head.appendChild(qh);head.appendChild(document.createElement("span"));
+    mc.dims.forEach(d=>{const s=document.createElement("span");s.textContent=d[1]+(d[0]==="no"?"":inM()?" (m)":" (ft)");head.appendChild(s);});
+    const qh=document.createElement("span");qh.textContent=mbUnit(mc);head.appendChild(qh);head.appendChild(document.createElement("span"));
     wrap.appendChild(head);
     arr.forEach((row,idx)=>wrap.appendChild(buildMBRow(row,idx,arr,mc,kind,cols)));
   }
@@ -2190,16 +2225,16 @@ function buildMBRow(row,idx,arr,mc,kind,cols){
   const gr=document.createElement("div");gr.className="mb-grid";gr.style.gridTemplateColumns=cols;
   mc.dims.forEach(d=>{
     const cell=document.createElement("div");cell.className="mb-cell";
-    const inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="any";inp.value=(row[d[0]]!==undefined?row[d[0]]:"");inp.placeholder=d[0]==="no"?"1":"0";
-    inp.addEventListener("input",()=>{row[d[0]]=inp.value;const q=gr.querySelector(".mb-qty");if(q)q.textContent=fx(mc.row(row),2);updateNet();renderResults();save();});
+    const inp=document.createElement("input");inp.type="number";inp.min="0";inp.step="any";inp.value=d[0]==="no"?(row.no!==undefined?row.no:""):dimShow(row[d[0]]);inp.placeholder=d[0]==="no"?"1":(kind==="rows"&&idx===0?"जस्तै "+(dimShow((CATS[state.cat].rowDef||{})[d[0]])||0):"0");
+    inp.addEventListener("input",()=>{row[d[0]]=d[0]==="no"?inp.value:dimStore(inp.value);const q=gr.querySelector(".mb-qty");if(q)q.textContent=mbVal(mc.row(row),mc);updateNet();renderResults();save();});
     cell.appendChild(inp);gr.appendChild(cell);
   });
-  const q=document.createElement("div");q.className="mb-qty";q.textContent=fx(mc.row(row),2);gr.appendChild(q);
+  const q=document.createElement("div");q.className="mb-qty";q.textContent=mbVal(mc.row(row),mc);gr.appendChild(q);
   const del=document.createElement("button");del.className="mb-del";del.innerHTML="\u2715";del.disabled=(kind==="rows"&&arr.length<=1);del.title="Remove row";
   del.addEventListener("click",()=>{arr.splice(idx,1);renderMB();renderResults();save();});
   gr.appendChild(del);return gr;
 }
-function updateNet(){const el=document.getElementById("mbNetVal");if(!el)return;const c=CATS[state.cat],Q=netQty(state.cat);el.innerHTML=`${fx(Q,2)} <span class="du">${MEASURE[c.measure].unit}</span>`;}
+function updateNet(){const el=document.getElementById("mbNetVal");if(!el)return;const c=CATS[state.cat],Q=netQty(state.cat);const mc=MEASURE[c.measure];el.innerHTML=`${mbVal(Q,mc)} <span class="du">${mbUnit(mc)}</span>`;}
 function netQty(cat){const c=CATS[cat],v=state.vals[cat];
   if(c.measure==="count")return g(v.qty);
   const mc=MEASURE[c.measure];
@@ -2227,6 +2262,7 @@ function mSlider(label,get,set,min,max,step,unit){
   inp.addEventListener("input",()=>{const n=step<1?parseFloat(inp.value):parseInt(inp.value);set(n);val.textContent=show(n);renderResults();save();});
   b.appendChild(w);return b;
 }
+const WASTE_CATS=["rcc","pcc","brick","aac","plaster","tile","gypsum","roof","parquet"]; // only these use wastage
 function renderMethod(){
   const s=state.settings,cat=state.cat;methodEl.innerHTML="";let any=true;
   if(cat==="rcc"){methodEl.appendChild(mChips("Grade",[["1:2:4","M15"],["1:1.5:3","M20"],["1:1:2","M25"]],()=>s.grade,v=>s.grade=v));methodEl.appendChild(mSlider("Steel rod",()=>s.steel,v=>s.steel=v,40,160,5," kg/m³"));}
@@ -2235,15 +2271,14 @@ function renderMethod(){
   else if(cat==="plaster"){methodEl.appendChild(mChips("Thickness",[[12,"12mm"],[15,"15mm"],[20,"20mm"]],()=>s.thick,v=>s.thick=v));methodEl.appendChild(mChips("Mortar",[[3,"1:3"],[4,"1:4"],[6,"1:6"]],()=>s.mortar,v=>s.mortar=v));}
   else if(cat==="tile"){/* size via piece configurator */}
   else if(cat==="paint"){methodEl.appendChild(mChips("Coats",[[1,"1"],[2,"2"],[3,"3"]],()=>s.coats,v=>s.coats=v));methodEl.appendChild(mSlider("Coverage",()=>s.cover,v=>s.cover=v,80,180,5," sqft/L"));}
-  else if(cat==="roof"){methodEl.appendChild(mSlider("Sheet cover",()=>s.coverage,v=>s.coverage=v,15,35,1," sqft"));methodEl.appendChild(mSlider("Truss",()=>s.truss,v=>s.truss=v,1.5,6,0.5," kg/sqft"));methodEl.appendChild(mSlider("Purlin",()=>s.purlin,v=>s.purlin=v,0.3,3,0.1," kg/sqft"));}
+  else if(cat==="roof"){methodEl.appendChild(mChips("छानाको नाप / slope",[[0,"ढल्केकै नाप"],[10,"सम्म नाप, 10°"],[15,"15°"],[20,"20°"],[30,"30°"]],()=>s.roofSlope||0,v=>s.roofSlope=v));methodEl.appendChild(mSlider("Sheet cover",()=>s.coverage,v=>s.coverage=v,15,35,1," sqft"));methodEl.appendChild(mSlider("Truss",()=>s.truss,v=>s.truss=v,1.5,6,0.5," kg/sqft"));methodEl.appendChild(mSlider("Purlin",()=>s.purlin,v=>s.purlin=v,0.3,3,0.1," kg/sqft"));}
   else if(cat==="upvc")methodEl.appendChild(mChips("Type",[["Sliding","Sliding"],["Casement","Casement"],["Fixed","Fixed"]],()=>s.upvcType,v=>s.upvcType=v));
   else if(cat==="aac"){methodEl.appendChild(mChips("Block size (600×200×?)",[[75,'75mm 3"'],[100,'100mm 4"'],[125,'125mm 5"'],[150,'150mm 6"'],[175,'175mm 7"'],[200,'200mm 8"'],[230,'230mm 9"']],()=>s.aacSize||100,v=>s.aacSize=v));}
   else if(cat==="kitchen")methodEl.appendChild(mChips("Finish",[["Laminate","Laminate"],["Acrylic","Acrylic"],["PU","PU"]],()=>s.kitchenFin,v=>s.kitchenFin=v));
   else if(cat==="solar")methodEl.appendChild(mChips("Panel",[[450,"450W"],[550,"550W"],[660,"660W"]],()=>s.panelW,v=>s.panelW=v));
   else if(cat==="solarwh")methodEl.appendChild(mChips("System",[[20,"20 tube"],[24,"24 tube"],[26,"26 tube"],[30,"30 tube"]],()=>s.whTubes||24,v=>{s.whTubes=v;const cur=state.vals.solarwh;if(cur)cur.qty=v;}));
   else any=false;
-  // always: wastage
-  methodEl.appendChild(mSlider("Wastage",()=>s.wastage,v=>s.wastage=v,0,15,1," %"));
+  if(WASTE_CATS.includes(cat))methodEl.appendChild(mSlider("Wastage",()=>s.wastage,v=>s.wastage=v,0,15,1," %"));
   methodEl.style.display=methodEl.children.length?"flex":"none";
 }
 
@@ -2270,9 +2305,10 @@ function getOverride(cat,name){const o=state.overrides&&state.overrides[cat];ret
 function setOverride(cat,name,v){if(!state.overrides)state.overrides={};if(!state.overrides[cat])state.overrides[cat]={};if(v==null||v==="")delete state.overrides[cat][name];else state.overrides[cat][name]=v;save();}
 function rowKey(r){return r.kind==="mat"?"m:"+r.n:"l:"+r.role;}
 
-function kgBasis(cat){const s=state.settings,Q=netQty(cat),w=1+s.wastage/100;if(cat==="roof")return(s.truss+s.purlin)*Q*w;if(cat==="rcc")return Q*M3*s.steel*w;return 0;}
+function workQty(cat){const Q=netQty(cat);return cat==="roof"?Q/Math.cos((state.settings.roofSlope||0)*Math.PI/180):Q;}
+function kgBasis(cat){const s=state.settings,Q=workQty(cat),w=1+s.wastage/100;if(cat==="roof")return(s.truss+s.purlin)*Q*w;if(cat==="rcc")return Q*M3*s.steel*w;return 0;}
 function laborUnits(cat){const gp=measGrp(cat),opts=[["day","/day"]];if(gp){opts.push([GROUP_UNITS[gp][0][0],"/"+GROUP_UNITS[gp][0][0]]);opts.push([GROUP_UNITS[gp][1][0],"/"+GROUP_UNITS[gp][1][0]]);}if(kgBasis(cat)>0)opts.push(["kg","/kg"]);opts.push(["nos","/nos"]);opts.push(["lumsum","Lumsum"]);return opts;}
-function laborQty(cat,out,u){const gp=measGrp(cat),Q=netQty(cat);if(u==="day")return out>0?Q/out:0;if(u==="kg")return kgBasis(cat);if(u==="lumsum")return 1;if(u==="nos")return Q;if(gp){if(u===GROUP_UNITS[gp][0][0])return Q;if(u===GROUP_UNITS[gp][1][0])return Q*FACTOR[gp];}return Q;}
+function laborQty(cat,out,u){const gp=measGrp(cat),Q=workQty(cat);if(u==="day")return out>0?Q/out:0;if(u==="kg")return kgBasis(cat);if(u==="lumsum")return 1;if(u==="nos")return Q;if(gp){if(u===GROUP_UNITS[gp][0][0])return Q;if(u===GROUP_UNITS[gp][1][0])return Q*FACTOR[gp];}return Q;}
 function laborUnitLabel(u){return u==="day"?"manday":(u==="lumsum"?"lumsum":(u==="nos"?"nos":(UNAME[u]||u)));}
 function analyze(cat){
   const c=CATS[cat],s=state.settings,Q=netQty(cat),w=1+s.wastage/100;
@@ -2545,7 +2581,7 @@ const SERVICES=[
     ["DB / MCB Distribution Board","Nos",8500],["Earthing Pit","Set",12000],["Inverter / UPS","Nos",45000],
     ["Internet / LAN Point","Pcs",1500],["Intercom System","Nos",9500],["Hot Water Solar Panel","Nos",55000],["Sewage Treatment Plant","Job",180000]]],
 ];
-const STD_NOTES="1. Above quotation is prepared as per approved design, drawing and discussed layout.\n2. Rates are inclusive of VAT.\n3. Rates include all required materials, fabrication, fixing and erection works.\n4. Rates include local transportation, loading, unloading and installation.\n5. Any additional work beyond the above scope shall be charged separately.\n6. Final site measurement shall be carried out before execution.\n7. 40% advance, 40% on progress, 20% on completion.\n8. Validity: 15 days from quotation date.";
+const STD_NOTES="1. Above quotation is prepared as per approved design, drawing and discussed layout.\n2. VAT is included only where it is shown in the total.\n3. Rates include all required materials, fabrication, fixing and erection works.\n4. Rates include local transportation, loading, unloading and installation.\n5. Any additional work beyond the above scope shall be charged separately.\n6. Final site measurement shall be carried out before execution.\n7. 40% advance, 40% on progress, 20% on completion.\n8. Validity: 15 days from quotation date.";
 let CUSTOM_SERVICES=[];
 try{CUSTOM_SERVICES=JSON.parse(localStorage.getItem("prerak-custom-services"))||[];}catch(e){}
 function saveCustomServices(){localStorage.setItem("prerak-custom-services",JSON.stringify(CUSTOM_SERVICES));}
@@ -2581,7 +2617,7 @@ function addLine(desc,qty,unit,rate){
 function renderQuote(){
   const q=state.quote;badge.textContent=q.items.length;
   document.getElementById("cName").value=q.client;document.getElementById("cPhone").value=q.phone;document.getElementById("cSite").value=q.site;
-  document.getElementById("cProject").value=q.project||"";
+  document.getElementById("cProject").value=q.project||"";document.getElementById("cQno").value=q.no||"";
   document.getElementById("clientList").innerHTML=CLIENTS.map(c=>`<option value="${esc(c.name)}">`).join("");
   document.getElementById("cSelect").innerHTML=`<option value="">— New / choose client —</option>`+CLIENTS.map((c,i)=>`<option value="${i}">${esc(c.name)}${c.phone?" · "+esc(c.phone):""}</option>`).join("");
   if(!document.getElementById("catPick").options.length)document.getElementById("catPick").innerHTML=Object.entries(CATS).map(([k,c])=>`<option value="${k}">${c.nm}</option>`).join("");
@@ -2672,6 +2708,7 @@ function renderQuote(){
   renderMargin();
 }
 document.getElementById("cName").addEventListener("input",e=>{state.quote.client=e.target.value;save();});
+document.getElementById("cQno").addEventListener("input",e=>{state.quote.no=e.target.value.trim();save();});
 document.getElementById("cProject").addEventListener("input",e=>{state.quote.project=e.target.value;save();});
 document.getElementById("cSelect").addEventListener("change",e=>{const i=e.target.value;if(i==="")return;const c=CLIENTS[+i];if(!c)return;state.quote.client=c.name;state.quote.phone=c.phone||"";state.quote.site=c.site||"";save();renderQuote();});
 document.getElementById("cSaveClient").addEventListener("click",()=>{const n=(state.quote.client||"").trim();if(!n){toast("Enter client name first");return;}const ex=CLIENTS.find(c=>c.name.toLowerCase()===n.toLowerCase());if(ex){ex.phone=state.quote.phone||ex.phone;ex.site=state.quote.site||ex.site;}else CLIENTS.push({name:n,phone:state.quote.phone||"",site:state.quote.site||""});clSaveLS();renderQuote();toast("Client saved ✓");});
@@ -2686,16 +2723,18 @@ function renderMargin(){
   const q=state.quote;
   if(!q.margin){mp.innerHTML="";mp.classList.remove("open");return;}
   mp.classList.add("open");
-  let rows="",totCost=0,totClient=0;
-  q.items.forEach((it,i)=>{const client=+it.amount||0;if(it.cost==null)it.cost=Math.round(client*0.8);const cost=+it.cost||0,prof=client-cost,pct=client>0?(prof/client*100):0;
-    totCost+=cost;totClient+=client;
-    rows+=`<tr><td>${esc(it.cat)}</td><td class="r"><div class="mg-in"><span>${profile.currency}</span><input type="number" min="0" step="any" class="mg-cost" data-i="${i}" value="${cost}"></div></td><td class="r">${money(client)}</td><td class="r ${prof>=0?'pos':'neg'}">${money(prof)}</td><td class="r ${prof>=0?'pos':'neg'}">${pct.toFixed(0)}%</td></tr>`;});
+  let rows="",totCost=0,totClient=0,unknown=0;
+  q.items.forEach((it,i)=>{const client=+it.amount||0;if(it.cost!=null&&!it.costSet&&it.cost===Math.round(client*0.8))delete it.cost; // earlier versions guessed 80%
+    const auto=(!it.edited&&!it.custom&&it.profit>0)?Math.round(it.amount-it.profit):null,known=it.cost!=null||auto!=null,cost=it.cost!=null?+it.cost:(auto||0);
+    if(!known)unknown++;const prof=client-cost,pct=client>0?(prof/client*100):0;
+    if(known){totCost+=cost;totClient+=client;}
+    rows+=`<tr><td>${esc(it.cat)}</td><td class="r"><div class="mg-in"><span>${profile.currency}</span><input type="number" min="0" step="any" class="mg-cost" data-i="${i}" value="${known?cost:""}" placeholder="लागत"></div></td><td class="r">${money(client)}</td>${known?`<td class="r ${prof>=0?'pos':'neg'}">${money(prof)}</td><td class="r ${prof>=0?'pos':'neg'}">${pct.toFixed(0)}%</td>`:`<td class="r">—</td><td class="r">—</td>`}</tr>`;});
   const tProf=totClient-totCost,tPct=totClient>0?(tProf/totClient*100):0;
   mp.innerHTML=`<div class="mg-card"><div class="mg-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Profit Margin — Admin Only <span class="mg-warn">ग्राहकको print/PDF मा देखिंदैन</span></div>
     <table class="mg-tbl"><thead><tr><th>Work</th><th class="r">Your Cost</th><th class="r">Client Rate</th><th class="r">Profit</th><th class="r">%</th></tr></thead><tbody>${rows}
       <tr class="mg-tot"><td>Total</td><td class="r">${money(totCost)}</td><td class="r">${money(totClient)}</td><td class="r ${tProf>=0?'pos':'neg'}">${money(tProf)}</td><td class="r ${tProf>=0?'pos':'neg'}">${tPct.toFixed(1)}%</td></tr>
-    </tbody></table></div>`;
-  mp.querySelectorAll(".mg-cost").forEach(el=>el.addEventListener("input",()=>{state.quote.items[+el.dataset.i].cost=parseFloat(el.value)||0;save();renderMargin();}));
+    </tbody></table>${unknown?`<div class="mg-note">${toNep(unknown)} कामको आफ्नो लागत हालिएको छैन। त्यो काम माथिको जम्मामा गनिएको छैन।</div>`:""}</div>`;
+  mp.querySelectorAll(".mg-cost").forEach(el=>{el.addEventListener("input",()=>{const it=state.quote.items[+el.dataset.i];if(el.value===""){delete it.cost;delete it.costSet;}else{it.cost=parseFloat(el.value)||0;it.costSet=true;}save();});el.addEventListener("change",renderMargin);});
 }
 function updateTotalsOnly(){
   const q=state.quote,t=totalsCalc();
@@ -2748,6 +2787,7 @@ if(!Array.isArray(TERM_TEMPLATES)||!TERM_TEMPLATES.length){
   ];
   localStorage.setItem("prerak-term-templates",JSON.stringify(TERM_TEMPLATES));
 }
+{const std=TERM_TEMPLATES.find(t=>t.name==="Standard"&&/2\. Rates are inclusive of VAT\./.test(t.text||""));if(std){std.text=std.text.replace("2. Rates are inclusive of VAT.","2. VAT is included only where it is shown in the total.");localStorage.setItem("prerak-term-templates",JSON.stringify(TERM_TEMPLATES));}}
 function saveTermTemplates(){localStorage.setItem("prerak-term-templates",JSON.stringify(TERM_TEMPLATES));}
 function refreshTermTplDropdown(){const sel=document.getElementById("tcTplLoad");if(!sel)return;sel.innerHTML=`<option value="">Load template…</option>`+TERM_TEMPLATES.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");}
 document.getElementById("tcStd").addEventListener("click",()=>{state.quote.terms=STD_NOTES;document.getElementById("tcArea").value=STD_NOTES;save();toast("Standard notes loaded ✓");});
@@ -2766,17 +2806,24 @@ function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace
 function materialsAbstract(items){
   let cementBags=0,sandCft=0,aggCft=0,brickPcs=0,aacPcs=0,steelKg=0,plasterSqft=0,tilesSqft=0,paintSqft=0;
   const num=v=>parseFloat(v)||0;
+  const ROWS={"Cement":v=>cementBags+=v,"Sand":v=>sandCft+=v,"Aggregate":v=>aggCft+=v,"Steel rod":v=>steelKg+=v,"Bricks":v=>brickPcs+=v};
   items.forEach(it=>{
     const d=(it.cat||"").toLowerCase(),q=num(it.qty),u=(it.unit||"").toLowerCase();
-    const cft=/cu\.?m|cum|m³/.test(u)?q*35.3147:q; // rough to cu.ft where volumetric
-    if(/rcc|concrete|slab|column|beam|footing/.test(d)){cementBags+=cft*0.226;sandCft+=cft*0.462;aggCft+=cft*0.924;steelKg+=cft*2.5;}
-    else if(/pcc|screed|blinding/.test(d)){cementBags+=cft*0.125;sandCft+=cft*0.38;aggCft+=cft*0.76;}
-    else if(/aac/.test(d)){aacPcs+=q/1.29;}
-    else if(/brick|masonry/.test(d)){brickPcs+=cft*13.5;cementBags+=cft*0.06;sandCft+=cft*0.3;}
-    else if(/plaster/.test(d)){plasterSqft+=q;cementBags+=q*0.017;sandCft+=q*0.09;}
-    else if(/tile|dado|flooring|marble|granite/.test(d)){tilesSqft+=q;cementBags+=q*0.02;sandCft+=q*0.1;}
-    else if(/paint|putty|emulsion|distemper/.test(d)){paintSqft+=q;}
-    else if(/steel|reinforc|rebar|tmt/.test(d)){steelKg+=/tonne|ton/.test(u)?q*1000:q;}
+    const isVol=/cu\.?m|cum|m³|m3|cft|cu\.?ft/.test(u),isArea=/sq\.?m|sqm|m²|m2|sft|sq\.?ft/.test(u);
+    const cft=/cu\.?m|cum|m³|m3/.test(u)?q*35.3147:q,sft=/sq\.?m|sqm|m²|m2/.test(u)?q*10.7639:q;
+    const thk=t=>isVol?cft:isArea?sft*t:0; // sq.ft items need a thickness (ft) to become a volume
+    if(it.rows&&it.rows.length&&!it.edited&&!it.analyzed){ // category items already carry their own material quantities
+      it.rows.forEach(r=>{if(ROWS[r.n])ROWS[r.n](num(r.val));else if(/^AAC blocks/.test(r.n))aacPcs+=num(r.val);});
+      if(/plaster/.test(d))plasterSqft+=sft;if(/til/.test(d))tilesSqft+=sft;if(/paint/.test(d))paintSqft+=sft;return;}
+    if(/demolition|removal|dismantl/.test(d))return;
+    if(/rcc|concrete|slab|column|beam|footing/.test(d)&&!/pcc|lean/.test(d)){const v=thk(0.42);cementBags+=v*0.226;sandCft+=v*0.462;aggCft+=v*0.924;steelKg+=v*2.5;}
+    else if(/pcc|screed|blinding|lean/.test(d)){const v=thk(0.25);cementBags+=v*0.125;sandCft+=v*0.38;aggCft+=v*0.76;}
+    else if(/aac/.test(d)){if(isArea)aacPcs+=sft/1.29;else if(/no|pc/.test(u))aacPcs+=q;}
+    else if(/brick|masonry/.test(d)){const v=thk(0.75);brickPcs+=v*11.6;cementBags+=v*0.036;sandCft+=v*0.27;}
+    else if(/plaster/.test(d)){if(isArea){plasterSqft+=sft;cementBags+=sft*0.009;sandCft+=sft*0.043;}}
+    else if(/tile|dado|flooring|marble|granite/.test(d)){if(isArea){tilesSqft+=sft;cementBags+=sft*0.02;sandCft+=sft*0.1;}}
+    else if(/paint|putty|emulsion|distemper/.test(d)){if(isArea)paintSqft+=sft;}
+    else if(/steel|reinforc|rebar|tmt/.test(d)){steelKg+=/tonne|ton/.test(u)?q*1000:/qtl|quintal/.test(u)?q*100:/kg/.test(u)?q:0;}
   });
   return {cementBags,sandCft,aggCft,brickPcs,aacPcs,steelKg,plasterSqft,tilesSqft,paintSqft};
 }
@@ -2788,7 +2835,7 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   if(typeof XLSX==="undefined"){toast("Excel engine offline — reconnect & retry");return;}
   const wb=XLSX.utils.book_new();
   const fmtN='#,##0',fmtQ='#,##0.00';
-  const title=(q.docType||"Quotation")+(q.project?" — "+q.project:"");
+  const title=(q.docType||"Quotation")+" "+ensureQuoteNo()+(q.project?" — "+q.project:"");
   // ---- Sheet 1: Measurement BOQ (with live Amount = Qty*Rate formulas) ----
   const r1=[[profile.company],[(profile.address||"")+"  ·  "+(profile.phone||"")+(profile.email?"  ·  "+profile.email:"")],[title]];
   if(q.client)r1.push(["Client:",q.client,q.phone||"",q.site||""]);
@@ -2798,8 +2845,8 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   q.items.forEach(it=>{
     if(it.analyzed&&it.subrows&&it.subrows.length){
       r1.push([++sn,it.cat,"","","",null]);
-      it.subrows.forEach(sr=>{r1.push(["","   • "+(sr.n||""),num(sr.qty),sr.unit||"",Math.round(sr.rate||0),null]);amtRows.push(r1.length);});
-    }else{r1.push([++sn,it.cat,num(it.qty),it.unit||"",Math.round(it.rate||0),null]);amtRows.push(r1.length);}
+      it.subrows.forEach(sr=>{r1.push(["","   • "+(sr.n||""),num(sr.qty),sr.unit||"",num(sr.rate),null]);amtRows.push(r1.length);});
+    }else{r1.push([++sn,it.cat,num(it.qty),it.unit||"",num(it.qty)?num(it.amount)/num(it.qty):num(it.rate),null]);amtRows.push(r1.length);}
   });
   const subR=r1.length+1;r1.push(["","","","","Subtotal",null]);
   let discR=0,vatR=0;
@@ -2808,7 +2855,7 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   const grR=r1.length+1;r1.push(["","","","","GRAND TOTAL",null]);
   r1.push([]);r1.push(["Amount in words:",amountInWords(t.grand)]);
   const ws1=XLSX.utils.aoa_to_sheet(r1);
-  amtRows.forEach(rw=>{ws1["F"+rw]={t:'n',f:"C"+rw+"*E"+rw,z:fmtN};});
+  amtRows.forEach(rw=>{ws1["F"+rw]={t:'n',f:"C"+rw+"*E"+rw,z:fmtN};if(ws1["E"+rw])ws1["E"+rw].z=fmtQ;if(ws1["C"+rw])ws1["C"+rw].z=fmtQ;});
   ws1["F"+subR]={t:'n',f:amtRows.length?"SUM(F"+amtRows[0]+":F"+amtRows[amtRows.length-1]+")":"0",z:fmtN};
   if(discR)ws1["F"+discR]={t:'n',f:"-F"+subR+"*"+q.discount+"/100",z:fmtN};
   if(vatR)ws1["F"+vatR]={t:'n',f:"(F"+subR+(discR?"+F"+discR:"")+")*0.13",z:fmtN};
@@ -2820,8 +2867,10 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   const catMap={};q.items.forEach(it=>{const k=(it.cat||"").split(/[—\-–]/)[0].trim().slice(0,40)||"Item";catMap[k]=(catMap[k]||0)+(it.amount||0);});
   const r2=[[profile.company],["Abstract of Cost — "+title],[],["S.N.","Head of Work","Amount ("+cur+")"]];
   Object.keys(catMap).forEach((k,i)=>r2.push([i+1,k,Math.round(catMap[k])]));
+  if(q.discount>0||q.vat)r2.push(["","Subtotal",Math.round(t.sub)]);
+  if(q.discount>0)r2.push(["","Discount ("+q.discount+"%)",-Math.round(t.disc)]);
+  if(q.vat)r2.push(["","VAT (13%)",Math.round(t.vat)]);
   r2.push(["","GRAND TOTAL",Math.round(t.grand)]);
-  if(q.project&&(state.pGL||profile.builtup))r2.push(["","Rate per sq.ft",""]);
   const ws2=XLSX.utils.aoa_to_sheet(r2);ws2["!cols"]=[{wch:6},{wch:46},{wch:16}];
   ws2["!merges"]=[{s:{r:0,c:0},e:{r:0,c:2}},{s:{r:1,c:0},e:{r:1,c:2}}];
   XLSX.utils.book_append_sheet(wb,ws2,"Abstract");
@@ -2849,14 +2898,24 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
 document.getElementById("quoteBtn").addEventListener("click",()=>{if(!ensureLicensed())return;renderQuote();overlay.classList.add("open");});
 document.getElementById("closeDrawer").addEventListener("click",()=>overlay.classList.remove("open"));
 overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.classList.remove("open");});
-document.getElementById("clearQuote").addEventListener("click",()=>{if(state.quote.items.length&&!confirm("Clear all items?"))return;state.quote.items=[];save();renderQuote();});
+document.getElementById("clearQuote").addEventListener("click",()=>{if(state.quote.items.length&&!confirm("Clear all items?"))return;state.quote.items=[];state.quote.no="";state.quote.pid="";save();renderQuote();});
 document.getElementById("addBtn").addEventListener("click",addToQuote);
 
 //// ===== quotation document (shared by Preview + Print) =====
+function clientPan(q){const c=CLIENTS.find(x=>q.client&&x.name.toLowerCase()===q.client.toLowerCase());return c&&c.pan||"";}
 function boqCols(r){const m=boqMat(r),parts=m.qty.split(" "),unit=parts.pop();return{num:parts.join(" "),unit,rate:m.rate,amt:m.amt};}
+// each quotation gets the next number once (e.g. Q-2083-004) and keeps it
+const QNO_KEY="ep-qno";
+function ensureQuoteNo(){const q=state.quote;if(q.no)return q.no;
+  const bs=q.dateAD?adToBs(q.dateAD):null,y=String(bs?bs.y:new Date().getFullYear());
+  let c={};try{c=JSON.parse(localStorage.getItem(QNO_KEY))||{};}catch(e){}
+  c[y]=(c[y]||0)+1;localStorage.setItem(QNO_KEY,JSON.stringify(c));
+  q.no="Q-"+y+"-"+String(c[y]).padStart(3,"0");save();
+  const p=PROJECTS.find(x=>x.id===q.pid);if(p&&p.boq&&!p.boq.no){p.boq.no=q.no;pmSave();}
+  const el=document.getElementById("cQno");if(el)el.value=q.no;return q.no;}
 function buildQuoteHTML(){
   const q=state.quote,detailed=q.view==="detailed",t=totalsCalc(),p=profile,ffe=!!q.ffe;
-  const date=quoteDateStr(),qid="Q-"+Date.now().toString().slice(-6);
+  const date=quoteDateStr(),qid=esc(ensureQuoteNo());
   let rows="",sn=0;
   q.items.forEach(it=>{sn++;
     const perUnit=it.analyzed?money(it.rate||0):(it.lineItem?money(it.rate):((!it.custom&&it.qty>0)?money(it.amount/it.qty):""));
@@ -2887,7 +2946,7 @@ function buildQuoteHTML(){
     <div class="dc-top">${p.logoImg?`<div class="dc-logo"><img src="${p.logoImg}"></div>`:`<div class="dc-logo dc-logo-txt">${esc(p.initials||"YC")}</div>`}<div class="dc-co">${esc(p.company)}</div></div>
     <div class="dc-mid">
       <div class="dc-kicker">${esc((p.tagline||"Construction &amp; Engineering").toUpperCase())}</div>
-      <div class="dc-title">PROJECT PROPOSAL</div>
+      <div class="dc-title">${esc((q.docType||"Quotation").toUpperCase())}</div>
       <div class="dc-rule"></div>
       <div class="dc-project">${esc(q.project||q.client||"Construction Works")}</div>
     </div>
@@ -2917,11 +2976,12 @@ function buildQuoteHTML(){
         <h1>${esc(p.company)}</h1>
         <div class="sub1">${esc(p.address)}</div>
         <div class="sub2">📞 ${esc(p.phone)}${p.phone2?" · "+esc(p.phone2):""}${p.email?" · ✉ "+esc(p.email):""}</div>
+        ${p.pan?`<div class="sub2">PAN / VAT No.: ${esc(p.pan)}</div>`:""}
       </div>
       <div class="doc-metar">
         <div><b>Date:</b> ${date}</div><div><b>Ref:</b> ${qid}</div>
       </div>
-      <div class="doc-to"><b>To,</b><br>${esc(q.client)||"—"}${q.site?"<br>"+esc(q.site):""}${q.phone?"<br>📞 "+esc(q.phone):""}</div>
+      <div class="doc-to"><b>To,</b><br>${esc(q.client)||"—"}${q.site?"<br>"+esc(q.site):""}${q.phone?"<br>📞 "+esc(q.phone):""}${clientPan(q)?"<br>PAN / VAT No.: "+esc(clientPan(q)):""}</div>
       <div class="doc-subj">Subject: ${esc(q.docType||"Quotation")} for ${esc(q.project||q.client||"Construction Works")}</div>
       <div class="doc-open">Dear Sir/Madam,<br>${(q.docType==="Tax Invoice")?`With reference to the works executed, please find below our ${esc(q.docType).toLowerCase()} for the ${esc(q.project||"works")} ${approx}as per agreed scope.`:`With reference to your request, we are pleased to submit our ${esc(q.docType||"quotation").toLowerCase()} for the works ${approx}as per design and drawing. The detailed bill of quantities is given below:`}</div>
       <table class="doc-tbl pro${ffe?' ffe':''}">${tblHead}<tbody>${rows}
@@ -2953,13 +3013,13 @@ document.getElementById("printQuote").addEventListener("click",()=>{
 function esc(s){return(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 
 //// ===== data management: export / import =====
-const DM_KEYS=["prerak-profile","prerak-est","prerak-projects","prerak-clients","prerak-active"];
+const DM_KEYS=["prerak-profile","prerak-est","prerak-projects","prerak-clients","prerak-active","prerak-services","prerak-custom-services","prerak-customcats","prerak-term-templates","ep-drawest","ep-boqtpl-draft","ep-qno"];
 document.getElementById("dmExport").addEventListener("click",()=>{
   const dump={_app:"EstimatePro ERP",_version:15,_exported:new Date().toISOString(),data:{}};
   DM_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)dump.data[k]=v;});
   const blob=new Blob([JSON.stringify(dump,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="prerak-backup-"+new Date().toISOString().slice(0,10)+".json";
+  a.href=url;a.download="estimatepro-backup-"+new Date().toISOString().slice(0,10)+".json";
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   try{localStorage.setItem("ep-lastbackup",Date.now());}catch(e){}
   toast("Backup exported ✓");
@@ -2975,10 +3035,10 @@ function loadDemoData(){
     {name:"Anjana Karki",company:"",phone:"9813344556",email:"",site:"Bhaktapur",notes:"Renovation"},
   ];
   const demoProjects=[
-    {id:uid(),name:"Shrestha 3-Storey Residence",client:"Ramesh Shrestha",phone:"9841000111",site:"Baluwatar, Kathmandu",status:"Ongoing",advance:1500000,created:now-22*D,updated:now-2*D,boq:{items:[],discount:0,vat:true,view:"client"},photos:[]},
+    {id:uid(),name:"Shrestha 3-Storey Residence",client:"Ramesh Shrestha",phone:"9841000111",site:"Baluwatar, Kathmandu",status:"Approved",advance:1500000,created:now-22*D,updated:now-2*D,boq:{items:[],discount:0,vat:true,view:"client"},photos:[]},
     {id:uid(),name:"Gurung Lakeside Bungalow",client:"Sita Gurung",phone:"9802233445",site:"Lakeside, Pokhara",status:"Draft",advance:0,created:now-9*D,updated:now-9*D,boq:{items:[],discount:5,vat:true,view:"client"},photos:[]},
-    {id:uid(),name:"Himalayan Warehouse Block-B",client:"Bikash Tamang",phone:"9851777888",site:"Itahari, Sunsari",status:"Ongoing",advance:4200000,created:now-40*D,updated:now-5*D,boq:{items:[],discount:0,vat:true,view:"client"},photos:[]},
-    {id:uid(),name:"Karki Home Renovation",client:"Anjana Karki",phone:"9813344556",site:"Bhaktapur",status:"Completed",advance:850000,created:now-70*D,updated:now-30*D,boq:{items:[],discount:0,vat:false,view:"client"},photos:[]},
+    {id:uid(),name:"Himalayan Warehouse Block-B",client:"Bikash Tamang",phone:"9851777888",site:"Itahari, Sunsari",status:"Approved",advance:4200000,created:now-40*D,updated:now-5*D,boq:{items:[],discount:0,vat:true,view:"client"},photos:[]},
+    {id:uid(),name:"Karki Home Renovation",client:"Anjana Karki",phone:"9813344556",site:"Bhaktapur",status:"Sent",advance:850000,created:now-70*D,updated:now-30*D,boq:{items:[],discount:0,vat:false,view:"client"},photos:[]},
   ];
   const merge=confirm("Load sample clients & projects?\n\nOK = add to your current data\nCancel = stop");
   if(!merge)return;
@@ -3016,7 +3076,7 @@ function openProfile(setup){
   pfSetup=!!setup;const p=profile||DEFAULT_PROFILE;pfLogoTmp=p.logoImg||"";pfSigTmp=p.signImg||"";pfStampTmp=p.stampImg||"";
   document.getElementById("pfTitle").textContent=setup?"Welcome to EstimatePro ERP — set up your company":"Company Profile";
   document.getElementById("pfSubtitle").textContent=setup?"First time: add your company name, logo & rates. You can change these anytime.":"Company details shown on every quotation & BOQ.";
-  document.getElementById("pfCompany").value=p.company;document.getElementById("pfTagline").value=p.tagline;document.getElementById("pfAddress").value=p.address;document.getElementById("pfWebsite").value=p.website;document.getElementById("pfPhone").value=p.phone;document.getElementById("pfPhone2").value=p.phone2;document.getElementById("pfEmail").value=p.email||"";document.getElementById("pfInitials").value=p.initials;
+  document.getElementById("pfCompany").value=p.company;document.getElementById("pfTagline").value=p.tagline;document.getElementById("pfAddress").value=p.address;document.getElementById("pfWebsite").value=p.website;document.getElementById("pfPhone").value=p.phone;document.getElementById("pfPhone2").value=p.phone2;document.getElementById("pfEmail").value=p.email||"";document.getElementById("pfInitials").value=p.initials;document.getElementById("pfPan").value=p.pan||"";
   const lic=p.license||DEFAULT_PROFILE.license;document.getElementById("licPlan").textContent=isPro()?"PRO (Lifetime)":"Trial";document.getElementById("licValid").textContent=isPro()?"Lifetime":(daysLeft()+" days left");document.getElementById("licKey").value=isPro()?LIC.key:"";
   document.querySelectorAll("#pfCurrency button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.val===p.currency));
   const pc=document.getElementById("pfContract");if(pc)pc.value=(p.contract!=null?p.contract:DEFAULT_CONTRACT);
@@ -3062,6 +3122,7 @@ document.getElementById("pfSave").addEventListener("click",()=>{
     phone:document.getElementById("pfPhone").value.trim(),
     phone2:document.getElementById("pfPhone2").value.trim(),
     email:document.getElementById("pfEmail").value.trim(),
+    pan:document.getElementById("pfPan").value.trim(),
     initials:(document.getElementById("pfInitials").value.trim()||"PRK").toUpperCase(),
     logoImg:pfLogoTmp,signImg:pfSigTmp,stampImg:pfStampTmp,currency:cur?cur.dataset.val:"रू",
     pin:"",
@@ -3087,7 +3148,7 @@ function clSaveLS(){localStorage.setItem("prerak-clients",JSON.stringify(CLIENTS
 function setActive(id){activeProjectId=id;if(id)localStorage.setItem("prerak-active",id);else localStorage.removeItem("prerak-active");}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function boqGrand(boq){if(!boq||!boq.items)return 0;const sub=boq.items.reduce((s,it)=>s+(it.amount||0),0),disc=sub*(boq.discount||0)/100,after=sub-disc,vat=boq.vat?after*0.13:0;return after+vat;}
-function snapshotBOQ(){return JSON.parse(JSON.stringify({items:state.quote.items,discount:state.quote.discount,vat:state.quote.vat,view:state.quote.view,client:state.quote.client,phone:state.quote.phone,site:state.quote.site,project:state.quote.project,terms:state.quote.terms,docType:state.quote.docType,dateAD:state.quote.dateAD,dateBS:state.quote.dateBS,datePrint:state.quote.datePrint,ffe:!!state.quote.ffe,contract:state.quote.contract}));}
+function snapshotBOQ(){return JSON.parse(JSON.stringify({items:state.quote.items,discount:state.quote.discount,vat:state.quote.vat,view:state.quote.view,client:state.quote.client,phone:state.quote.phone,site:state.quote.site,project:state.quote.project,terms:state.quote.terms,docType:state.quote.docType,dateAD:state.quote.dateAD,dateBS:state.quote.dateBS,datePrint:state.quote.datePrint,ffe:!!state.quote.ffe,contract:state.quote.contract,no:state.quote.no}));}
 
 const projOverlay=document.getElementById("projOverlay"),cliOverlay=document.getElementById("cliOverlay"),tplOverlay=document.getElementById("tplOverlay");
 function openProjects(){renderProjects();projOverlay.classList.add("open");}
@@ -3336,7 +3397,7 @@ function renderProjects(){
   document.getElementById("clientList").innerHTML=CLIENTS.map(c=>`<option value="${esc(c.name)}">`).join("");
   const act=document.getElementById("projActive"),ap=PROJECTS.find(p=>p.id===activeProjectId);
   act.innerHTML=ap?`<div class="pm-active"><div class="pa-t">Active project<b>${esc(ap.name)}</b></div><button id="saveActive">Save current BOQ</button></div>`:"";
-  if(ap){document.getElementById("saveActive").addEventListener("click",()=>{ap.boq=snapshotBOQ();ap.updated=Date.now();pmSave();renderProjects();toast("Saved to "+ap.name+" ✓");});}
+  if(ap){document.getElementById("saveActive").addEventListener("click",()=>{state.quote.pid=ap.id;ap.boq=snapshotBOQ();ap.updated=Date.now();pmSave();renderProjects();toast("Saved to "+ap.name+" ✓");});}
   const list=document.getElementById("projList");
   if(!PROJECTS.length){list.innerHTML=`<div class="pm-empty">No projects yet.<br>Create one above, then save your BOQ to it.</div>`;return;}
   list.innerHTML="";
@@ -3356,7 +3417,7 @@ function renderProjects(){
     card.querySelectorAll(".st-opt").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();p.status=b.dataset.st;pmSave();renderProjects();}));
     {const adv=card.querySelector(".mile-adv");if(adv){adv.addEventListener("click",e=>e.stopPropagation());adv.addEventListener("input",e=>{p.advance=parseFloat(e.target.value)||0;pmSave();const bal=card.querySelector(".mile-bal");if(bal)bal.textContent=money(Math.max(0,total-(+p.advance||0)));});}}
     card.querySelector('[data-a="load"]').addEventListener("click",e=>{e.stopPropagation();loadProject(p);});
-    card.querySelector('[data-a="save"]').addEventListener("click",e=>{e.stopPropagation();p.boq=snapshotBOQ();p.updated=Date.now();setActive(p.id);pmSave();renderProjects();toast("Saved to "+p.name+" ✓");});
+    card.querySelector('[data-a="save"]').addEventListener("click",e=>{e.stopPropagation();state.quote.pid=p.id;p.boq=snapshotBOQ();p.updated=Date.now();setActive(p.id);pmSave();renderProjects();toast("Saved to "+p.name+" ✓");});
     card.querySelector('[data-a="del"]').addEventListener("click",e=>{e.stopPropagation();if(confirm("Delete project '"+p.name+"'?")){PROJECTS=PROJECTS.filter(x=>x.id!==p.id);if(activeProjectId===p.id)setActive(null);pmSave();renderProjects();}});
     card.querySelector('[data-a="upload"]').addEventListener("click",e=>{e.stopPropagation();photoTarget=p.id;document.getElementById("photoInput").click();});
     renderPhotos(card.querySelector(".photo-grid"),p);
@@ -3371,7 +3432,7 @@ function loadProject(p){
   // nothing may carry over from the quotation that was open before (older projects have no saved name/terms/date)
   const b=p.boq,q=state.quote;
   q.project=b.project||p.name||"";q.terms=b.terms!=null?b.terms:DEFAULT_TERMS;q.docType=b.docType||"Quotation";
-  q.dateAD=b.dateAD||"";q.dateBS=b.dateBS||"";q.datePrint=b.datePrint||"both";q.ffe=!!b.ffe;q.margin=false;
+  q.dateAD=b.dateAD||"";q.dateBS=b.dateBS||"";q.datePrint=b.datePrint||"both";q.ffe=!!b.ffe;q.margin=false;q.no=b.no||"";q.pid=p.id;
   if(b.contract!=null)q.contract=b.contract;else delete q.contract;
   setActive(p.id);save();renderQuote();projOverlay.classList.remove("open");
   overlay.classList.add("open");toast("Loaded "+p.name+" ✓");
@@ -3381,7 +3442,7 @@ document.getElementById("npCreate").addEventListener("click",()=>{
   const client=document.getElementById("npClient").value.trim(),phone=document.getElementById("npPhone").value.trim(),site=document.getElementById("npSite").value.trim();
   const p={id:uid(),name:n,client,phone,site,created:Date.now(),updated:Date.now(),boq:snapshotBOQ(),photos:[]};
   // the new project's own name and client go on its quotation
-  state.quote.project=p.boq.project=n;
+  state.quote.project=p.boq.project=n;state.quote.pid=p.id;
   if(client){state.quote.client=p.boq.client=client;state.quote.phone=p.boq.phone=phone;state.quote.site=p.boq.site=site;}
   save();renderQuote();
   if(client&&!CLIENTS.some(c=>c.name.toLowerCase()===client.toLowerCase())){CLIENTS.push({name:client,phone,site});clSaveLS();}
@@ -4229,17 +4290,17 @@ function renderDrawEst(){
   let rowsH="";
   deState.rows.forEach((r,i)=>{
     rowsH+=`<tr data-i="${i}">
-      <td><input data-f="d" data-i="${i}" placeholder="e.g. RCC slab / wall plaster" value="${esc(r.d||"")}"></td>
-      <td><input class="num w-no" data-f="no" data-i="${i}" inputmode="decimal" value="${esc(String(r.no==null?"":r.no))}"></td>
-      <td><input class="num w-d" data-f="l" data-i="${i}" inputmode="decimal" value="${esc(String(r.l==null?"":r.l))}"></td>
-      <td><input class="num w-d" data-f="b" data-i="${i}" inputmode="decimal" value="${esc(String(r.b==null?"":r.b))}"></td>
-      <td><input class="num w-d" data-f="h" data-i="${i}" inputmode="decimal" value="${esc(String(r.h==null?"":r.h))}"></td>
-      <td><select class="w-u" data-f="unit" data-i="${i}">${DE_UNITS.map(u=>`<option value="${u[0]}" data-calc="${u[1]}"${u[0]===r.unit?" selected":""}>${u[0]}</option>`).join("")}</select><div class="de-dimu" data-dimu="${i}">${DE_DIMU[r.unit]?"नाप: "+(DE_DIMU[r.unit]==="m"?"मिटर":"फिट"):""}</div></td>
-      <td class="num de-qty" data-qty="${i}">${fx(deCalc(r),2)}</td>
-      <td><input class="num w-r" data-f="rate" data-i="${i}" inputmode="decimal" value="${esc(String(r.rate==null?"":r.rate))}"></td>
-      <td class="num de-amt" data-amt="${i}">${btMoney(deCalc(r)*(parseFloat(r.rate)||0))}</td>
-      <td><input data-f="rm" data-i="${i}" placeholder="remarks / basis" value="${esc(r.rm||"")}" style="min-width:120px"></td>
-      <td><button class="de-rowdel" data-del="${i}">✕</button></td></tr>`;
+      <td class="d-full" data-l="काम"><input data-f="d" data-i="${i}" placeholder="e.g. RCC slab / wall plaster" value="${esc(r.d||"")}"></td>
+      <td data-l="संख्या"><input class="num w-no" data-f="no" data-i="${i}" inputmode="decimal" value="${esc(String(r.no==null?"":r.no))}"></td>
+      <td data-l="लम्बाइ"><input class="num w-d" data-f="l" data-i="${i}" inputmode="decimal" value="${esc(String(r.l==null?"":r.l))}"></td>
+      <td data-l="चौडाइ"><input class="num w-d" data-f="b" data-i="${i}" inputmode="decimal" value="${esc(String(r.b==null?"":r.b))}"></td>
+      <td data-l="उचाइ/मोटाइ"><input class="num w-d" data-f="h" data-i="${i}" inputmode="decimal" value="${esc(String(r.h==null?"":r.h))}"></td>
+      <td class="d-half" data-l="एकाइ"><select class="w-u" data-f="unit" data-i="${i}">${DE_UNITS.map(u=>`<option value="${u[0]}" data-calc="${u[1]}"${u[0]===r.unit?" selected":""}>${u[0]}</option>`).join("")}</select><div class="de-dimu" data-dimu="${i}">${DE_DIMU[r.unit]?"नाप: "+(DE_DIMU[r.unit]==="m"?"मिटर":"फिट"):""}</div></td>
+      <td class="num de-qty d-half" data-l="परिमाण" data-qty="${i}">${fx(deCalc(r),2)}</td>
+      <td class="d-half" data-l="दर"><input class="num w-r" data-f="rate" data-i="${i}" inputmode="decimal" value="${esc(String(r.rate==null?"":r.rate))}"></td>
+      <td class="num de-amt d-half" data-l="रकम" data-amt="${i}">${btMoney(deCalc(r)*(parseFloat(r.rate)||0))}</td>
+      <td class="d-full" data-l="टिप्पणी"><input data-f="rm" data-i="${i}" placeholder="remarks / basis" value="${esc(r.rm||"")}" style="min-width:120px"></td>
+      <td class="d-full"><button class="de-rowdel" data-del="${i}">✕</button></td></tr>`;
   });
   body.innerHTML=`<p class="dm-note" style="margin:0 0 14px">Drawing/photo हेरेर नाप भर्नुहोस् — No × L × B × H बाट Qty auto (unit अनुसार vol/area/len)। Rate हाल्दा Amount आउँछ। तयार भए <b>Add to Quotation</b>। <a href="#" id="deAISettings" style="color:var(--navy);font-weight:700">⚙ AI settings</a> <span style="opacity:.7">✨ AI auto-read ले image बाट items आफैं भर्छ (endpoint set गरेपछि)।</span></p>
   ${dePkgCards()}
@@ -4255,10 +4316,6 @@ function renderDrawEst(){
   <div class="de-wrap">
     <div>${imgPane}</div>
     <div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
-        <label class="bc-f" style="margin:0"><span>Project / work name</span><input id="deProj" placeholder="e.g. नमुना घर, २ तले" value="${esc(deState.project||"")}"></label>
-        <label class="bc-f" style="margin:0"><span>Client (optional)</span><input id="deClient" placeholder="Client name" value="${esc(deState.client||"")}"></label>
-      </div>
       <div class="de-tblwrap"><table class="de-tbl"><thead><tr><th>Description</th><th class="num">No</th><th class="num">L</th><th class="num">B</th><th class="num">H/D</th><th>Unit</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th><th>Remarks / Basis</th><th></th></tr></thead><tbody>${rowsH}</tbody></table></div>
       <button class="bt-addrow" id="deAddRow">+ Add measurement row</button>
       <button class="bt-addrow" id="deFromQuote" style="border-color:var(--navy);color:var(--navy)">↓ Add from current Quotation</button>

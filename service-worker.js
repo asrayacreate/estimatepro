@@ -1,13 +1,20 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
-   cache-first for static assets (icons). Fully offline-capable. */
-const CACHE = "estimatepro-v1";
+   cache-first for static assets (icons, fonts, Excel engine). */
+const CACHE = "estimatepro-v2";
+const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
 const ASSETS = ["./", "manifest.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+// other sites this app loads files from; anything else is left alone
+const CDN = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", e => {
   self.skipWaiting();
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS).catch(() => {})));
+  // one missing file must not stop the others from being saved
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all([
+    ...ASSETS.map(a => c.add(a).catch(() => {})),
+    fetch(XLSX, { mode: "no-cors" }).then(r => c.put(XLSX, r)).catch(() => {})
+  ])));
 });
 
 self.addEventListener("activate", e => {
@@ -22,7 +29,7 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== location.origin && !CDN.includes(url.hostname)) return;
 
   // App document / navigations: network-first, fall back to cache.
   const isDoc = req.mode === "navigate" ||
@@ -31,7 +38,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(
       fetch(req).then(res => {
         const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+        if (res.ok) caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
         return res;
       }).catch(() => caches.match(req).then(r => r || caches.match("./")))
     );
@@ -42,8 +49,8 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     caches.match(req).then(cached => cached || fetch(req).then(res => {
       const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      if (res.ok || res.type === "opaque") caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
       return res;
-    }).catch(() => cached))
+    }))
   );
 });
