@@ -32,8 +32,8 @@ const W=ms=>new Promise(r=>setTimeout(r,ms));
  if(o.cat){w.goCat(o.cat);d.getElementById("hamburger").click();}
  if(u!=="ghar.html"){await W(500);continue;}
  if(o.bud){d.querySelector('[data-mode=budget]').click();I("bud",o.bud);}if(o.len){I("len",o.len);I("wid",o.wid);}
- if(o.fl)d.querySelector('#fl [data-v="'+o.fl+'"]').click();if(if(o.lv)d.querySelector('#lv [data-v="'+o.lv+'"]').click();
+ if(o.fl)d.querySelector('#fl [data-v="'+o.fl+'"]').click();if(o.lv)d.querySelector('#lv [data-v="'+o.lv+'"]').click();
  if(o.md)d.querySelector('#md [data-v="'+o.md+'"]').click();
- await W(600);if(o.pt)d.querySelector('#pt [data-v="'+o.pt+'"]').click();if(at){d.getElementById(at).scrollIntoView();w.scrollBy(0,at==="site"?-10:0);await W(300);if(st!=null){d.querySelector('.tl [data-st="'+st+'"]').click();}}}
+ await W(600);if(if(at){d.getElementById(at).scrollIntoView();w.scrollBy(0,at==="site"?-10:0);await W(300);if(st!=null){d.querySelector('.tl [data-st="'+st+'"]').click();}}}
  await W(2500);document.title="ready";})();
 </script></body></html>
