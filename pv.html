@@ -4,11 +4,13 @@ const q=new URLSearchParams(location.search);const sets={
  a:[["ghar.html",{len:"32",wid:"26",fl:"1",lv:"mid"},0],["ghar.html",{len:"40",wid:"25",fl:"2",lv:"good"},0],["ghar.html",{len:"30",wid:"20",fl:"1.5",lv:"basic"},0]],
  b:[["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},"site",1],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},"site",2],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},"site",5]],
  c:[["ghar.html",{len:"32",wid:"26",fl:"1",lv:"mid"},"form"],["ghar.html",{len:"60",wid:"30",fl:"3",lv:"good"},0],["ghar.html",{bud:"40",fl:"2",lv:"mid"},0]],
+ p:[["index.html",{},0],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},0],["ghar.html",{len:"32",wid:"26",fl:"2",lv:"mid"},"site",2]],
+ e:[["index.html",{home:1},0],["ghar.html",{len:"60",wid:"30",fl:"3",lv:"good"},0],["ghar.html",{bud:"40",fl:"1.5",lv:"basic"},0]],
  d:[["index.html",{},0],["index.html",{home:1},0],["ghar.html",{},0]]};
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{for(const [u,o,at,st] of sets[q.get("s")||"a"]){try{localStorage.removeItem("ep-ghar")}catch(e){}
  const f=document.createElement("iframe");f.src=u;document.body.append(f);await new Promise(r=>f.onload=r);const d=f.contentDocument,w=f.contentWindow,I=(i,v)=>{const e=d.getElementById(i);e.value=v;e.dispatchEvent(new w.Event("input"))};
- if(o.home){const n=d.getElementById("lgName");n.value="नमुना";d.getElementById("lgEnter").click();}
+ if(o.home){const n=d.getElementById("lgName");n.value="नमुना";d.getElementById("lgEnter").click();await W(700);d.querySelectorAll(".overlay.open").forEach(x=>x.classList.remove("open"));}
  if(u!=="ghar.html"){await W(500);continue;}
  if(o.bud){d.querySelector('[data-mode=budget]').click();I("bud",o.bud);}if(o.len){I("len",o.len);I("wid",o.wid);}
  if(o.fl)d.querySelector('#fl [data-v="'+o.fl+'"]').click();if(o.lv)d.querySelector('#lv [data-v="'+o.lv+'"]').click();
