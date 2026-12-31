@@ -34,8 +34,8 @@ window.gharView=function(el){
     R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
     var c=R.domElement;c.setAttribute("role","img");c.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab";el.insertBefore(c,msg);
     scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,.5,300);
-    scene.add(new THREE.HemisphereLight(0xe6effa,0xb09a80,.78));sun=new THREE.DirectionalLight(0xffe6c2,.95);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);scene.add(sun.target);
-    var g=new THREE.Mesh(new THREE.CircleGeometry(60,40),new THREE.MeshStandardMaterial({color:new THREE.Color("#a9b98c").convertSRGBToLinear(),roughness:1}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.receiveShadow=true;scene.add(g);
+    scene.add(new THREE.HemisphereLight(0xdfe9f7,0x8d7c68,.62));sun=new THREE.DirectionalLight(0xffe2ba,.78);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);scene.add(sun.target);
+    var g=new THREE.Mesh(new THREE.CircleGeometry(60,40),new THREE.MeshStandardMaterial({color:new THREE.Color("#a3a88f").convertSRGBToLinear(),roughness:1}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.receiveShadow=true;scene.add(g);
     c.addEventListener("webglcontextlost",function(e){e.preventDefault();say("3D रोकियो। फोटो थिचेर फेरि खोल्नुस्।");});
     hands(c);if(window.ResizeObserver)new ResizeObserver(size).observe(el);else addEventListener("resize",size);
   }
@@ -73,14 +73,14 @@ window.gharView=function(el){
   var ghost,solid={};
   function look(){
     var room=/[012]/.test(view),i=+view,part=ON[view];
-    ghost=ghost||new THREE.MeshBasicMaterial({color:0x5c7480,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide});
+    ghost=ghost||new THREE.MeshBasicMaterial({color:0x5c7480,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide});
     if(part&&!solid[view])solid[view]=material(part,"");
     R.clippingPlanes=room&&i<z.length?[new THREE.Plane(new THREE.Vector3(0,-1,0),z[i]-.13)]:[];
     house.children.forEach(function(m){var u=m.userData;m.visible=true;m.material=u.mt;m.castShadow=u.p!=="g";
       if(room){m.visible=u.lv<=i&&!(u.p==="b"&&u.lv>=i)&&!(u.p==="s"&&u.lv>i);}
       else if(part){var on=u.p===view;m.material=on?solid[view]:ghost;m.castShadow=on;m.renderOrder=on?0:1;}
     });
-    var c=house.mid,s=house.r*1.25;sun.position.set(c.x-9,c.y+17,c.z+13);sun.target.position.copy(c);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:60});sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
+    var c=house.mid,s=house.r*1.25;sun.position.set(c.x-13,c.y+15,c.z+10);sun.target.position.copy(c);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:60});sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
   }
   function put(g,fresh_,o){
     if(house)scene.remove(house);house=g;scene.add(g);z=g.z;mid=g.mid.clone();

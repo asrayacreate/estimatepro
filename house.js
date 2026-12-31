@@ -281,8 +281,8 @@ window.epBuild=function(el,o,ms,each,done){
 "use strict";
 var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,FL=[1,1.5,2,2.5,3];
 // name on file, name shown, group: p better finished, s plain, o other designs. The groups are about looks only, never the rate.
-var MODELS=[["prerak","आर्क मोहडा","p"],["stoneb","ढुङ्गा र इँटा","p"],["towerb","इँटाको भर्याङ","p"],["jaali","माटोको जाली","p"],["frameb","सेतो फ्रेम","p"],["slopet","टायल छाना","p"],["roundb","गोलो बार्दली","p"],["porch","गाडी पोर्च","p"],
-  ["sada","सादा घर","s"],["pasal","तल पसल","s"],["dachib","इँटाको घर","s"],["narrow","सानो घडेरी","s"],["rang","दुई रङे घर","s"],["jasta","जस्ता छाना","s"],
+var MODELS=[["prerak","आर्क मोहडा","p"],["stoneb","ढुङ्गा र इँटा","p"],["towerb","इँटाको भर्याङ","p"],["jaali","माटोको जाली","p"],["frameb","सेतो फ्रेम","p"],["slopet","टायल छाना","p"],["roundb","गोलो बार्दली","p"],["porch","पोखरेली ढुङ्गा","p"],
+  ["sada","सादा घर","s"],["pasal","तल पसल","s"],["dachib","इँटाको घर","s"],["narrow","सानो घडेरी","s"],["rang","ढुङ्गा मोहडा","s"],["jasta","जस्ता छाना","s"],
   ["curve","गोलो आर्क","o"],["box","बक्स घर","o"],["corner","गोलो कुना","o"],["louver","काठको जाली","o"],["open","खुला बार्दली","o"],["slope","भिरालो छाना","o"],["terrace","छत बगैँचा","o"],["shutter","सहरी पसल घर","o"],["newa","नेवारी इँटा","o"],["classic","क्लासिक खम्बा","o"]];
 var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",prerak:"tower",stoneb:"tower",towerb:"tower",narrow:"tower",slopet:"slope",roundb:"open",jasta:"open",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
