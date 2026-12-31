@@ -274,7 +274,7 @@ window.epBuild=function(el,o,ms,each,done){
 };
 })();
 
-/* Pictures of the same kind of houses, made by us in 3D (ghar-img/<model>-<storeys>-<stage>.webp, t: small, xc xb xs xw xa: see-through with one part in colour).
+/* Pictures of the same kind of houses, made by us in 3D (ghar-img/<model>-<storeys>-<stage>.webp, t: small).
    epPhoto(el, {m, f, k, alt, small, still}) shows one; if it can't be loaded, the drawn house above stands in.
    A picture is kept by the browser under its name, so a changed picture needs a new name. */
 (function(){
@@ -284,7 +284,7 @@ var MODELS=[["curve","गोलो आर्क"],["tower","इँटाको �
   ["louver","काठको जाली"],["open","खुला बार्दली"],["slope","भिरालो छाना"],["terrace","छत बगैँचा"],["shutter","तल पसल"],["newa","नेवारी इँटा"]];
 var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",stone:"tower",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
-  ".eppic{position:relative;overflow:hidden;background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
+  ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
   ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
@@ -298,15 +298,15 @@ window.epPhoto=function(el,o){
   el._u=u;
   var im=new Image();im.decoding="async";if(o.small)im.loading="lazy";im.alt=o.small?"":o.alt||"घरको चित्र";
   function show(){if(el._u!==u){im.remove();return;}
-    if(el._svg){el._svg.remove();el._svg=el._h=null;}
+    if(el._svg){el._svg.remove();el._svg=el._h=null;el.classList.remove("epd");}
     im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
   im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
   im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
   el._im=im;el.appendChild(im);im.src=u;
 };
 function drawn(el,o){ // no picture (offline and never opened): the drawing
-  if(!window.epHouse)return;var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
-  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small||typeof o.k==="string"?6:o.k,thumb:o.small?1:0,alt:o.alt});
+  if(!window.epHouse)return;el.classList.add("epd");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
+  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
 }
 window.epPhoto.models=MODELS;
 window.epPhoto.get=function(o){var i=new Image();i.src=src(o);return i;};
@@ -321,4 +321,26 @@ window.epPlay=function(el,o,ks,ms,each,done){
   })();
   return function(){off=true;clearTimeout(t);};
 };
+})();
+
+/* The strip that runs like on TV: who to call for building a house or an interior. epTicker(el) */
+(function(){
+"use strict";
+var st=document.createElement("style");st.textContent=
+  ".eptk{overflow:hidden;background:#17252b;color:#fff;font-family:'Anek Devanagari',Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}"+
+  ".eptk .run{display:inline-flex;animation:eptk 54s linear infinite;will-change:transform}.eptk:hover .run,.eptk:focus-within .run,.eptk.hold .run{animation-play-state:paused}"+
+  ".eptk .one{display:inline-flex;align-items:center;gap:22px;padding:0 22px 0 0}"+
+  ".eptk a{color:#ffc65c;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:7px 0 5px;font-variant-numeric:tabular-nums}.eptk svg{width:15px;height:15px;flex:none}"+
+  ".eptk .one::after{content:'';width:7px;height:7px;border-radius:50%;background:#a63f27}"+
+  "@keyframes eptk{to{transform:translateX(-50%)}}"+
+  "@media(prefers-reduced-motion:reduce){.eptk{overflow-x:auto}.eptk .run{animation:none}.eptk .one+.one{display:none}}@media print{.eptk{display:none!important}}";
+document.head.appendChild(st);
+window.epTicker=function(el){
+  var ph='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  function one(hid){var t=hid?' tabindex="-1"':'';return '<span class="one"'+(hid?' aria-hidden="true"':'')+'><span>घर बनाउनु परे, इन्टेरियर गर्नु परे प्रेरकलाई सम्झनुहोस्</span><a href="tel:+9779801069733"'+t+'>'+ph+'9801069733</a><a href="tel:+9779855069733"'+t+'>'+ph+'9855069733</a></span>';}
+  // twice the same, so that it runs on without a gap; two copies in each half for wide screens
+  el.classList.add("eptk","no-tr");el.innerHTML='<div class="run">'+one()+one(1)+one(1)+one(1)+one(1)+one(1)+'</div>';
+  el.addEventListener("touchstart",function(){el.classList.add("hold");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("hold");},2500);},{passive:true});
+};
+var a=document.querySelectorAll("[data-ticker]");for(var i=0;i<a.length;i++)epTicker(a[i]);
 })();

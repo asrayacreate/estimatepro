@@ -19,8 +19,8 @@
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f;--ok:#1c7a44}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Devanagari",Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;font-size:17px;line-height:1.5;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
-  body.nofig{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Anek Devanagari",Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;font-size:17px;line-height:1.5;padding-bottom:calc(158px + env(safe-area-inset-bottom))}
+  body.nofig{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
   .in{max-width:640px;margin:0 auto}
   header{position:relative;overflow:hidden}
   header .in{position:relative;padding:20px 18px 0}
@@ -57,13 +57,6 @@
   .opts button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
   .unit{float:right}
   .unit button{border:0;background:none;color:var(--leaf);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 0}
-  .parts{max-width:640px;margin:0 auto;padding:10px 14px 12px}
-  .pt{display:flex;flex-wrap:wrap;gap:7px}
-  .pt button{display:flex;align-items:center;gap:7px;border:2px solid #fff;background:#fff;border-radius:9px;padding:7px 11px 6px;font-size:16px;font-weight:700;line-height:1.3;transition:border-color .15s,background .15s,transform .12s}
-  .pt button:active{transform:scale(.97)}
-  .pt i{width:13px;height:13px;border-radius:3px;flex:none}
-  .pt button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-  .parts p{margin:9px 0 0;font-size:15.5px;line-height:1.45;color:#22383f}
   .models{padding:14px 0 12px}
   .models .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 16px}
   .models h2{font-size:20px;margin:0}
@@ -101,6 +94,7 @@
   .note{font-size:15.5px;color:var(--soft)}
   .box input{-moz-appearance:textfield}.box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .foot{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(10px + env(safe-area-inset-bottom))}
+  .foot .tk{margin:-9px -14px 8px}.foot .btn{padding:10px 12px}
   .foot .fig{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 7px;font-size:15.5px;color:var(--soft)}
   .foot .fig b{font-size:23px;line-height:1.3;font-weight:800;font-stretch:90%;color:var(--brick);white-space:nowrap;font-variant-numeric:tabular-nums}
   .err{color:#a5231b;font-weight:600;margin:0}
@@ -109,15 +103,14 @@
   @media(max-width:359px){.res .big{font-size:33px}h1{font-size:28px}}
   @media(min-width:700px){h1{font-size:42px}header .in{padding-top:28px}header{padding-bottom:18px}header .shot{border-radius:14px}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{.foot,.tabs,.noprint,#form,.models,.shot,.parts,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
+  @media print{.foot,.tabs,.noprint,#form,.models,.shot,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
 </style>
 </head>
 <body>
 <header><div class="in">
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
   <p>तीन कुरा राख्नुस्, अनुमान तुरुन्तै आउँछ। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
-</div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><span class="tag" id="tag"></span></div>
-<div class="parts noprint"><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite" hidden></p></div></header>
+</div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><span class="tag" id="tag"></span></div></header>
 <main>
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
@@ -155,7 +148,7 @@
   </section>
   <p class="note noprint" style="text-align:center">ठेकेदार वा इन्जिनियर हुनुहुन्छ? <a href="./">काम अनुसार हिसाब र कोटेसन बनाउने एप खोल्नुस्</a></p>
 </main>
-<div class="foot"><div class="in"><div class="fig" id="fig" hidden><span id="figT"></span><b id="figN"></b></div><div class="two">
+<div class="foot"><div class="tk" data-ticker></div><div class="in"><div class="fig" id="fig" hidden><span id="figT"></span><b id="figN"></b></div><div class="two">
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
@@ -218,19 +211,6 @@ function dims(c){
   if(c.b){const w=Math.sqrt(c.b/RATE[S.lv].r/SLAB/c.f/1.2);return{l:w*1.2,w,d:[Math.round(w*1.2)+" फिट",Math.round(w)+" फिट"]};}
   return{l:30,w:25,d:null};
 }
-/* पारदर्शी घर: the finished house, or one part of its frame in colour with the rest see-through */
-const PART=[["","पूरा घर","linear-gradient(135deg,#f5f4ef 50%,#a63f27 50%)",""],
-  ["c","पिलर","#d8432a","पिलरले घरको सबै भार जगसम्म पुर्‍याउँछ।"],
-  ["b","बिम","#1f6fd0","बिमले पिलरहरूलाई जोड्छ र स्ल्याबको भार पिलरमा पठाउँछ।"],
-  ["s","स्ल्याब","#e6a21e","स्ल्याब भनेको तलाको भुइँ र माथिको छत हो।"],
-  ["w","गारो","#b5573a","गारोले कोठा छुट्याउँछ, भार भने पिलर र बिमले बोक्छन्।"],
-  ["a","सबै ढाँचा","linear-gradient(90deg,#d8432a 34%,#1f6fd0 34% 67%,#e6a21e 67%)","पिलर, बिम र स्ल्याब सँगै, गारो पारदर्शी।"]];
-let part="";
-$("pt").innerHTML=PART.map(p=>`<button type="button" data-v="${p[0]}"><i style="background:${p[2]}"></i>${p[1]}</button>`).join("");
-function hero(c){const p=PART.find(p=>p[0]===part);
-  epPhoto($("hero"),Object.assign(pic(),part?{k:"x"+part,alt:mdName()+", "+S.fl+" तला, "+p[1]}:{}));tag(c);
-  document.querySelectorAll("#pt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===part));
-  $("ptN").hidden=!part;$("ptN").textContent=part?p[3]+" यो बुझाउने चित्र मात्र हो, संरचनाको नक्सा होइन।":"";}
 function pic(){return{m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
 function tag(c){const d=dims(c).d;$("tag").textContent=mdName()+" · "+S.fl+" तला"+(d?" · "+(c.b?"करिब ":"")+d.join(" × "):"");}
 function mdName(){const m=MD.find(m=>m[0]===S.md);return m?m[1]:"घर";}
@@ -285,7 +265,7 @@ function render(){
     <div class="two noprint" style="margin-bottom:14px"><button type="button" class="btn ghost" id="share">परिवारलाई पठाउने</button><button type="button" class="btn ghost" id="print">छाप्ने / PDF</button></div>`;
   const old=$("site");if(stop){stop();stop=null;}
   $("out").innerHTML=h;
-  if(window.epPhoto)hero(c);
+  if(window.epPhoto){epPhoto($("hero"),pic());tag(c);}
   $("fig").hidden=!(c.A||c.b);document.body.classList.toggle("nofig",!(c.A||c.b));
   if(c.A){$("figT").textContent="अनुमानित खर्च";count(c.lo);}else if(c.b){cancelAnimationFrame(cnt);shown=0;$("figT").textContent="बढीमा यति ठूलो घर";$("figN").textContent="करिब "+area(c.b/L.r/SLAB)+" वर्गफिट";}else shown=0;
   if(c.A){
@@ -309,7 +289,6 @@ document.querySelectorAll("#fl button").forEach(b=>b.addEventListener("click",()
 document.querySelectorAll("#lv button").forEach(b=>b.addEventListener("click",()=>{S.lv=b.dataset.v;render();}));
 document.querySelectorAll("#md button").forEach(b=>b.addEventListener("click",()=>{if(S.md===b.dataset.v)return;S.md=b.dataset.v;render();
   b.scrollIntoView({block:"nearest",inline:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});}));
-document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()=>{part=b.dataset.v;hero(calc());}));
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();
 </script>
