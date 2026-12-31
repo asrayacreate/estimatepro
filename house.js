@@ -247,7 +247,7 @@ function draw(o,oldN){
 }
 function paint(el,o,oldN){
   var svg=el._svg;if(!svg){svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox","0 0 400 270");svg.setAttribute("role","img");el._svg=svg;el._id="eph"+(++uid);el.appendChild(svg);}
-  if(o.thumb){svg.setAttribute("viewBox","0 11 400 210");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.setAttribute("aria-hidden","true");}
+  if(o.thumb){svg.setAttribute("viewBox","24 2 326 221");svg.setAttribute("preserveAspectRatio","xMidYMax meet");svg.setAttribute("aria-hidden","true");}
   o.id=el._id;svg.setAttribute("aria-label",o.alt||"घरको चित्र");svg.innerHTML=draw(o,oldN);stage(el,o.k);
 }
 function stage(el,k){el._svg.setAttribute("class","eph k"+(k<0?"x":k));}
