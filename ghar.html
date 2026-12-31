@@ -118,14 +118,14 @@
 <script>
 "use strict";
 /* ===== दर: यहाँ मात्र बदल्ने =====
-   रू प्रति वर्गफिट, [कम, धेरै]. Published 2083 planning ranges for Nepal incl. Hetauda
-   (six Nepali construction sites read 31 Dec 2026), not Prerak's own quotation rates. */
+   रू प्रति वर्गफिट, "देखि सुरु". Prerak's own starting rates as shown in the pricing section of
+   prerakmultipurpose.com (Standard / Premium / Luxury Build, read 31 Dec 2026). Change both together. */
 const RATE={
-  basic:{nm:"साधारण",d:"सिमेन्ट भुइँ वा सस्तो टाइल, स्थानीय काठका ढोका, एल्मुनियम झ्याल",r:[3000,3500]},
-  mid:{nm:"मध्यम",d:"राम्रो टाइल, UPVC झ्याल, ब्रान्डेड धारा र स्विच",r:[3500,4500]},
-  good:{nm:"राम्रो",d:"ग्रेनाइट वा महँगो टाइल, सिसौ वा सालका ढोका, फल्स सिलिङ",r:[4500,6000]}
+  basic:{nm:"साधारण",d:"गुणस्तरीय सामान, साधारण फिनिसिङ र रङ, आधारभूत बिजुली र धारापानी",r:2500},
+  mid:{nm:"मध्यम",d:"राम्रा सामान र फिनिसिङ, मोड्युलर किचन र दराजसहित",r:3000,kit:1},
+  good:{nm:"राम्रो",d:"आर्किटेक्टको डिजाइन, आयातित सामान, मार्बल भुइँ, सोलार गिजर",r:3500,kit:1}
 };
-const RATE_NOTE="यो नेपालका निर्माण वेबसाइटले 2083 सालका लागि छापेका दरको मोटामोटी दायरा हो (हेरिएको: 31 डिसेम्बर 2026)। यो प्रेरकको कोटेसन होइन।";
+const RATE_NOTE="यो प्रेरकको सुरुको दरबाट निकालिएको अनुमान हो, अन्तिम मूल्य होइन। साइट, सामान, डिजाइन र ठाउँअनुसार खर्च बढ्न सक्छ, पक्का मूल्य कोटेसनमा आउँछ।";
 // share of the total for each stage (rounded from the same published breakdowns)
 const STAGES=[
   ["जग",12,"खन्ने, सोलिङ, जगको ढलान, DPC"],
@@ -140,16 +140,16 @@ const S={mode:"size",m:false,len:"",wid:"",bud:"",fl:1,lv:"mid"};
 try{Object.assign(S,JSON.parse(localStorage.getItem("ep-ghar"))||{});}catch(e){}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;};
-const lakh=n=>{const l=n/1e5;if(l>=100)return (Math.round(l/100*100)/100).toLocaleString("en-IN")+" करोड";return (l>=10?Math.round(l):Math.round(l*10)/10).toLocaleString("en-IN")+" लाख";};
-const range=(a,b)=>"रू "+lakh(a)+" देखि "+lakh(b);
+const lakh=n=>{const l=n/1e5;if(l>=100)return (Math.round(l/100*100)/100).toLocaleString("en-IN")+" करोड";return (Math.round(l*10)/10).toLocaleString("en-IN")+" लाख";};
+const from=a=>"रू "+lakh(a)+" देखि सुरु",rs=n=>"रू "+n.toLocaleString("en-IN");
 const area=n=>Math.round(n).toLocaleString("en-IN");
-$("lv").innerHTML=Object.keys(RATE).map(k=>`<button type="button" data-v="${k}">${RATE[k].nm}<small>${RATE[k].d}</small></button>`).join("");
+$("lv").innerHTML=Object.keys(RATE).map(k=>`<button type="button" data-v="${k}">${RATE[k].nm}<small>${RATE[k].d}। ${rs(RATE[k].r)} प्रति वर्गफिट देखि</small></button>`).join("");
 function calc(){
   const f=num(S.fl)||1,k=S.m?1/0.3048:1;
   if(S.mode==="size"){
     const l=num(S.len)*k,w=num(S.wid)*k;if(!l||!w)return{need:"लम्बाइ र चौडाइ राखेपछि खर्च यहाँ देखिन्छ।"};
     if(l<8||w<8||l>300||w>300)return{bad:"नाप मिलेन जस्तो छ। "+(S.m?"मिटर":"फिट")+"मा घरको लम्बाइ र चौडाइ फेरि हेर्नुस्।"};
-    const A=l*w*f,r=RATE[S.lv].r;return{A,lo:A*r[0],hi:A*r[1],l,w,f};
+    const A=l*w*f;return{A,lo:A*RATE[S.lv].r,l,w,f};
   }
   const v=num(S.bud),b=v>=1e5?v:v*1e5; // 4000000 typed in full also means 40 lakh
   if(!b)return{need:"बजेट राखेपछि कत्रो घर बन्छ यहाँ देखिन्छ।"};
@@ -158,7 +158,7 @@ function calc(){
 }
 function side(plinth){const w=Math.sqrt(plinth/1.2);return Math.round(w*1.2)+" × "+Math.round(w)+" फिट";}
 function text(c){
-  if(c.A)return `घर बनाउने कुरा गर्न चाहन्छु।\nनाप: ${Math.round(c.l)} × ${Math.round(c.w)} फिट, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)\nस्तर: ${RATE[S.lv].nm}\nअनुमान: ${range(c.lo,c.hi)}`;
+  if(c.A)return `घर बनाउने कुरा गर्न चाहन्छु।\nनाप: ${Math.round(c.l)} × ${Math.round(c.w)} फिट, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)\nस्तर: ${RATE[S.lv].nm}\nअनुमान: ${from(c.lo)}`;
   if(c.b)return `घर बनाउने कुरा गर्न चाहन्छु।\nबजेट: रू ${lakh(c.b)}, ${c.f} तला\nस्तर: ${RATE[S.lv].nm}`;
   return "घर बनाउने कुरा गर्न चाहन्छु।";
 }
@@ -169,21 +169,21 @@ function render(){
   document.querySelectorAll("#lv button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.lv));
   const un=S.m?"मिटर":"फिट";document.querySelector(".u").textContent=un+" लामो";document.querySelector(".u2").textContent=un+" चौडा";
   $("unit").textContent=S.m?"फिटमा लेख्ने":"मिटरमा लेख्ने";$("len").placeholder=S.m?"9":"30";$("wid").placeholder=S.m?"7.5":"25";
-  const c=calc();let h="";
+  const c=calc(),L=RATE[S.lv];let h="";
   if(c.bad)h=`<section class="card"><p class="err" role="alert">${c.bad}</p></section>`;
   else if(c.need)h=`<section class="card"><p class="note" style="margin:0">${c.need}</p></section>`;
   else if(c.A){
-    const mid=(c.lo+c.hi)/2;
-    h=`<section class="card res" aria-live="polite"><div class="t">अनुमानित खर्च</div><div class="big">${range(c.lo,c.hi)}</div>
-      <div class="s">जम्मा ${area(c.A)} वर्गफिट, ${RATE[S.lv].nm} स्तर, रू ${RATE[S.lv].r[0].toLocaleString("en-IN")} देखि ${RATE[S.lv].r[1].toLocaleString("en-IN")} प्रति वर्गफिट</div></section>
-    <section class="card"><h2>कहिले कति पैसा चाहिन्छ</h2>${STAGES.map(s=>`<div class="row"><b>${s[0]}</b><span class="a">करिब रू ${lakh(mid*s[1]/100)}</span><span class="bar"><i style="width:${s[1]/30*100}%"></i></span>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("")}</section>`;
+    h=`<section class="card res" aria-live="polite"><div class="t">अनुमानित खर्च</div><div class="big">${from(c.lo)}</div>
+      <div class="s">जम्मा ${area(c.A)} वर्गफिट, ${L.nm} स्तर, ${rs(L.r)} प्रति वर्गफिट</div></section>
+    <section class="card"><h2>कहिले कति पैसा चाहिन्छ</h2>${STAGES.map((s,i)=>`<div class="row"><b>${i===STAGES.length-1&&L.kit?"रङ, किचन र अन्तिम काम":s[0]}</b><span class="a">कम्तीमा रू ${lakh(c.lo*s[1]/100)}</span><span class="bar"><i style="width:${s[1]/30*100}%"></i></span>${s[2]?`<small>${s[2]}</small>`:""}</div>`).join("")}</section>`;
   }else{
-    h=`<section class="card res" aria-live="polite"><div class="t">रू ${lakh(c.b)} मा करिब यति ठूलो घर बन्छ</div><div class="big">${area(c.b/RATE[S.lv].r[1])} देखि ${area(c.b/RATE[S.lv].r[0])} वर्गफिट</div>
-      <div class="s">${RATE[S.lv].nm} स्तर, ${c.f} तला। घर ओगट्ने ठाउँ करिब ${side(c.b/RATE[S.lv].r[1]/c.f)} देखि ${side(c.b/RATE[S.lv].r[0]/c.f)}।</div></section>
-    <section class="card"><h2>अरू स्तरमा</h2>${Object.keys(RATE).filter(k=>k!==S.lv).map(k=>`<div class="row"><b>${RATE[k].nm}</b><span class="a">${area(c.b/RATE[k].r[1])} देखि ${area(c.b/RATE[k].r[0])} वर्गफिट</span></div>`).join("")}</section>`;
+    const m=r=>c.b/r;
+    h=`<section class="card res" aria-live="polite"><div class="t">रू ${lakh(c.b)} मा बढीमा यति ठूलो घर बन्छ</div><div class="big">करिब ${area(m(L.r))} वर्गफिट</div>
+      <div class="s">${L.nm} स्तर, ${c.f} तला, ${rs(L.r)} प्रति वर्गफिट। घर ओगट्ने ठाउँ करिब ${side(m(L.r)/c.f)}।</div></section>
+    <section class="card"><h2>अरू स्तरमा</h2>${Object.keys(RATE).filter(k=>k!==S.lv).map(k=>`<div class="row"><b>${RATE[k].nm}</b><span class="a">बढीमा ${area(m(RATE[k].r))} वर्गफिट</span></div>`).join("")}</section>`;
   }
-  if(c.A||c.b)h+=`<section class="card"><h2>यसमा नपर्ने खर्च</h2><ul><li>जग्गा, नक्सा पास र डिजाइन शुल्क</li><li>कम्पाउन्ड वाल, गेट, सेप्टिक ट्यांकी र पानी ट्यांकी</li><li>मोड्युलर किचन, दराज र फर्निचर</li><li>VAT, र माटो कमजोर भए थप जग</li></ul>
-    <p class="note" style="margin:12px 0 0">${RATE_NOTE} खर्च बढ्न सक्ने हुनाले 10% जति पैसा छुट्टै राख्नुस्।</p></section>
+  if(c.A||c.b)h+=`<section class="card"><h2>छुट्टै लाग्न सक्ने खर्च</h2><ul><li>जग्गा र नक्सा पासको दस्तुर</li><li>कम्पाउन्ड वाल, गेट, सेप्टिक ट्यांकी र पानी ट्यांकी</li><li>${L.kit?"फर्निचर र पर्दा":"मोड्युलर किचन, दराज र फर्निचर"}</li><li>VAT, र माटो कमजोर भए थप जग</li></ul>
+    <p class="note" style="margin:12px 0 0">${RATE_NOTE} 10% जति थप पैसा छुट्टै राख्नुस्।</p></section>
     <div class="two noprint" style="margin-bottom:14px"><button type="button" class="btn ghost" id="share">परिवारलाई पठाउने</button><button type="button" class="btn ghost" id="print">छाप्ने / PDF</button></div>`;
   $("out").innerHTML=h;
   $("wa").href="https://wa.me/9779801069733?text="+encodeURIComponent(text(c));
