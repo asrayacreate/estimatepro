@@ -178,13 +178,27 @@
   .foot .tk{margin:-9px -14px 8px}.foot .btn{padding:10px 12px}
   .foot .fig{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 7px;font-size:15.5px;color:var(--soft)}
   .foot .fig b{font-size:23px;line-height:1.3;font-weight:800;font-stretch:90%;color:var(--brick);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .acts{display:grid;gap:10px;margin-bottom:14px}.acts [hidden]{display:none}.pdf{background:var(--leaf);color:#fff}.pdf:disabled{opacity:.75}
+  .acts p{margin:-2px 2px 0}.acts p:empty{display:none}#save[aria-pressed=true]{border-color:var(--leaf);color:var(--leaf)}
+  .pf{display:none}
+  .kept h2.up,.kept small.up{color:#a5231b}.kept h2.dn,.kept small.dn{color:var(--ok)}
+  .kp{display:flex;align-items:center;gap:4px;border-top:1px solid var(--line)}
+  .kpo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:none;padding:10px 0;font-size:17px;line-height:1.35}
+  .kpo i{flex:none;width:76px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;position:relative}
+  .kpo b{display:block;font-weight:750}.kpo small{display:block;font-size:15px;color:var(--soft)}.kpo small.up,.kpo small.dn{font-weight:700}
+  .kpx,.rem button{flex:none;width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:var(--soft)}
+  .rem{position:absolute;left:50%;bottom:calc(100% + 10px);width:min(620px,calc(100% - 20px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 2px 10px 10px;box-shadow:0 10px 30px rgba(20,34,40,.28);animation:rem .35s ease-out}
+  .rem[hidden]{display:none}.rem i{flex:none;width:64px;height:56px;border-radius:9px;overflow:hidden;position:relative}
+  .rem p{flex:1;min-width:0;margin:0;line-height:1.28}.rem b{display:block;font-size:17px;font-weight:750}.rem small{font-size:14.5px;color:var(--soft)}.rem .btn{white-space:nowrap;padding:11px 12px 9px;font-size:16px}
+  @media(max-width:520px){.rem{flex-wrap:wrap;gap:8px 10px;padding:10px 4px 12px 12px}.rem p{flex:1 1 calc(100% - 140px)}.rem .btn{order:3;flex:1 1 100%;margin-right:8px}}
+  @keyframes rem{from{opacity:0;transform:translate(-50%,24px)}}
   .err{color:#a5231b;font-weight:600;margin:0}
   a{color:var(--leaf)}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   @media(max-width:359px){.res .big{font-size:33px}h1{font-size:28px}}
   @media(min-width:700px){h1{font-size:42px}header .in{padding-top:28px}header{padding-bottom:18px}header .shot{border-radius:14px}}
-  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{.foot,.tabs,.noprint,#form,.models,.shot,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}.rem{animation:none}}
+  @media print{.foot,.tabs,.noprint,#form,.models,.shot,.tl,.now{display:none!important}body{background:#fff;padding:0}header{background:#fff}header .in{padding:10px 0}header p{color:#333}.res{background:#fff;color:#000;border:2px solid #000}.res .t,.res .s{color:#333}.site{padding:14px}.site .body{padding:0}.pf{display:block;border-top:2px solid #000;padding-top:10px;margin:14px 0 0;font-size:15px}}
 </style>
 </head>
 <body>
@@ -236,8 +250,8 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
-<script src="house.js?v=17"></script>
-<script src="ghar3d.js?v=17"></script>
+<script src="house.js?v=18"></script>
+<script src="ghar3d.js?v=18"></script>
 <script>
 "use strict";
 /* ===== दर: यहाँ मात्र बदल्ने =====
@@ -370,7 +384,8 @@ function render(){
   }
   if(c.A||c.b)h+=`<section class="card"><h2>छुट्टै लाग्न सक्ने खर्च</h2><ul><li>जग्गा र नक्सा पासको दस्तुर</li><li>कम्पाउन्ड वाल, गेट, सेप्टिक ट्यांकी र पानी ट्यांकी</li><li>${L.kit?"फर्निचर र पर्दा":"मोड्युलर किचन, दराज र फर्निचर"}</li><li>VAT, र माटो कमजोर भए थप जग</li></ul>
     <p class="note" style="margin:12px 0 0">${RATE_NOTE} 10% जति थप पैसा छुट्टै राख्नुस्।</p></section>
-    <div class="two noprint" style="margin-bottom:14px"><button type="button" class="btn ghost" id="share">परिवारलाई पठाउने</button><button type="button" class="btn ghost" id="print">छाप्ने / PDF</button></div>`;
+    <div class="acts noprint" id="acts"><button type="button" class="btn pdf" id="pdf" hidden>PDF पठाउने (Viber, WhatsApp)</button><button type="button" class="btn ghost" id="save" hidden>यो हिसाब राख्ने</button><p class="note" id="saveN" aria-live="polite"></p><div class="two"><button type="button" class="btn ghost" id="share">लिङ्क पठाउने</button><button type="button" class="btn ghost" id="print">छाप्ने</button></div></div>
+    <p class="pf">घर बनाउनु परे, इन्टेरियर गर्नु परे प्रेरकलाई सम्झनुहोस्: <b>9801069733, 9855069733</b><br>प्रेरक मल्टिपर्पज प्रा. लि., हेटौँडा-2, कान्तिराजपथ, मकवानपुर · prerakmultipurpose.com</p>`;
   const old=$("site");if(stop){stop();stop=null;}
   $("out").innerHTML=h;
   if(window.epPhoto){epPhoto($("hero"),pic());tag(c);}
@@ -389,6 +404,7 @@ function render(){
   const sh=$("share");if(sh)sh.addEventListener("click",async()=>{const t=text(c).replace("घर बनाउने कुरा गर्न चाहन्छु।\n","घरको अनुमानित खर्च\n"),u="https://estimateproerp.com/ghar";
     try{if(navigator.share)await navigator.share({text:t,url:u});else{await navigator.clipboard.writeText(t+"\n"+u);sh.textContent="कपी भयो, अब टाँसेर पठाउनुस्";}}catch(e){}});
   const pr=$("print");if(pr)pr.addEventListener("click",()=>window.print());
+  if(window.epMore)epMore(c);
   try{localStorage.setItem("ep-ghar",JSON.stringify(S));}catch(e){}
 }
 const watch=window.IntersectionObserver?new IntersectionObserver(es=>{if(!seen&&es.some(e=>e.isIntersecting)){seen=true;watch.disconnect();const c=calc();if(c.A)play(c);}},{threshold:.7}):null;
@@ -407,5 +423,6 @@ document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();
 </script>
+<script src="ghar-more.js?v=18"></script>
 </body>
 </html>
