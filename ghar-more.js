@@ -59,9 +59,10 @@ var made=null;
 async function pdf(){
   var c=calc(),key=text(c)+JSON.stringify(S)+day(Date.now());if(made&&made.key===key)return made.file;
   var img=null;
-  if(window.epPhoto&&epPhoto.get){var i=epPhoto.get(pic());await wait(i.decode?i.decode().catch(function(){}):new Promise(function(r){i.onload=i.onerror=r;}),2500);if(i.complete&&i.naturalWidth)img=i;}
+  if(window.epPhoto&&epPhoto.get){var i=new Image();i.crossOrigin="anonymous";i.src=epPhoto.get(pic()).src;await wait(i.decode?i.decode().catch(function(){}):new Promise(function(r){i.onload=i.onerror=r;}),2500);if(i.complete&&i.naturalWidth)img=i;}
   if(document.fonts&&document.fonts.load)await wait(Promise.all([400,500,600,700,750,800].map(function(w){return document.fonts.load(w+' 30px "Anek Devanagari"',"घर 1");})).catch(function(){}),2000);
-  var d=draw(c,img),blob=await new Promise(function(r){d.cv.toBlob(r,"image/jpeg",.88);});
+  var d,blob;function paint(im){d=draw(c,im);return new Promise(function(r){d.cv.toBlob(r,"image/jpeg",.88);});}
+  try{blob=await paint(img);}catch(e){blob=await paint(null);} // a picture the browser won't let out of the canvas: leave it out
   var out=pdfFile(new Uint8Array(await blob.arrayBuffer()),d.links);
   var name="ghar-kharcha-"+(c.A?Math.round(c.l)+"x"+Math.round(c.w)+"-":"")+c.f+"tala.pdf";
   made={key:key,file:new File([out],name,{type:"application/pdf"})};return made.file;
