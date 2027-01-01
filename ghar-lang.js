@@ -11,7 +11,8 @@ if(!en)return;
 document.documentElement.lang="en";
 var D={
 "घर बनाउन कति खर्च लाग्छ?":"What does it cost to build a house?","घर बनाउने खर्च: घर बनाउन कति लाग्छ? | इस्टिमेट प्रो (Estimate Pro Nepal)":"What does it cost to build a house? | Estimate Pro Nepal",
-"जगसहित पूरा घरको चित्र":"Picture of the whole house with its foundation","जमिनमुनिको जगदेखि छतसम्म, तपाईंले रोजेको नाप र तलामा।":"From the foundation in the ground to the roof, in the size and storeys you chose.",
+"जगसहित पूरा घरको चित्र":"Picture of the whole house with its foundation","जमिनमुनिको जगदेखि छतसम्म, तपाईंले रोजेको तलामा।":"From the foundation in the ground to the roof, in the number of storeys you chose.",
+"जमिनमुनिको जगदेखि छतसम्म, तपाईंले रोजेको नाप र तलामा।":"From the foundation in the ground to the roof, in the size and storeys you chose.",
 "घर बनाउने खर्चबारे सोधिने कुरा":"Questions people ask about house cost",
 "नेपालमा घर बनाउन कति खर्च लाग्छ?":"What does it cost to build a house in Nepal?","घरको नाप, तला, जग, सामानको स्तर र ठाउँअनुसार फरक पर्छ। माथि नाप, तला र स्तर रोजेर पठाउनुस्, प्रेरकले हेरेर तपाईंको घरको खर्च पठाउँछ।":"It depends on the size, storeys, foundation, finish and place. Choose the size, storeys and finish above and send them: Prerak looks at your choice and sends the cost of your house.",
 "सबैभन्दा धेरै खर्च केमा लाग्छ?":"What takes the most money?","पिल्लर, बिम र छत ढलानमा करिब 30%, गारो र प्लास्टरमा करिब 17%, बिजुली र धारापानीमा करिब 13% र जगमा करिब 12% लाग्छ।":"Columns, beams and slabs take about 30%, walls and plaster about 17%, wiring and plumbing about 13%, and the foundation about 12%.",
