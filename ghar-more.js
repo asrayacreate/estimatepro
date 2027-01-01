@@ -33,7 +33,7 @@ function draw(c,img){
   function wrap(s,x,yy,px,w,lh,col){g.font="400 "+px+"px "+F;var line="";s.split(" ").forEach(function(v){var q=line?line+" "+v:v;if(g.measureText(q).width>w&&line){t(line,x,yy,px,400,col);yy+=lh;line=v;}else line=q;});t(line,x,yy,px,400,col);return yy+lh;}
   t("घरको अनुमानित खर्च",L,112,52,800);t(day(Date.now()),R,80,25,600,"#52636a","right");t("प्रेरक मल्टिपर्पज प्रा. लि.",R,114,25,700,"#a63f27","right");
   y=146;
-  if(img){var hh=500,ww=R-L,s=Math.max(ww/img.naturalWidth,hh/img.naturalHeight),sw=ww/s,sh=hh/s;g.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)*.6,sw,sh,L,y,ww,hh);y+=hh;}
+  if(img){var hh=c.A?575:687,ww=R-L,s=Math.max(ww/img.naturalWidth,hh/img.naturalHeight),sw=ww/s,sh=hh/s;g.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)*.12,sw,sh,L,y,ww,hh);y+=hh;}
   var lv=RATE[S.lv],f=c.A?[["घरको नाप",S.m?size(S):Math.round(c.l)+" × "+Math.round(c.w)+" फिट"]]:[["बजेट","रू "+lakh(c.b)]];
   f.push(["तला",c.f+" तला"],["स्तर",lv.nm],["मोडल",mdName()]);
   y+=44;f.forEach(function(q,i){var x=L+i*(R-L)/4;t(q[0],x,y,23,400,"#52636a");t(q[1],x,y+38,30,700);});
