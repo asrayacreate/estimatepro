@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<script src="gallery.js?v=25"></script>
-<script src="ghar-lang.js?v=25"></script>
+<script src="gallery.js?v=26"></script>
+<script src="ghar-lang.js?v=26"></script>
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f}
   *{box-sizing:border-box}[hidden]{display:none!important}
@@ -62,7 +62,7 @@
 </main>
 <dialog id="dg" aria-labelledby="nm"><div class="big"><div id="pic" style="position:absolute;inset:0"></div><button type="button" class="x" id="x">×</button><button type="button" class="lk" id="lk" hidden></button><button type="button" class="nx" id="pv">‹</button><button type="button" class="nx" id="nx">›</button></div>
   <div class="tx"><h2 id="nm"></h2><div class="fl" id="fl" role="group"></div><a class="btn" id="go"></a></div></dialog>
-<script src="house.js?v=25"></script>
+<script src="house.js?v=26"></script>
 <script>
 "use strict";
 /* The folders of the one gallery (gallery.js): house samples, and Prerak's own sites once they have pictures. */
@@ -106,6 +106,6 @@ document.addEventListener("keydown",e=>{if(!$("dg").open)return;if(e.key==="Arro
 if(F.length>1){$("fd").hidden=false;F.forEach(f=>{const b=document.createElement("button");b.type="button";b.dataset.k=f.k;const i=document.createElement("i"),t=document.createElement("b"),s=document.createElement("small");t.textContent=f.t;s.textContent=f.l.length+" "+T.n;b.append(i,t,s);b.onclick=()=>{fo=f;gr="";draw();};$("fd").appendChild(b);const was=fo;fo=f;thumb(i,f.l[0]);fo=was;});}
 if(fo)draw();
 </script>
-<script src="ghar-menu.js?v=25"></script>
+<script src="ghar-menu.js?v=26"></script>
 </body>
 </html>
