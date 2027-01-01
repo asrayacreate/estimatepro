@@ -1,9 +1,9 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v27";
+const CACHE = "estimatepro-v28";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=27", "ghar-lang.js?v=27", "lang-ne.js?v=27", "house.js?v=27", "ghar-more.js?v=27", "ghar-menu.js?v=27", "intro.js?v=27", "menu.js?v=27", "manifest.json",
+const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=28", "ghar-lang.js?v=28", "lang-ne.js?v=28", "house.js?v=28", "ghar-more.js?v=28", "ghar-menu.js?v=28", "intro.js?v=28", "menu.js?v=28", "manifest.json",
   "ghar-img/prerak-2-6.webp", "ghar-img/towerb-2-6.webp", "ghar-img/prerak-1-6.webp",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
