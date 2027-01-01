@@ -11,7 +11,7 @@ function who(){try{var o=JSON.parse(get(KEY));return o&&o.name&&o.phone?o:null;}
 function digits(s){return String(s).replace(/[०-९]/g,function(c){return c.charCodeAt(0)-2406;}).replace(/[^\d+]/g,"").replace(/^(\+|00)?977(?=\d{7,10}$)/,"");}
 function clean(s){return String(s||"").replace(/\s+/g," ").trim().slice(0,60);}
 window.epWho=function(){var w=who();return w?"\nनाम: "+w.name+"\nफोन: "+w.phone+(w.place?"\nठेगाना: "+w.place:""):"";};
-var I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',keep:'<path d="M6 3h12v18l-6-4-6 4z"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/>',
+var I={pic:'<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5v.1"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',keep:'<path d="M6 3h12v18l-6-4-6 4z"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/>',
   lang:'<path d="M4 5h9M8.5 3v2M11 5c-1 4-4 7-7 8M6 8c1 2.5 3 4 5.5 5"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/>',chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.9z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',call:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',app:'<path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h1M15 11h1M8 15h2M12 15h1M15 15h1"/>',man:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/>'};
 function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+"</svg>";}
 var st=D.createElement("style");st.textContent=
@@ -24,11 +24,12 @@ var st=D.createElement("style");st.textContent=
   ".mn .hd{background:#1f5a45;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 12px 16px 18px;position:relative}.mn .hd b{display:block;font-size:21px;font-weight:800;line-height:1.25;padding-right:48px;overflow-wrap:anywhere}.mn .hd small{display:block;font-size:16px;color:#d5e8df}"+
   ".mn .hd .ed{border:2px solid #fff;background:none;color:#fff;border-radius:999px;font-weight:700;font-size:16px;padding:7px 16px 5px;margin-top:10px;min-height:44px}.mn .cl{position:absolute;right:6px;top:calc(6px + env(safe-area-inset-top));width:46px;height:46px;border:0;background:none;color:#fff;font-size:30px;line-height:1}"+
   ".mn nav{padding:8px 0 calc(20px + env(safe-area-inset-bottom))}.mn nav a,.mn nav>button{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:8px 18px 6px;border:0;background:none;text-align:left;text-decoration:none;color:inherit;font-size:18px;font-weight:650;line-height:1.3}.mn nav svg{width:25px;height:25px;flex:none;color:#a63f27}.mn nav a:active,.mn nav>button:active{background:#edf1ef}.mn hr{border:0;border-top:1px solid #d3dcda;margin:6px 0}"+
-  ".mn .se{padding:4px 18px 14px 57px}.mn .se[hidden]{display:none}.mn .se p{margin:8px 0 5px;font-weight:650;font-size:16.5px}.sg{display:flex;gap:6px}.sg button{flex:1;min-height:46px;border:2px solid #d3dcda;background:#fff;border-radius:9px;font-weight:700;font-size:16.5px;padding:5px 4px 3px}.sg button[aria-pressed=true]{background:#17252b;border-color:#17252b;color:#fff}.mn .del{border:0;background:none;color:#a5231b;font-weight:700;font-size:16.5px;padding:10px 0;min-height:44px;margin-top:6px;text-align:left}"+
+  ".mtab{background:#fff;border-bottom:1px solid #d3dcda}.mtab{display:flex;justify-content:center;gap:2px;padding:4px 6px}.mtab a,.mtab button{flex:1;max-width:210px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;text-decoration:none;color:#3c4d54;font-size:15px;font-weight:700;line-height:1.25;padding:6px 2px 4px;border-radius:10px;min-height:52px}.mtab svg{width:23px;height:23px;color:#a63f27}.mtab [aria-current]{background:#f6e6df;color:#7d2a17}.mtab a:active,.mtab button:active{background:#edf1ef}.mtab span{white-space:nowrap}"+
+  ".sh{display:flex;align-items:center;justify-content:space-between}.sh button{width:46px;height:46px;border:0;background:none;font-size:29px;line-height:1;margin:-10px -10px -6px 0}.ms .sg+small{display:block;color:#52636a;font-size:14.5px;margin-top:5px}.ms p:has(+.sg){margin:14px 0 5px;color:inherit;font-weight:700}.sg{display:flex;gap:6px}.sg button{flex:1;min-height:46px;border:2px solid #d3dcda;background:#fff;border-radius:9px;font-weight:700;font-size:16.5px;padding:5px 4px 3px}.sg button[aria-pressed=true]{background:#17252b;border-color:#17252b;color:#fff}.ms .del{border:0;background:none;color:#a5231b;font-weight:700;font-size:16.5px;padding:10px 0;min-height:44px;margin-top:6px;text-align:left}"+
   "dialog.ms{border:0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));margin:auto auto 0;width:min(560px,100%);max-width:100%;border-radius:18px 18px 0 0;background:#fff;color:#17252b}dialog.ms[open]{animation:msin .26s ease-out}@keyframes msin{from{transform:translateY(60px);opacity:0}}@media(min-width:640px){dialog.ms{margin:auto;border-radius:18px}}"+
   ".ms h2:focus{outline:none}.ms h2{margin:0 0 4px;font-size:24px;line-height:1.25;font-weight:800}.ms p{margin:0 0 12px;color:#52636a;font-size:16px;line-height:1.45}.ms label{display:block;font-weight:700;font-size:17px;margin:10px 0 4px}.ms input{width:100%;border:2px solid #b9c6c3;border-radius:10px;font:inherit;font-size:19px;padding:11px 12px 9px;background:#fff;color:inherit}.ms input[aria-invalid=true]{border-color:#a5231b}.ms .er{color:#a5231b;font-weight:650;margin:8px 0 0}.ms .er:empty{display:none}"+
   ".ms .ok{width:100%;border:0;border-radius:10px;background:#f2a41f;color:#2a1a00;font-weight:750;font-size:18px;padding:14px 12px 12px;margin-top:16px}.ms .la{width:100%;border:0;background:none;color:#1f5a45;font-weight:700;font-size:17px;min-height:48px;margin-top:4px}"+
-  "@media(prefers-reduced-motion:reduce){dialog.mn[open],dialog.ms[open]{animation:none}}@media print{.mbar,dialog.mn,dialog.ms{display:none!important}}";
+  "@media(prefers-reduced-motion:reduce){dialog.mn[open],dialog.ms[open]{animation:none}}@media print{.mbar,.mtab,dialog.mn,dialog.ms{display:none!important}}";
 D.head.appendChild(st);
 function dlg(c,label){var d=D.createElement("dialog");d.className=c;d.setAttribute("aria-label",label);D.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)shut(d);});return d;}
 function show(d){if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute("open","");}
@@ -62,34 +63,52 @@ var bar=D.createElement("div");bar.className="mbar noprint";bar.innerHTML='<div>
 var fromApp=false;try{fromApp=sessionStorage.getItem("ep-from-app")==="1";}catch(e){}
 if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="./";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));bar.querySelector("small").remove();}
 D.body.insertBefore(bar,D.body.firstChild);
-var mn=dlg("mn","मेनु"),open=false;
+// the same four everywhere: house cost, gallery, settings, language
+var tabs=D.createElement("nav");tabs.className="mtab noprint";tabs.setAttribute("aria-label","पाना");
+tabs.innerHTML=[["home","घरको खर्च","ghar",page==="ghar"],["pic","ग्यालरी","namuna",page==="namuna"]].map(function(t){return '<a href="'+t[2]+'"'+(t[3]?' aria-current="page"':"")+">"+ic(t[0])+"<span>"+t[1]+"</span></a>";}).join("")+
+  '<button type="button" data-t="set">'+ic("set")+"<span>सेटिङ्स</span></button>"+(window.epGharLang?'<button type="button" data-t="lang">'+ic("lang")+"<span>"+(window.epEN?"नेपाली":"English")+"</span></button>":"");
+bar.after(tabs);
+tabs.addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){if(b.dataset.t==="set")settings();else epGharLang(window.epEN?"ne":"en");return;}
+  var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")){e.preventDefault();window.scrollTo&&window.scrollTo(0,0);}});
+var mn=dlg("mn","मेनु"),sd=dlg("ms","सेटिङ्स");
 function link(i,t,h,x){return '<a href="'+h+'"'+(x||"")+">"+ic(i)+"<span>"+t+"</span></a>";}
 function btn(i,t,a){return '<button type="button" data-a="'+a+'">'+ic(i)+"<span>"+t+"</span></button>";}
 function seg(t,k,v,o){return "<p>"+t+'</p><div class="sg" role="group" aria-label="'+t+'">'+o.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===v)+'">'+x[1]+"</button>";}).join("")+"</div>";}
 function kept(){try{return JSON.parse(get("ep-ghar-saved")).length;}catch(e){return 0;}}
 function paint(){
-  var w=who(),k=kept(),wa=D.getElementById("wa"),meter=page==="ghar"&&S.m;
+  var w=who(),k=kept(),wa=D.getElementById("wa");
   var me=bar.querySelector(".me");if(w)me.textContent=Array.from(w.name)[0].toUpperCase();else me.innerHTML=ic("man");
   mn.innerHTML='<div class="hd"><button type="button" class="cl" data-a="close" aria-label="मेनु बन्द गर्ने">×</button><b></b><small></small><button type="button" class="ed" data-a="me"></button></div><nav>'+
-    (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("grid","घरका नमुनाहरू","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
-    (window.epGharLang?btn("lang",window.epEN?"नेपालीमा हेर्ने":"English","lang"):"")+btn("set","सेटिङ्स","set")+'<div class="se"'+(open?"":" hidden")+">"+(page==="ghar"?seg("घरको नाप","unit",meter?"m":"f",[["f","फिट"],["m","मिटर"]]):"")+seg("चित्र आफैँ चल्ने","still",get("ep-ghar-still")==="1"?"1":"0",[["0","चल्ने"],["1","नचल्ने"]])+(w||k?'<button type="button" class="del" data-a="del">मेरो विवरण र राखेका घर मेटाउने</button>':"")+"</div><hr>"+
+    (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("pic","ग्यालरी","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
+    (window.epGharLang?btn("lang",window.epEN?"नेपालीमा हेर्ने":"English","lang"):"")+btn("set","सेटिङ्स","set")+"<hr>"+
     link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
     (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","./")+"</nav>";
   var hb=mn.querySelector(".hd b"),hs=mn.querySelector(".hd small");if(w){hb.dataset.raw=hs.dataset.raw="";}hb.textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
-  mn.querySelector('[data-a="set"]').setAttribute("aria-expanded",open);
 }
+function settings(){
+  sd.innerHTML='<div class="sh"><h2 tabindex="-1" autofocus>सेटिङ्स</h2><button type="button" data-a="close" aria-label="बन्द गर्ने">×</button></div>'+
+    (window.epSetLook?seg("थिम","look",epLook(),[["d","दिन"],["e","साँझ"],["n","रात"]])+'<small>एउटै घर फरक उज्यालोमा देखिन्छ।</small>':"")+
+    (window.epGharLang?seg("भाषा","lang",window.epEN?"en":"ne",[["ne","नेपाली"],["en","English"]]):"")+
+    (page==="ghar"?seg("घरको नाप","unit",S.m?"m":"f",[["f","फिट"],["m","मिटर"]]):"")+seg("चित्र आफैँ चल्ने","still",get("ep-ghar-still")==="1"?"1":"0",[["0","चल्ने"],["1","नचल्ने"]])+
+    (who()||kept()?'<button type="button" class="del" data-a="del">मेरो विवरण र राखेका घर मेटाउने</button>':"");
+  show(sd);
+}
+sd.addEventListener("click",function(e){var b=e.target.closest("[data-a],[data-k]");if(!b)return;var k=b.dataset.k,v=b.dataset.v,on=b.getAttribute("aria-pressed")==="true";
+  if(k==="look"){epSetLook(on?"":v);settings();}
+  else if(k==="lang"){if(!on)epGharLang(v);}
+  else if(k==="unit"){if(!on){D.getElementById("unit").click();settings();}}
+  else if(k==="still"){if(!on){put("ep-ghar-still",v==="1"?"1":null);location.reload();}}
+  else if(b.dataset.a==="close")shut(sd);
+  else if(b.dataset.a==="del"){if(b._sure){put(KEY,null);put("ep-ghar-saved",null);put("ep-ghar",null);location.reload();}else{b._sure=1;b.textContent="साँच्चै मेटाउने? फेरि थिच्नुस्";}}});
 function to(id){shut(mn);var e=D.getElementById(id);if(e)setTimeout(function(){e.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});},30);}
-mn.addEventListener("click",function(e){var b=e.target.closest("[data-a],[data-k]");if(!b)return;var a=b.dataset.a;
-  if(b.dataset.k==="unit"){if(b.getAttribute("aria-pressed")!=="true"){D.getElementById("unit").click();paint();}return;}
-  if(b.dataset.k==="still"){if(b.getAttribute("aria-pressed")!=="true"){put("ep-ghar-still",b.dataset.v==="1"?"1":null);location.reload();}return;}
-  if(a==="close")shut(mn);else if(a==="me"){shut(mn);ask();}else if(a==="set"){open=!open;paint();mn.querySelector('[data-a="set"]').focus();}
-  else if(a==="lang")epGharLang(window.epEN?"ne":"en");else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}
-  else if(a==="del"){if(b._sure){put(KEY,null);put("ep-ghar-saved",null);put("ep-ghar",null);location.reload();}else{b._sure=1;b.textContent="साँच्चै मेटाउने? फेरि थिच्नुस्";}}});
-bar.querySelector(".op").addEventListener("click",function(){open=false;paint();show(mn);});bar.querySelector(".me").addEventListener("click",function(){ask();});
+mn.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a;
+  if(a==="close")shut(mn);else if(a==="me"){shut(mn);ask();}else if(a==="set"){shut(mn);settings();}
+  else if(a==="lang")epGharLang(window.epEN?"ne":"en");else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}});
+bar.querySelector(".op").addEventListener("click",function(){paint();show(mn);});bar.querySelector(".me").addEventListener("click",function(){ask();});
 paint();
 // once in a visit, after the opening pictures; never over a choice somebody sent or picked in the gallery
 if(page==="ghar"&&!who()&&!window.epQuiet&&!visit("ep-asked")){
-  var go=function(){if(who()||ms.open||mn.open||visit("ep-asked"))return;visit("ep-asked","1");ask();};
+  var go=function(){if(who()||ms.open||mn.open||sd.open||visit("ep-asked"))return;visit("ep-asked","1");ask();};
   if(D.querySelector(".epin0"))D.addEventListener("epintroclose",function(){setTimeout(go,600);},{once:true});else setTimeout(go,6000);
 }
 })();
