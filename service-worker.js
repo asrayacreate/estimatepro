@@ -3,7 +3,7 @@
    cache-first for static assets (icons, fonts, Excel engine). */
 const CACHE = "estimatepro-v23";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=23", "lang-ne.js?v=23", "house.js?v=23", "ghar-more.js?v=23", "ghar-menu.js?v=23", "intro.js?v=23", "menu.js?v=23", "manifest.json",
+const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=23", "ghar-lang.js?v=23", "lang-ne.js?v=23", "house.js?v=23", "ghar-more.js?v=23", "ghar-menu.js?v=23", "intro.js?v=23", "menu.js?v=23", "manifest.json",
   "ghar-img/prerak-2-6.webp", "ghar-img/towerb-2-6.webp", "ghar-img/prerak-1-6.webp",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
