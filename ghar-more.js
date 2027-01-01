@@ -3,6 +3,7 @@
 (function(){
 "use strict";
 var TEL=["9801069733","9855069733"],MON=["जनवरी","फेब्रुअरी","मार्च","अप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"];
+var epT=window.epT||function(s){return s;};
 function day(t){var d=new Date(t);return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear();}
 function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
@@ -29,8 +30,8 @@ function pdfFile(jpg,links){ // smallest PDF that holds one picture and tappable
 function draw(c,img){
   var cv=document.createElement("canvas");cv.width=Math.round(W*Z);cv.height=Math.round(H*Z);
   var g=cv.getContext("2d"),L=70,R=W-70,y=0,links=[];g.scale(Z,Z);g.fillStyle="#fff";g.fillRect(0,0,W,H);g.textBaseline="alphabetic";
-  function t(s,x,yy,px,wt,col,al){g.font=(wt||400)+" "+px+"px "+F;g.fillStyle=col||"#17252b";g.textAlign=al||"left";g.fillText(s,x,yy);return g.measureText(s).width;}
-  function wrap(s,x,yy,px,w,lh,col){g.font="400 "+px+"px "+F;var line="";s.split(" ").forEach(function(v){var q=line?line+" "+v:v;if(g.measureText(q).width>w&&line){t(line,x,yy,px,400,col);yy+=lh;line=v;}else line=q;});t(line,x,yy,px,400,col);return yy+lh;}
+  function t(s,x,yy,px,wt,col,al){s=epT(s);g.font=(wt||400)+" "+px+"px "+F;g.fillStyle=col||"#17252b";g.textAlign=al||"left";g.fillText(s,x,yy);return g.measureText(s).width;}
+  function wrap(s,x,yy,px,w,lh,col){s=epT(s);g.font="400 "+px+"px "+F;var line="";s.split(" ").forEach(function(v){var q=line?line+" "+v:v;if(g.measureText(q).width>w&&line){t(line,x,yy,px,400,col);yy+=lh;line=v;}else line=q;});t(line,x,yy,px,400,col);return yy+lh;}
   t("मैले रोजेको घर",L,112,52,800);t(day(Date.now()),R,80,25,600,"#52636a","right");t("प्रेरक मल्टिपर्पज प्रा. लि.",R,114,25,700,"#a63f27","right");
   y=146;
   if(img){var hh=c.A?575:687,ww=R-L,s=Math.max(ww/img.naturalWidth,hh/img.naturalHeight),sw=ww/s,sh=hh/s;g.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)*.12,sw,sh,L,y,ww,hh);y+=hh;}
@@ -72,7 +73,7 @@ async function send(b){
   try{f=await pdf();}catch(e){b.disabled=false;b.textContent="PDF बनेन, \"छाप्ने\" थिच्नुस्";return;}
   b.disabled=false;b.innerHTML=was;
   if(navigator.canShare&&navigator.canShare({files:[f]})){
-    try{await navigator.share({files:[f],title:"मैले रोजेको घर"});}
+    try{await navigator.share({files:[f],title:epT("मैले रोजेको घर")});}
     catch(e){if(e.name==="NotAllowedError")b.textContent="PDF तयार भयो, सेयर गर्न फेरि थिच्नुस्";else if(e.name!=="AbortError")down(f);}
   }else{down(f);b.textContent="PDF डाउनलोड भयो, मन लागेको एपबाट पठाउनुस्";}
 }
