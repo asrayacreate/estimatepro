@@ -75,8 +75,8 @@ async function send(b){
   b.disabled=false;b.innerHTML=was;
   if(navigator.canShare&&navigator.canShare({files:[f]})){
     try{await navigator.share({files:[f],title:"घरको अनुमानित खर्च"});}
-    catch(e){if(e.name==="NotAllowedError")b.textContent="PDF तयार भयो, पठाउन फेरि थिच्नुस्";else if(e.name!=="AbortError")down(f);}
-  }else{down(f);b.textContent="PDF डाउनलोड भयो, Viber मा जोडेर पठाउनुस्";}
+    catch(e){if(e.name==="NotAllowedError")b.textContent="PDF तयार भयो, सेयर गर्न फेरि थिच्नुस्";else if(e.name!=="AbortError")down(f);}
+  }else{down(f);b.textContent="PDF डाउनलोड भयो, मन लागेको एपबाट पठाउनुस्";}
 }
 
 /* ---------- saved estimates: kept on this phone; the page tells what changed when Prerak's rates change ---------- */
@@ -121,7 +121,7 @@ function call(){
   done=true;store("ep-ghar-call",Date.now());if(window.epPhoto)epPhoto(rem.firstChild,Object.assign(pic(),{small:1}));rem.hidden=false;
 }
 window.epMore=function(c){
-  var p=$("pdf");if(p){p.hidden=false;p.addEventListener("click",function(){send(p);});var s=$("save");s.hidden=false;s.addEventListener("click",function(){var ok=keep(calc());kept();mark();if(!ok)$("saveN").textContent="यो ब्राउजरमा राख्न मिलेन।";});mark();}
+  var p=$("pdf");if(p){p.hidden=false;$("share").hidden=true;p.addEventListener("click",function(){send(p);});var s=$("save");s.hidden=false;s.addEventListener("click",function(){var ok=keep(calc());kept();mark();if(!ok)$("saveN").textContent="यो ब्राउजरमा राख्न मिलेन।";});mark();}
   if(!(c.A||c.b))rem.hidden=true;
   if(!done&&window.IntersectionObserver&&$("acts")){if(eye)eye.disconnect();eye=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){eye.disconnect();clearTimeout(timer);timer=setTimeout(call,900);}},{rootMargin:"0px 0px -140px 0px"});eye.observe($("acts"));}
 };
