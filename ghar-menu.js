@@ -12,7 +12,7 @@ function digits(s){return String(s).replace(/[०-९]/g,function(c){return c.ch
 function clean(s){return String(s||"").replace(/\s+/g," ").trim().slice(0,60);}
 window.epWho=function(){var w=who();return w?"\nनाम: "+w.name+"\nफोन: "+w.phone+(w.place?"\nठेगाना: "+w.place:""):"";};
 var I={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',keep:'<path d="M6 3h12v18l-6-4-6 4z"/>',set:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/>',
-  chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.9z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',call:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',app:'<path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h1M15 11h1M8 15h2M12 15h1M15 15h1"/>',man:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/>'};
+  lang:'<path d="M4 5h9M8.5 3v2M11 5c-1 4-4 7-7 8M6 8c1 2.5 3 4 5.5 5"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/>',chat:'<path d="M4 20l1.3-4A8 8 0 1 1 8.3 18.9z"/><path d="M8.5 10.5h7M8.5 13.5h4"/>',call:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/>',web:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',app:'<path d="M5 3h14v18H5zM8 7h8M8 11h2M12 11h1M15 11h1M8 15h2M12 15h1M15 15h1"/>',man:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.5-7 8-7s8 2 8 7"/>'};
 function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+"</svg>";}
 var st=D.createElement("style");st.textContent=
   ".mbar{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid #d3dcda;padding-top:env(safe-area-inset-top)}.mbar div{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}"+
@@ -68,14 +68,14 @@ function btn(i,t,a){return '<button type="button" data-a="'+a+'">'+ic(i)+"<span>
 function seg(t,k,v,o){return "<p>"+t+'</p><div class="sg" role="group" aria-label="'+t+'">'+o.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="'+(x[0]===v)+'">'+x[1]+"</button>";}).join("")+"</div>";}
 function kept(){try{return JSON.parse(get("ep-ghar-saved")).length;}catch(e){return 0;}}
 function paint(){
-  var w=who(),k=kept(),wa=D.getElementById("wa"),meter=page==="ghar"&&/फिटमा/.test((D.getElementById("unit")||{}).textContent||"");
+  var w=who(),k=kept(),wa=D.getElementById("wa"),meter=page==="ghar"&&S.m;
   var me=bar.querySelector(".me");if(w)me.textContent=Array.from(w.name)[0].toUpperCase();else me.innerHTML=ic("man");
   mn.innerHTML='<div class="hd"><button type="button" class="cl" data-a="close" aria-label="मेनु बन्द गर्ने">×</button><b></b><small></small><button type="button" class="ed" data-a="me"></button></div><nav>'+
     (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("grid","घरका नमुनाहरू","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
-    btn("set","सेटिङ्स","set")+'<div class="se"'+(open?"":" hidden")+">"+(page==="ghar"?seg("घरको नाप","unit",meter?"m":"f",[["f","फिट"],["m","मिटर"]]):"")+seg("चित्र आफैँ चल्ने","still",get("ep-ghar-still")==="1"?"1":"0",[["0","चल्ने"],["1","नचल्ने"]])+(w||k?'<button type="button" class="del" data-a="del">मेरो विवरण र राखेका घर मेटाउने</button>':"")+"</div><hr>"+
+    btn("lang",window.epEN?"नेपालीमा हेर्ने":"English","lang")+btn("set","सेटिङ्स","set")+'<div class="se"'+(open?"":" hidden")+">"+(page==="ghar"?seg("घरको नाप","unit",meter?"m":"f",[["f","फिट"],["m","मिटर"]]):"")+seg("चित्र आफैँ चल्ने","still",get("ep-ghar-still")==="1"?"1":"0",[["0","चल्ने"],["1","नचल्ने"]])+(w||k?'<button type="button" class="del" data-a="del">मेरो विवरण र राखेका घर मेटाउने</button>':"")+"</div><hr>"+
     link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
     (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","./")+"</nav>";
-  mn.querySelector(".hd b").textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
+  var hb=mn.querySelector(".hd b"),hs=mn.querySelector(".hd small");if(w){hb.dataset.raw=hs.dataset.raw="";}hb.textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
   mn.querySelector('[data-a="set"]').setAttribute("aria-expanded",open);
 }
 function to(id){shut(mn);var e=D.getElementById(id);if(e)setTimeout(function(){e.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});},30);}
@@ -83,7 +83,7 @@ mn.addEventListener("click",function(e){var b=e.target.closest("[data-a],[data-k
   if(b.dataset.k==="unit"){if(b.getAttribute("aria-pressed")!=="true"){D.getElementById("unit").click();paint();}return;}
   if(b.dataset.k==="still"){if(b.getAttribute("aria-pressed")!=="true"){put("ep-ghar-still",b.dataset.v==="1"?"1":null);location.reload();}return;}
   if(a==="close")shut(mn);else if(a==="me"){shut(mn);ask();}else if(a==="set"){open=!open;paint();mn.querySelector('[data-a="set"]').focus();}
-  else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}
+  else if(a==="lang")epGharLang(window.epEN?"ne":"en");else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}
   else if(a==="del"){if(b._sure){put(KEY,null);put("ep-ghar-saved",null);put("ep-ghar",null);location.reload();}else{b._sure=1;b.textContent="साँच्चै मेटाउने? फेरि थिच्नुस्";}}});
 bar.querySelector(".op").addEventListener("click",function(){open=false;paint();show(mn);});bar.querySelector(".me").addEventListener("click",function(){ask();});
 paint();
