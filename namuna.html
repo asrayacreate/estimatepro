@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<script src="gallery.js?v=23"></script>
-<script src="ghar-lang.js?v=23"></script>
+<script src="gallery.js?v=24"></script>
+<script src="ghar-lang.js?v=24"></script>
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f}
   *{box-sizing:border-box}[hidden]{display:none!important}
@@ -43,6 +43,7 @@
   dialog{border:0;padding:0;margin:auto;width:min(760px,100%);max-width:100%;max-height:100%;border-radius:16px;background:#fff;color:inherit;overflow:auto}dialog::backdrop{background:rgba(14,24,29,.8)}
   .big{position:relative;aspect-ratio:16/10;background:#b4c9d8;overflow:hidden}.big video{width:100%;height:100%;object-fit:contain;background:#10191d;display:block}
   .x{position:absolute;z-index:3;right:10px;top:10px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(20,34,40,.82);color:#fff;font-size:28px;line-height:1}
+  .lk{position:absolute;z-index:3;left:10px;top:10px;min-height:44px;border:0;border-radius:999px;background:rgba(20,34,40,.82);color:#fff;font-size:16px;font-weight:700;padding:7px 15px 5px}
   .nx{position:absolute;z-index:3;top:50%;margin-top:-24px;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.88);font-size:28px;line-height:1}#pv{left:10px}#nx{right:10px}
   .tx{padding:14px 16px 16px}.tx h2{margin:0 0 10px;font-size:23px;line-height:1.25;font-weight:800}
   .fl{display:flex;align-items:center;gap:6px;margin:0 0 12px}.fl span{font-weight:700;font-size:16px;white-space:nowrap}
@@ -52,22 +53,22 @@
 </style>
 </head>
 <body>
-<header><div class="in"><h1 id="h1">घरका नमुनाहरू</h1><p id="sub"></p></div></header>
+<header><div class="in"><h1 id="h1">ग्यालरी</h1><p id="sub"></p></div></header>
 <main class="in">
   <div class="fd" id="fd" role="group" hidden></div>
   <div class="gr" id="gr" role="group"></div>
   <div class="gd" id="gd"></div>
   <p class="note" id="note"></p>
 </main>
-<dialog id="dg" aria-labelledby="nm"><div class="big"><div id="pic" style="position:absolute;inset:0"></div><button type="button" class="x" id="x">×</button><button type="button" class="nx" id="pv">‹</button><button type="button" class="nx" id="nx">›</button></div>
+<dialog id="dg" aria-labelledby="nm"><div class="big"><div id="pic" style="position:absolute;inset:0"></div><button type="button" class="x" id="x">×</button><button type="button" class="lk" id="lk" hidden></button><button type="button" class="nx" id="pv">‹</button><button type="button" class="nx" id="nx">›</button></div>
   <div class="tx"><h2 id="nm"></h2><div class="fl" id="fl" role="group"></div><a class="btn" id="go"></a></div></dialog>
-<script src="house.js?v=23"></script>
+<script src="house.js?v=24"></script>
 <script>
 "use strict";
 /* The folders of the one gallery (gallery.js): house samples, and Prerak's own sites once they have pictures. */
 let EN=false;try{EN=localStorage.getItem("ep-lang")==="en";}catch(e){}
-const T=EN?{h:"House samples",sub:"Tap a house to see it bigger, from 1 to 3 storeys.",all:"All",p:"Premium",s:"Standard",o:"Other designs",running:"Sites in progress",done:"Completed sites",signed:"Signed sites",n:"pictures",fl:"Storeys",go:"Choose this house",note:"These are our own sample pictures, not photos of finished houses. A house's style does not change its rate.",site:"Photos from Prerak's own sites.",x:"Close",pv:"Previous",nx:"Next",f:n=>n+(n>1?" storeys":" storey")}
- :{h:"घरका नमुनाहरू",sub:"घर छुनुस्, ठूलो देखिन्छ। 1 देखि 3 तलासम्म हेर्न मिल्छ।",all:"सबै",p:"प्रिमियम",s:"स्ट्यान्डर्ड",o:"अरू डिजाइन",running:"चलिरहेका साइट",done:"सम्पन्न साइट",signed:"सम्झौता भएका साइट",n:"वटा",fl:"कति तला?",go:"यो घर रोज्ने",note:"यी चित्र नमुना हुन्, बनिसकेका घरका फोटो होइनन्। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, खर्चको स्तर होइन।",site:"प्रेरकका आफ्नै साइटका फोटो।",x:"बन्द गर्ने",pv:"अघिल्लो",nx:"अर्को",f:n=>n+" तला"};
+const T=EN?{g:"Gallery",h:"House samples",sub:"Tap a house to see it bigger, from 1 to 3 storeys.",all:"All",p:"Premium",s:"Standard",o:"Other designs",running:"Sites in progress",done:"Completed sites",signed:"Signed sites",n:"pictures",fl:"Storeys",go:"Choose this house",note:"These are our own sample pictures, not photos of finished houses. A house's style does not change its rate.",site:"Photos from Prerak's own sites.",x:"Close",pv:"Previous",nx:"Next",f:n=>n+(n>1?" storeys":" storey")}
+ :{g:"ग्यालरी",h:"घरका नमुनाहरू",sub:"घर छुनुस्, ठूलो देखिन्छ। 1 देखि 3 तलासम्म हेर्न मिल्छ।",all:"सबै",p:"प्रिमियम",s:"स्ट्यान्डर्ड",o:"अरू डिजाइन",running:"चलिरहेका साइट",done:"सम्पन्न साइट",signed:"सम्झौता भएका साइट",n:"वटा",fl:"कति तला?",go:"यो घर रोज्ने",note:"यी चित्र नमुना हुन्, बनिसकेका घरका फोटो होइनन्। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, खर्चको स्तर होइन।",site:"प्रेरकका आफ्नै साइटका फोटो।",x:"बन्द गर्ने",pv:"अघिल्लो",nx:"अर्को",f:n=>n+" तला"};
 const $=id=>document.getElementById(id),A=window.EP_GALLERY||{houses:[],sites:{}},nm=o=>EN&&o.en||o.name||"";
 document.documentElement.lang=EN?"en":"ne";
 const F=[{k:"houses",t:T.h,l:A.houses}].concat(["running","done","signed"].map(k=>({k,t:T[k],l:(A.sites||{})[k]||[]}))).filter(f=>f.l.length);
@@ -76,7 +77,7 @@ try{const s=JSON.parse(localStorage.getItem("ep-ghar"));if(s&&[1,1.5,2,2.5,3].in
 const list=()=>fo.l.filter(o=>!gr||o.group===gr);
 function thumb(el,o){if(fo.k==="houses"||o.id){epPhoto(el,{m:o.id,f:2,small:1});return;}const i=new Image();i.loading="lazy";i.className="pic";i.alt="";i.src=o.photo;el.appendChild(i);}
 function draw(){
-  $("h1").textContent=fo.t;const H=fo.k==="houses";$("sub").textContent=H?T.sub:"";$("note").textContent=H?T.note:T.site;
+  $("h1").textContent=T.g;const H=fo.k==="houses";$("sub").textContent=H?T.sub:"";$("note").textContent=H?T.note:T.site;
   document.querySelectorAll("#fd button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===fo.k));
   $("gr").hidden=!H;$("gr").innerHTML="";
   if(H)["","p","s","o"].forEach(g=>{const n=g?fo.l.filter(o=>o.group===g).length:fo.l.length;if(!n)return;const b=document.createElement("button");b.type="button";b.textContent=(g?T[g]:T.all)+" "+n;b.setAttribute("aria-pressed",g===gr);b.onclick=()=>{gr=g;draw();};$("gr").appendChild(b);});
@@ -88,9 +89,13 @@ function show(){
   if(o.video){p.className="";p._u=null;p.innerHTML="";const w=document.createElement("video");w.controls=true;w.playsInline=true;w.preload="metadata";if(o.photo)w.poster=o.photo;w.src=o.video;p.appendChild(w);}
   else if(H){if(v){p.innerHTML="";p._u=null;}epPhoto(p,{m:o.id,f:fl,k:6,alt:nm(o)+(o.photo?"":", "+T.f(fl))});}
   else{p.innerHTML="";const i=new Image();i.className="pic";i.alt=nm(o);i.src=o.photo;p.appendChild(i);}
+  $("lk").hidden=!H||!!o.photo||!window.epSetLook||!epLookReady(fl);if(H&&window.epLookOf)$("lk").textContent=(EN?"Theme: ":"थिम: ")+LK[epLookOf(o.id)];
   $("fl").hidden=!H||!!o.photo;$("go").hidden=!H;$("go").href="ghar?m="+encodeURIComponent(o.id||"")+"&t="+fl;
   document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===fl));
 }
+const LK=EN?{d:"Day",e:"Evening",n:"Night"}:{d:"दिन",e:"साँझ",n:"रात"};
+$("lk").onclick=()=>epSetLook({d:"e",e:"n",n:"d"}[epLookOf(list()[at].id)]);
+document.addEventListener("eplook",()=>{draw();if($("dg").open)show();});
 function open_(i){at=i;const d=$("dg");if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");}show();}
 $("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));document.title=T.h+(EN?" | Prerak, Hetauda":" | प्रेरक, हेटौँडा");
 $("fl").innerHTML="<span>"+T.fl+"</span>"+[1,1.5,2,2.5,3].map(n=>'<button type="button" data-v="'+n+'">'+n+"</button>").join("");$("fl").setAttribute("aria-label",T.fl);
@@ -101,6 +106,6 @@ document.addEventListener("keydown",e=>{if(!$("dg").open)return;if(e.key==="Arro
 if(F.length>1){$("fd").hidden=false;F.forEach(f=>{const b=document.createElement("button");b.type="button";b.dataset.k=f.k;const i=document.createElement("i"),t=document.createElement("b"),s=document.createElement("small");t.textContent=f.t;s.textContent=f.l.length+" "+T.n;b.append(i,t,s);b.onclick=()=>{fo=f;gr="";draw();};$("fd").appendChild(b);const was=fo;fo=f;thumb(i,f.l[0]);fo=was;});}
 if(fo)draw();
 </script>
-<script src="ghar-menu.js?v=23"></script>
+<script src="ghar-menu.js?v=24"></script>
 </body>
 </html>

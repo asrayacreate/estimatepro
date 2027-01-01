@@ -167,7 +167,13 @@
   .lang-btn{border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:13px;padding:10px 12px;border-radius:11px;cursor:pointer;flex:none}
   .ghar-link{display:block;text-decoration:none;color:#2a1c00;background:#f6d48f;border-radius:12px;padding:13px 15px;margin:0 0 14px;line-height:1.45}
   .ghar-link b{display:block;font-size:16px}.ghar-link span{font-size:13.5px}
-  .ghar-link.home{margin:16px 0 4px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}.tiles a{display:block;min-width:0;background:#a03a22;color:#fff;border-radius:14px;overflow:hidden;text-decoration:none;padding-bottom:10px;box-shadow:0 6px 18px rgba(19,33,58,.16);transition:transform .12s}.tiles a+a{background:#1f5a45}.tiles a:active{transform:scale(.98)}
+  .tiles img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#b4c9d8}.tiles b{display:block;font-size:16px;line-height:1.3;padding:9px 12px 0}.tiles span{display:block;font-size:13.5px;line-height:1.35;padding:0 12px;opacity:.9}
+  #sbNav .nav-item.nav-gal{background:linear-gradient(180deg,#2a7359,#1f5a45)!important;box-shadow:0 4px 0 #123b2c,0 8px 18px rgba(0,0,0,.28)!important;margin-top:0}#sbNav .nav-item.nav-gal:active{box-shadow:0 1px 0 #123b2c!important}#sbNav .nav-item.nav-set{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;margin:0 0 12px;padding:8px 12px;border-radius:13px;background:rgba(255,255,255,.1);color:#fff;font-size:17px;font-weight:700}.nav-gal small{color:#cfe8dc}
+  .gear{width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}.gear svg{width:23px;height:23px}
+  .set-m{width:min(440px,100%);padding:20px 20px calc(20px + env(safe-area-inset-bottom))}.set-h{display:flex;align-items:center;justify-content:space-between}.set-h h2{font-size:22px;font-weight:750}.set-h button{width:46px;height:46px;border:0;background:none;font-size:28px;line-height:1;color:inherit;cursor:pointer;margin:-8px -10px -8px 0}
+  .set-m p{font-weight:700;font-size:15px;margin:16px 0 8px}.set-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.set-g button,.set-r button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:2px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:11px;font:inherit;font-size:15.5px;font-weight:650;cursor:pointer;padding:6px 10px}.set-g button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.set-g i{width:20px;height:20px;border-radius:50%;flex:none}
+  .set-r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
   a.nav-item{text-decoration:none}
   #sbNav .nav-ghar{background:linear-gradient(180deg,#bd4c31,#a03a22);color:#fff;margin:2px 0 12px;padding:8px;gap:12px;border-radius:13px;box-shadow:0 4px 0 #6f2614,0 8px 18px rgba(0,0,0,.28);min-height:74px}#sbNav .nav-ghar:active{transform:translateY(3px);box-shadow:0 1px 0 #6f2614}
   .nav-ghar .nm{white-space:normal;line-height:1.3}.nav-ghar b{display:block;font-weight:700;font-size:16px}.nav-ghar small{display:block;font-size:13.5px;color:#ffe3c4}
@@ -1313,6 +1319,7 @@
   .lg-form .made{padding-bottom:44px}
   .lg-tick{position:fixed;left:0;right:0;bottom:0;z-index:3}
   .lg-form .ghar-link{background:#a63f27;color:#fff;padding:15px 16px;margin-bottom:18px;transition:transform .12s}.lg-form .ghar-link:active{transform:scale(.98)}
+  .lg-gal{display:block;text-align:center;border:2px solid #1f5a45;color:#1f5a45;border-radius:12px;padding:11px 12px 9px;font-weight:700;font-size:16px;text-decoration:none;margin:-8px 0 18px}
   .lg-form .ghar-link b{font-size:18px}.lg-form .ghar-link span{font-size:14.5px;color:#ffe3d6}
   .home-hero{background:linear-gradient(100deg,#e4eef4 30%,#a9c8e2);color:#17252b;box-shadow:none;padding:24px;min-height:290px}
   .home-hero::before,.home-hero::after{display:none}
@@ -1416,12 +1423,15 @@
             <p id="homeTag"></p>
           </div>
         </div>
+        <div class="tiles">
+          <a href="ghar"><img src="ghar-img/prerak-2-6.webp" alt="" loading="lazy" width="960" height="600"><b>Rough cost of a house</b><span>With photos and models</span></a>
+          <a href="namuna"><img src="ghar-img/stoneb-2-6.webp" alt="" loading="lazy" width="960" height="600"><b>Gallery</b><span>Photos of house samples</span></a>
+        </div>
         <div class="dash-metrics" id="homeStats"></div>
         <div class="dash-2col">
           <div class="dash-panel"><div class="dash-pt">Quotation Status <span class="tot" id="chartTot"></span></div><div id="homeChart"></div></div>
           <div class="dash-panel"><div class="dash-pt">Recent Projects</div><div id="homeRecent"></div></div>
         </div>
-        <a class="ghar-link home" href="ghar"><b>घरको मोटामोटी खर्च</b><span>नाप, तला र मोडल रोजेर प्रेरकलाई सोध्नुस् →</span></a>
         <div class="home-sec-t">Start an estimate</div>
         <div class="launch-grid" id="launchGrid"></div>
         <div class="home-actions">
@@ -1667,6 +1677,7 @@
       <h2 id="lgTitle">Welcome 👋</h2>
       <div class="lg-sub" id="lgSub">Set up your access — everything stays on this device.</div>
       <a class="ghar-link" href="ghar"><b>घर बनाउँदै हुनुहुन्छ?</b><span>घर रोज्नुस् र कति खर्च लाग्छ सोध्नुस् →</span></a>
+      <a class="lg-gal" href="namuna">घरका नमुनाको ग्यालरी हेर्नुस्</a>
       <div class="lg-or no-tr">ठेकेदार वा इन्जिनियर भए नाम लेखेर भित्र जानुस्</div>
       <div class="lg-field" id="lgNameField"><label>Your name</label><input id="lgName" autocomplete="name" placeholder="e.g. Ramesh Thapa"></div>
       <button class="lg-enter" id="lgEnter"><span id="lgEnterTxt">Enter</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -1675,6 +1686,16 @@
     </div>
   </div>
   <div class="lg-tick" data-ticker></div>
+</div>
+
+<!-- ============ Settings ============ -->
+<div class="overlay center" id="setOverlay" role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="modal set-m">
+    <div class="set-h"><h2 id="setT">Settings</h2><button type="button" id="setClose" aria-label="Close">×</button></div>
+    <p>Theme</p><div class="set-g no-tr" id="setThemes"></div>
+    <p>Language</p><div class="set-g no-tr" id="setLang"></div>
+    <div class="set-r"><button type="button" id="setProfile">Company Profile</button><button type="button" id="setHelp">Help</button></div>
+  </div>
 </div>
 
 <!-- ============ Help / Quick Guide ============ -->
@@ -1918,8 +1939,8 @@
   </div>
 </div>
 
-<script src="lang-ne.js?v=23"></script>
-<script src="menu.js?v=23"></script>
+<script src="lang-ne.js?v=24"></script>
+<script src="menu.js?v=24"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -2217,6 +2238,15 @@ function renderNav(){
   gh.innerHTML=`<img src="ghar-img/prerak-2-t.webp" alt="" width="84" height="62"><span class="nm"><b>Rough cost of a house</b><small>With photos and models</small></span>`;
   gh.firstChild.addEventListener("error",function(){this.outerHTML=navPic("ghar",'<path d="M3 11l9-8 9 8M5 10v11h14V10M9 15h6M9 12h6"/>');});
   sbNav.appendChild(gh);
+  // the gallery and the settings have entries of their own
+  const gl=document.createElement("a");gl.className="nav-item nav-ghar nav-gal";gl.href="namuna";
+  gl.innerHTML=`<img src="ghar-img/stoneb-2-t.webp" alt="" width="84" height="62"><span class="nm"><b>Gallery</b><small>Photos of house samples</small></span>`;
+  gl.firstChild.addEventListener("error",function(){this.outerHTML=navPic("ghar",'<path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M15.5 9.5v.1"/>');});
+  sbNav.appendChild(gl);
+  const se=document.createElement("button");se.className="nav-item nav-set";se.id="navSet";
+  se.innerHTML=`<span class="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></span><span class="nm">Settings</span>`;
+  se.addEventListener("click",openSettings);
+  sbNav.appendChild(se);
   // Manage: Projects / Clients / Templates
   const manage=navGroup("Manage",7);
   [["Projects",'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',openProjects,"projects"],
@@ -2253,8 +2283,21 @@ function renderNav(){
     td.appendChild(d);
   });
 }
+/* Settings: the colour theme and the language (both also outside: the dots under the menu, the button at the top) */
+function openSettings(){
+  document.body.classList.remove("nav-open");const o=document.getElementById("setOverlay"),en=window.epLang==="en";
+  document.getElementById("setThemes").innerHTML=Object.entries(THEMES).map(([k,t])=>`<button type="button" data-th="${k}" aria-pressed="${(profile.theme||"prerak")===k}"><i style="background:${t.accent}"></i>${({prerak:["नीलो","Blue"],teal:["फिरोजा","Teal"],emerald:["हरियो","Green"],plum:["प्याजी","Plum"]})[k][en?1:0]}</button>`).join("");
+  document.getElementById("setLang").innerHTML=[["ne","नेपाली"],["en","English"]].map(l=>`<button type="button" data-la="${l[0]}" aria-pressed="${(en?"en":"ne")===l[0]}">${l[1]}</button>`).join("");
+  o.classList.add("open");
+}
+{const o=document.getElementById("setOverlay");o.addEventListener("click",e=>{const b=e.target.closest("button");
+  if(e.target===o||(b&&b.id==="setClose")){o.classList.remove("open");return;}if(!b)return;
+  if(b.dataset.th){profile.theme=b.dataset.th;saveProfile();applyTheme();renderNav();openSettings();}
+  else if(b.dataset.la){if(b.getAttribute("aria-pressed")!=="true"){save();window.epSetLang&&epSetLang(b.dataset.la);}}
+  else if(b.id==="setProfile"){o.classList.remove("open");openProfile(false);}
+  else if(b.id==="setHelp"){o.classList.remove("open");document.getElementById("helpBtn").click();}});}
 // so that the homeowner's page knows it was opened from here and shows "back to the app"
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('a[href="ghar"]'))try{sessionStorage.setItem("ep-from-app","1");}catch(x){}});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('a[href="ghar"],a[href="namuna"]'))try{sessionStorage.setItem("ep-from-app","1");}catch(x){}});
 function goCat(key){
   state.cat=key;save();
   sbNav.querySelectorAll(".nav-item").forEach(t=>t.setAttribute("aria-current",(t.dataset.key||(t.classList.contains('nav-home')?'home':''))===key));
@@ -4744,9 +4787,9 @@ if('serviceWorker' in navigator){
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
 })();
 </script>
-<script src="intro.js?v=23"></script>
-<script src="gallery.js?v=23"></script>
-<script src="house.js?v=23"></script>
+<script src="intro.js?v=24"></script>
+<script src="gallery.js?v=24"></script>
+<script src="house.js?v=24"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){

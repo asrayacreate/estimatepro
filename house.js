@@ -292,10 +292,18 @@ var st=document.createElement("style");st.textContent=
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
 document.head.appendChild(st);
 function floors(f){f=parseFloat(f)||1;return FL.reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a;});}
+/* The look ("थिम"): day, evening or night. Kept in "ep-look"; without a choice every house keeps the light it was drawn in
+   (group o by day, the others in the evening), so only the other two have a picture of their own: <model>-<storeys>-6<d|e|n>.webp */
+var LOOKS={d:1,e:1,n:1},LOOKF=[2];
+function getLook(){try{var l=localStorage.getItem("ep-look");return LOOKS[l]?l:"";}catch(e){return "";}}
+window.epLook=getLook;window.epLookReady=function(f){return LOOKF.indexOf(floors(f))>=0;};
+window.epSetLook=function(l){try{if(LOOKS[l])localStorage.setItem("ep-look",l);else localStorage.removeItem("ep-look");}catch(e){}document.dispatchEvent(new Event("eplook"));};
+window.epLookOf=function(m){return getLook()||(BY[m]&&(BY[m].group||"o")==="o"?"d":"e");};
+function lit(o){var l=getLook();return l&&BY[o.m]&&LOOKF.indexOf(floors(o.f))>=0&&l!==((BY[o.m].group||"o")==="o"?"d":"e")?l:"";}
 function photo(m){return !!(BY[m]&&BY[m].photo);}
 function src(o){
   if(photo(o.m)){if(o.small||o.k===undefined||+o.k>5)return BY[o.m].photo;o=Object.assign({},o,{m:BY[o.m].like||"sada"});} // an uploaded photo has no stages of its own
-  return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+".webp";}
+  return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+(o.plain||!(o.small||+o.k===6)?"":lit(o))+".webp";}
 window.epPhoto=function(el,o){
   o=Object.assign({m:"prerak",f:1,k:6},o);var u=src(o);
   if(!el.classList.contains("eppic"))el.classList.add("eppic");
@@ -306,7 +314,7 @@ window.epPhoto=function(el,o){
     if(el._svg){el._svg.remove();el._svg=el._h=null;el.classList.remove("epd");}
     film(el,o);im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
   im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
-  im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
+  im.onerror=function(){if(el._u!==u){im.remove();return;}var p=src(Object.assign({},o,{plain:1}));if(p!==u&&im._p!==p){im._p=p;im.src=p;return;}drawn(el,o);};
   el._im=im;el.appendChild(im);im.src=u;
 };
 // an uploaded video plays without sound over its photo, in the big picture only

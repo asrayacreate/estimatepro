@@ -26,7 +26,7 @@ function material(col,pat,o){
   return m;
 }
 window.gharView=function(el){
-  var R,scene,cam,sun,house=null,key="",want=0,view="x",th=0,ph=1.2,dist=20,far=20,mid,raf=0,spin=0,last=0,z=[],msg,cache={};
+  var R,scene,cam,sun,hemi,gnd,mood="",paint="",house=null,key="",want=0,view="x",th=0,ph=1.2,dist=20,far=20,mid,raf=0,spin=0,last=0,z=[],msg,cache={};
   el.style.touchAction="none";
   msg=document.createElement("div");msg.className="v3m";el.appendChild(msg);
   function say(t){msg.textContent=t;msg.hidden=!t;}
@@ -35,8 +35,8 @@ window.gharView=function(el){
     R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
     var c=R.domElement;c.setAttribute("role","img");c.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab";el.insertBefore(c,msg);
     scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(32,1,.5,300);
-    scene.add(new THREE.HemisphereLight(0xdfe9f7,0x8d7c68,.62));sun=new THREE.DirectionalLight(0xffe2ba,.78);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);scene.add(sun.target);
-    var g=new THREE.Mesh(new THREE.CircleGeometry(60,40),new THREE.MeshStandardMaterial({color:new THREE.Color("#a3a88f").convertSRGBToLinear(),roughness:1}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.receiveShadow=true;scene.add(g);
+    hemi=new THREE.HemisphereLight(0xdfe9f7,0x8d7c68,.62);scene.add(hemi);sun=new THREE.DirectionalLight(0xffe2ba,.78);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);scene.add(sun.target);
+    var g=gnd=new THREE.Mesh(new THREE.CircleGeometry(60,40),new THREE.MeshStandardMaterial({color:new THREE.Color("#a3a88f").convertSRGBToLinear(),roughness:1}));g.rotation.x=-Math.PI/2;g.position.y=-.03;g.receiveShadow=true;scene.add(g);
     c.addEventListener("webglcontextlost",function(e){e.preventDefault();say("3D रोकियो। फोटो थिचेर फेरि खोल्नुस्।");});
     hands(c);if(window.ResizeObserver)new ResizeObserver(size).observe(el);else addEventListener("resize",size);
   }
@@ -67,11 +67,24 @@ window.gharView=function(el){
       var ix=new Uint16Array(buf.slice(io,io+h[4]*2));io+=h[4]*2;
       var b=new THREE.BufferGeometry();b.setAttribute("position",new THREE.BufferAttribute(v,3));b.setIndex(new THREE.BufferAttribute(ix,1));b.computeBoundingBox();b.computeBoundingSphere();lo.min(b.boundingBox.min);hi.max(b.boundingBox.max);
       var c=H.c[h[1]],glass=h[0]==="g",mt=glass?new THREE.MeshStandardMaterial({color:0xa9c6d2,transparent:true,opacity:.34,roughness:.08,metalness:.1,depthWrite:false,side:THREE.DoubleSide,flatShading:true}):material(c[0],c[1],/steel|black|cgi/.test(h[1])?{metalness:.35,roughness:.45}:0);
-      var m=new THREE.Mesh(b,mt);m.castShadow=!glass;m.receiveShadow=true;m.userData={p:h[0],lv:h[2],mt:mt,glow:/lamp|glow/.test(h[1])};if(m.userData.glow){mt.emissive=new THREE.Color("#ffce86");mt.emissiveIntensity=.7;}g.add(m);
+      var m=new THREE.Mesh(b,mt);m.castShadow=!glass;m.receiveShadow=true;m.userData={p:h[0],lv:h[2],mt:mt,glow:/lamp|glow/.test(h[1]),wall:h[0]==="w"&&!c[1]&&/^(creamt|white|whitet|peach|ochre|sky|mint|greyt|grwhite|maroon|terr|terra)$/.test(h[1])?c[0]:""};if(m.userData.glow){mt.emissive=new THREE.Color("#ffce86");mt.emissiveIntensity=.7;}g.add(m);
     });
     g.lo=lo;g.hi=hi;g.z=H.z.map(function(q){return q/100;});g.mid=lo.clone().add(hi).multiplyScalar(.5);g.r=hi.clone().sub(lo).length()/2;return g;
   }
   var ghost,solid={};
+  // the light of the day: sky, sun, and how much of it comes from the house itself
+  var MOOD={"":{h:[0xdfe9f7,0x8d7c68,.62],s:[0xffe2ba,.78],p:[-13,15,10],l:.7,g:0,a:.34,b:""},
+    d:{h:[0xeaf3ff,0xa39a86,.74],s:[0xfffaf0,.95],p:[-10,20,12],l:.15,g:0,a:.34,b:"linear-gradient(#6fa9dd,#d6e8f4 72%)"},
+    e:{h:[0xc9c4e0,0x8a6a52,.5],s:[0xffa867,.85],p:[-18,8,9],l:1,g:.35,a:.5,b:"linear-gradient(#5f86b8,#f0c49a 62%,#f3a45c)"},
+    n:{h:[0x8fa6dd,0x2c2a33,.2],s:[0xa9c0ff,.2],p:[-9,16,9],l:1.3,g:.95,a:.72,b:"linear-gradient(#0a1128,#24304f 75%)"}};
+  function lights(){
+    if(!R)return;var M=MOOD[mood]||MOOD[""],lin=function(c,x){c.setHex(x);return c;};
+    lin(hemi.color,M.h[0]);lin(hemi.groundColor,M.h[1]);hemi.intensity=M.h[2];lin(sun.color,M.s[0]);sun.intensity=M.s[1];el.style.background=M.b;
+    if(house)house.children.forEach(function(m){var u=m.userData,t=u.mt;
+      if(u.glow)t.emissiveIntensity=M.l;
+      else if(u.p==="g"){t.emissive.set("#ffc27a");t.emissiveIntensity=M.g;t.opacity=M.a;}
+      if(u.wall){t.color.set(paint||u.wall);t.color.convertSRGBToLinear();}});
+  }
   function look(){
     var room=/[012]/.test(view),i=+view,part=ON[view];
     ghost=ghost||new THREE.MeshBasicMaterial({color:0x5c7480,transparent:true,opacity:.065,depthWrite:false,side:THREE.DoubleSide});
@@ -81,12 +94,12 @@ window.gharView=function(el){
       if(room){m.visible=u.lv<=i&&!(u.p==="b"&&u.lv>=i)&&!(u.p==="s"&&u.lv>i);}
       else if(part){var on=u.p===view;m.material=on?solid[view]:ghost;m.castShadow=on;m.renderOrder=on?0:1;}
     });
-    var c=house.mid,s=house.r*1.25;sun.position.set(c.x-13,c.y+15,c.z+10);sun.target.position.copy(c);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:60});sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
+    var c=house.mid,s=house.r*1.25,P=(MOOD[mood]||MOOD[""]).p;sun.position.set(c.x+P[0],c.y+P[1],c.z+P[2]);sun.target.position.copy(c);Object.assign(sun.shadow.camera,{left:-s,right:s,top:s,bottom:-s,near:1,far:60});sun.shadow.camera.updateProjectionMatrix();R.shadowMap.needsUpdate=true;
   }
   function put(g,fresh_,o){
     if(house)scene.remove(house);house=g;scene.add(g);z=g.z;mid=g.mid.clone();
     if(fresh_){th=o.m==="prerak"?-.5:.5;ph=1.32;far=dist=20;}
-    look();size();if(fresh_&&!still){spin=9000;last=0;}draw();
+    look();lights();size();if(fresh_&&!still){spin=9000;last=0;}draw();
   }
   function show(o,v){
     var n=++want,k=o.m+"-"+floors(o.f),first=!house,nv=v!==view;view=v;
@@ -96,6 +109,6 @@ window.gharView=function(el){
       .then(function(g){if(n!==want)return true;key=k;put(g,first,o);if(/[012]/.test(v)){ph=.72;spin=0;}say("");R.domElement.setAttribute("aria-label","घरको 3D, तानेर घुमाउन मिल्छ");draw();return true;})
       .catch(function(){if(n===want)say("3D खुलेन। इन्टरनेट हेरेर फेरि थिच्नुस्, वा फोटो हेर्नुस्।");return false;});
   }
-  return {show:show,stop:function(){want++;spin=0;if(raf)cancelAnimationFrame(raf);raf=0;},_:function(){return{th:th,ph:ph,dist:dist,house:house,R:R};}};
+  return {show:show,look:function(l,c){mood=l||"";if(c!==undefined)paint=c;if(house){look();lights();draw();}},stop:function(){want++;spin=0;if(raf)cancelAnimationFrame(raf);raf=0;},_:function(){return{th:th,ph:ph,dist:dist,house:house,R:R};}};
 };
 })();
