@@ -410,7 +410,7 @@ function cutShow(v){const e=$("cut");if(!e||!window.epPhoto)return;cutV=v;const 
 function cut(){const k=S.md+"-"+S.fl;if(k!==cutK){cutK=k;cutV=S.md;}cutShow(cutV);clearTimeout(cutT);
   const c=navigator.connection;if(STILL||!MD.length||(c&&c.saveData))return;
   const go=()=>{cutT=setTimeout(()=>{if(!inView($("cut")))return go();
-    const n=cutNext(),key=cutK,im=epPhoto.get({m:n,f:num(S.fl)||1,k:6}),ok=()=>{if(key===cutK)cutShow(n);go();};if(im.decode)im.decode().then(ok,()=>{cutV=n;go();});else ok();},3600);};go();}
+    const n=cutNext(),key=cutK,im=epPhoto.get({m:n,f:num(S.fl)||1,k:6}),ok=()=>{if(key===cutK)cutShow(n);go();};if(im.decode)im.decode().then(ok,()=>{cutV=n;go();});else ok();},3700);};go();}
 let film=!STILL,again=0; // the stages play round and round until one of them is tapped
 function halt(){film=false;clearTimeout(again);again=0;if(stop){stop();stop=null;}}
 function inView(e){if(!e)return false;const r=e.getBoundingClientRect();return !document.hidden&&r.bottom>60&&r.top<innerHeight-120;}
