@@ -169,6 +169,9 @@
   .ghar-link b{display:block;font-size:16px}.ghar-link span{font-size:13.5px}
   .ghar-link.home{margin:16px 0 4px}
   a.nav-item{text-decoration:none}
+  .nav-ghar{background:rgba(246,212,143,.13);color:#fff;margin:4px 0 6px;padding-top:8px;padding-bottom:8px}.nav-ghar:hover{background:rgba(246,212,143,.22)}
+  .nav-ghar .nm{white-space:normal;line-height:1.3}.nav-ghar b{display:block;font-weight:650;font-size:14px}.nav-ghar small{display:block;font-size:12px;color:#f6d48f}
+  .nav-ghar img{width:58px;height:44px;border-radius:7px;object-fit:cover;flex:none;background:#3a4a63}
   .lg-or{font-size:13px;color:#55617a;margin:0 0 12px}
   .rate-date{font-size:13px;margin:0 0 12px;padding:9px 12px;border-radius:9px;background:#e8f3ec;color:#1c5a35}.rate-date.old{background:#fdf1dc;color:#7a4b00}
   .boq-btn{border:none;background:var(--navy);color:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:11px 18px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.15s;box-shadow:0 4px 14px rgba(26,58,110,.25)}
@@ -2211,7 +2214,8 @@ function renderNav(){
   sbNav.appendChild(home);
   // the homeowner's page: a page of its own, with a way back
   const gh=document.createElement("a");gh.className="nav-item nav-ghar";gh.href="ghar";
-  gh.innerHTML=`${navPic("ghar",'<path d="M3 11l9-8 9 8M5 10v11h14V10M9 15h6M9 12h6"/>')}<span class="nm">Rough cost of a house</span>`;
+  gh.innerHTML=`<img src="ghar-img/prerak-2-t.webp" alt="" width="58" height="44"><span class="nm"><b>Rough cost of a house</b><small>With photos and models</small></span>`;
+  gh.firstChild.addEventListener("error",function(){this.outerHTML=navPic("ghar",'<path d="M3 11l9-8 9 8M5 10v11h14V10M9 15h6M9 12h6"/>');});
   sbNav.appendChild(gh);
   // Manage: Projects / Clients / Templates
   const manage=navGroup("Manage",7);
