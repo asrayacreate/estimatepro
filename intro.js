@@ -1,13 +1,13 @@
-/* Pictures that slide by the first time the app is opened: what it can do, in four steps.
-   Shown once on a device, closed with one tap; epIntro(true) shows them again (Quick Guide). */
+/* Pictures that slide by each time the app is opened: who to ask for a house, and what the app can do.
+   Once in a visit, closed with one tap, and switched off in Settings (ep-intro-off); epIntro(true) shows them on request. */
 (function(){
 "use strict";
-var HERE=/\/ghar(\.html)?$/.test(location.pathname),KEY=HERE?"ep_intro_g":"ep_intro_1",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,EACH=4200;
+var HERE=/\/ghar(\.html)?$/.test(location.pathname),KEY="ep-intro-at",AWAY=18e5,still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,EACH=4200;
 var S=[
+  {h:"घर बनाउँदै हुनुहुन्छ?",p:"प्रेरकलाई सम्पर्क गर्नुहोस्, घर र इन्टेरियर दुवै",e:"Building a house? Talk to Prerak",pics:["ghar-img/stoneb-2-6.webp","ghar-img/prerak-2-6.webp","ghar-img/porch-2-6.webp"],call:1},
   {h:"आफ्नो घर रोज्नुस्",p:"24 थरी नेपाली घर, 1 देखि 3 तलासम्म",e:"Pick a house you like",pics:["ghar-img/towerb-2-6.webp","ghar-img/jaali-2-6.webp","ghar-img/sada-2-6.webp"]},
   {h:"घुमाएर हेर्नुस्",p:"कोठा, पिलर, बिम र स्ल्याब छुट्टाछुट्टै",e:"Turn it with a finger in 3D",pics:["ghar-img/intro-3d-1.webp","ghar-img/intro-3d-2.webp","ghar-img/intro-3d-3.webp","ghar-img/intro-3d-4.webp"]},
-  {h:"खर्च सोध्नुस्",p:"नाप, तला र स्तर रोजेर प्रेरकलाई पठाउनुस्",e:"Ask Prerak what it costs",pics:["ghar-img/prerak-2-1.webp","ghar-img/prerak-2-2.webp","ghar-img/prerak-2-4.webp","ghar-img/prerak-2-6.webp"]},
-  {h:"प्रेरकलाई सम्झनुहोस्",p:"घर बनाउनु परे, इन्टेरियर गर्नु परे",e:"Call Prerak to build it",pics:["ghar-img/stoneb-2-6.webp"],call:1}
+  {h:"खर्च सोध्नुस्",p:"नाप, तला र स्तर रोजेर प्रेरकलाई पठाउनुस्",e:"Ask Prerak what it costs",grow:1,pics:["ghar-img/prerak-2-1.webp","ghar-img/prerak-2-2.webp","ghar-img/prerak-2-4.webp","ghar-img/prerak-2-6.webp"]}
 ];
 var css=
   ".epin0{position:fixed;inset:0;z-index:100000;background:linear-gradient(#e8f1f6,#b9d2e4);color:#17252b;display:flex;flex-direction:column;font-family:'Anek Devanagari',Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;transition:opacity .25s}"+
@@ -32,7 +32,7 @@ function open(){
   var d=document.createElement("div"),back=document.activeElement,cur=0,auto=!still,t=0,pt=0,n=S.length;
   d.className="epin0 no-tr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","इस्टिमेट प्रोले के गर्छ");
   d.innerHTML='<button type="button" class="sk">छोड्नुस्</button><div class="tr" tabindex="-1">'+S.map(function(s){
-    return '<section><h2>'+s.h+'</h2><p>'+s.p+'</p><small lang="en">'+s.e+'</small><div class="pic">'+(s.call?'<div class="tel"><a href="tel:+9779801069733">9801069733</a><a href="tel:+9779855069733">9855069733</a></div>':'')+'</div></section>';
+    return '<section><h2>'+s.h+'</h2><p>'+s.p+'</p><small lang="en">'+s.e+'</small><div class="pic">'+(s.call?'<div class="tel"><a href="tel:+9779801069733">9801069733</a><a href="https://wa.me/9779801069733?text='+encodeURIComponent("घर बनाउने कुरा गर्न चाहन्छु।")+'" target="_blank" rel="noopener">WhatsApp</a></div>':'')+'</div></section>';
   }).join("")+'</div><div class="bt"><div class="dt" aria-hidden="true">'+S.map(function(){return "<i></i>";}).join("")+'</div><button type="button" class="nx">अर्को</button></div>';
   document.body.appendChild(d);
   var tr=d.querySelector(".tr"),sec=d.querySelectorAll("section"),dt=d.querySelectorAll(".dt i"),nx=d.querySelector(".nx");
@@ -43,9 +43,9 @@ function open(){
   function turn(){ // within a slide: the next picture that has come in
     clearInterval(pt);var box=sec[cur].querySelector(".pic"),a=box.querySelectorAll("img");
     if(a.length<2)return;
-    if(still){for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i===(S[cur].call?0:cur===2?a.length-1:0));return;}
+    if(still){for(var i=0;i<a.length;i++)a[i].classList.toggle("on",i===(S[cur].grow?a.length-1:0));return;}
     pt=setInterval(function(){var a=[].slice.call(box.querySelectorAll("img")).filter(function(x){return x._ok;}),k=a.findIndex(function(x){return x.classList.contains("on");});
-      if(a.length<2)return;if(cur===2&&k===a.length-1)return;var q=(k+1)%a.length;a.forEach(function(x,i){x.classList.toggle("on",i===q);});},cur===2?950:1250);
+      if(a.length<2)return;if(S[cur].grow&&k===a.length-1)return;var q=(k+1)%a.length;a.forEach(function(x,i){x.classList.toggle("on",i===q);});},S[cur].grow?950:S[cur].call?1900:1250);
   }
   function at(i){cur=i;for(var k=0;k<n;k++){dt[k].classList.toggle("on",k===i);sec[k].inert=k!==i;}
     nx.textContent=i===n-1?"सुरु गर्नुस्":"अर्को";load(i);load(i+1);turn();
@@ -63,14 +63,25 @@ function open(){
   addEventListener("keydown",key,true);addEventListener("resize",fit);
   at(0);try{nx.focus({preventScroll:true});}catch(e){}
 }
+function off(){try{return localStorage.getItem("ep-intro-off")==="1";}catch(e){return false;}}
+function seen(v){try{if(v)sessionStorage.setItem(KEY,String(Date.now()));return +sessionStorage.getItem(KEY)||0;}catch(e){return Date.now();}} // no memory: never show, or it would come on every page
+window.epIntroOff=function(v){if(v===undefined)return off();try{if(v)localStorage.setItem("ep-intro-off","1");else localStorage.removeItem("ep-intro-off");}catch(e){}return off();};
 window.epIntro=function(force){
   if(!force){
-    // not for someone who comes over from the cost page, or whose browser can't remember that it was shown
+    // a visit ends when the app is closed, or has been away for half an hour
+    var fresh=Date.now()-seen()>AWAY;if(!seen(1)||!fresh||off())return;
     // on the cost page: not over a choice that somebody sent or picked in the gallery
-    if(HERE?window.epQuiet:/\/ghar(\.html)?([?#]|$)/.test(document.referrer))return;
-    try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1");if(HERE)localStorage.setItem("ep_intro_1","1");if(localStorage.getItem(KEY)!=="1")return;}catch(e){return;}
+    if(HERE&&window.epQuiet)return;
   }
   open();
 };
 epIntro();
+// the time of leaving is what counts; on coming back after long, not over something half done
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){seen(1);return;}
+  var a=document.activeElement;
+  if(document.querySelector(".overlay.open,dialog[open],.nav-open,.epin0")||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||Date.now()-seen()<=AWAY)return;
+  epIntro();
+});
+addEventListener("pagehide",function(){if(!document.hidden)seen(1);});
 })();
