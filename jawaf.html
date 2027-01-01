@@ -58,6 +58,7 @@
     <button type="button" class="btn ghost" id="copy">म्यासेज कपी गर्नुस्</button>
   </section>
   <button type="button" class="txt" id="chg">दर फेर्नुस्</button>
+  <button type="button" class="txt" id="rm">यो फोनबाट दर हटाउनुस्</button>
 </div>
 </main>
 <script>
@@ -100,6 +101,7 @@ function render(){
 $("amt").addEventListener("input",write);$("msg").addEventListener("input",go);$("tel").addEventListener("input",go);
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);}catch(e){$("msg").select();document.execCommand&&document.execCommand("copy");}$("copy").textContent="कपी भयो, च्याटमा टाँस्नुस्";});
 $("keep").addEventListener("click",()=>{const a=[0,1,2].map(i=>num($("r"+i).value));if(!good(a)){$("setN").textContent="तीनवटै दर राख्नुस्।";return;}try{localStorage.setItem(KEY,JSON.stringify(a));R=a;}catch(e){$("setN").textContent="यो ब्राउजरमा राख्न मिलेन।";return;}$("setN").textContent="";render();});
+$("rm").addEventListener("click",e=>{const b=e.currentTarget;if(!b._sure){b._sure=1;b.textContent="साँच्चै हटाउने? फेरि थिच्नुस्";return;}try{localStorage.removeItem(KEY);}catch(x){}location.replace(location.pathname);});
 $("chg").addEventListener("click",()=>{R.forEach((v,i)=>$("r"+i).value=v);$("setup").hidden=false;$("work").hidden=true;scrollTo&&scrollTo(0,0);});
 render();
 </script>

@@ -281,37 +281,46 @@ window.epBuild=function(el,o,ms,each,done){
 "use strict";
 var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,FL=[1,1.5,2,2.5,3];
 // name on file, name shown, group: p better finished, s plain, o other designs. The groups are about looks only, never the rate.
-var MODELS=[["prerak","आर्क मोहडा","p"],["stoneb","ढुङ्गा र इँटा","p"],["towerb","इँटाको भर्याङ","p"],["jaali","माटोको जाली","p"],["frameb","सेतो फ्रेम","p"],["slopet","टायल छाना","p"],["roundb","गोलो बार्दली","p"],["porch","पोखरेली ढुङ्गा","p"],
-  ["sada","सादा घर","s"],["pasal","तल पसल","s"],["dachib","इँटाको घर","s"],["narrow","सानो घडेरी","s"],["rang","ढुङ्गा मोहडा","s"],["jasta","जस्ता छाना","s"],
-  ["curve","गोलो आर्क","o"],["box","बक्स घर","o"],["corner","गोलो कुना","o"],["louver","काठको जाली","o"],["open","खुला बार्दली","o"],["slope","भिरालो छाना","o"],["terrace","छत बगैँचा","o"],["shutter","सहरी पसल घर","o"],["newa","नेवारी इँटा","o"],["classic","क्लासिक खम्बा","o"]];
+var G=(window.EP_GALLERY||{}).houses||[],BY={},MODELS=G.map(function(h){BY[h.id]=h;return[h.id,h.name,h.group||"o",h.en||h.name];}); // the list itself is in gallery.js
 var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",prerak:"tower",stoneb:"tower",towerb:"tower",narrow:"tower",slopet:"slope",roundb:"open",jasta:"open",shutter:"tower",newa:"slope",corner:"open"};
 var st=document.createElement("style");st.textContent=
   ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
   ".eppic img.epgo{transition:transform .85s cubic-bezier(.45,.05,.25,1)}.eppic img.epin-r{transform:translateX(100%)}.eppic img.epin-l{transform:translateX(-100%)}"+
+  ".epvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;z-index:1}"+
   ".eppic.zoom img{animation:epzoom 16s ease-in-out infinite alternate;transform-origin:46% 62%}@keyframes epzoom{to{transform:scale(1.06)}}"+
   "@media(prefers-reduced-motion:reduce){.eppic img{transition:none;animation:none!important}}";
 document.head.appendChild(st);
 function floors(f){f=parseFloat(f)||1;return FL.reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a;});}
-function src(o){return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+".webp";}
+function photo(m){return !!(BY[m]&&BY[m].photo);}
+function src(o){
+  if(photo(o.m)){if(o.small||o.k===undefined||+o.k>5)return BY[o.m].photo;o=Object.assign({},o,{m:BY[o.m].like||"sada"});} // an uploaded photo has no stages of its own
+  return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+".webp";}
 window.epPhoto=function(el,o){
   o=Object.assign({m:"prerak",f:1,k:6},o);var u=src(o);
   if(!el.classList.contains("eppic"))el.classList.add("eppic");
-  if(el._u===u){if(el._im&&!o.small)el._im.alt=o.alt||"";return;}
+  if(el._u===u){if(el._im&&el._im.classList.contains("epin"))film(el,o);if(el._im&&!o.small)el._im.alt=o.alt||"";return;}
   el._u=u;
   var im=new Image();im.decoding="async";if(o.small)im.loading="lazy";im.alt=o.small?"":o.alt||"घरको चित्र";
   function show(){if(el._u!==u){im.remove();return;}
     if(el._svg){el._svg.remove();el._svg=el._h=null;el.classList.remove("epd");}
-    im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
+    film(el,o);im.classList.add("epin");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)if(a[i]!==im)(function(x){setTimeout(function(){x.remove();},still?0:480);})(a[i]);}
   im.onload=function(){requestAnimationFrame(function(){requestAnimationFrame(show);});};
   im.onerror=function(){if(el._u!==u){im.remove();return;}drawn(el,o);};
   el._im=im;el.appendChild(im);im.src=u;
 };
+// an uploaded video plays without sound over its photo, in the big picture only
+function film(el,o){
+  var v=el.querySelector("video"),g=BY[o.m],c=navigator.connection,want=o.film&&g&&g.video&&+o.k>5&&!o.small&&!still&&!(c&&c.saveData)?g.video:"";
+  if(v&&v.dataset.of===want)return;if(v)v.remove();if(!want)return;
+  v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="metadata";v.className="epvid";v.dataset.of=want;v.src=g.video;el.appendChild(v);
+  v.oncanplay=function(){v.style.opacity=1;var p=v.play();if(p&&p.catch)p.catch(function(){v.remove();});};v.onerror=function(){v.remove();};
+}
 function drawn(el,o){ // no picture (offline and never opened): the drawing
   if(!window.epHouse)return;el.classList.add("epd");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
   epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
 }
-window.epPhoto.models=MODELS;
+window.epPhoto.models=MODELS;window.epPhoto.isPhoto=photo;
 window.epPhoto.get=function(o){var i=new Image();i.src=src(o);return i;};
 // one stage after the other; the next picture is fetched ahead and waited for
 window.epPlay=function(el,o,ks,ms,each,done){

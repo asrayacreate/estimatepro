@@ -2,7 +2,7 @@
    Shown once on a device, closed with one tap; epIntro(true) shows them again (Quick Guide). */
 (function(){
 "use strict";
-var KEY="ep_intro_1",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,EACH=4200;
+var HERE=/\/ghar(\.html)?$/.test(location.pathname),KEY=HERE?"ep_intro_g":"ep_intro_1",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,EACH=4200;
 var S=[
   {h:"आफ्नो घर रोज्नुस्",p:"24 थरी नेपाली घर, 1 देखि 3 तलासम्म",e:"Pick a house you like",pics:["ghar-img/towerb-2-6.webp","ghar-img/jaali-2-6.webp","ghar-img/sada-2-6.webp"]},
   {h:"घुमाएर हेर्नुस्",p:"कोठा, पिलर, बिम र स्ल्याब छुट्टाछुट्टै",e:"Turn it with a finger in 3D",pics:["ghar-img/intro-3d-1.webp","ghar-img/intro-3d-2.webp","ghar-img/intro-3d-3.webp","ghar-img/intro-3d-4.webp"]},
@@ -52,7 +52,7 @@ function open(){
     clearTimeout(t);if(auto&&i<n-1)t=setTimeout(function(){go(i+1);},EACH);}
   function go(i){var x=i*tr.clientWidth;if(tr.scrollTo)tr.scrollTo({left:x,behavior:still?"auto":"smooth"});else tr.scrollLeft=x;at(i);}
   function hold(){auto=false;clearTimeout(t);}
-  function close(){clearTimeout(t);clearInterval(pt);removeEventListener("keydown",key,true);removeEventListener("resize",fit);d.classList.add("bye");setTimeout(function(){d.remove();},still?0:260);
+  function close(){clearTimeout(t);clearInterval(pt);removeEventListener("keydown",key,true);removeEventListener("resize",fit);d.classList.add("bye");document.dispatchEvent(new Event("epintroclose"));setTimeout(function(){d.remove();},still?0:260);
     try{if(back&&back.focus&&back!==document.body)back.focus({preventScroll:true});}catch(e){}}
   function key(e){if(e.key==="Escape"){e.stopPropagation();close();}else if(e.key==="ArrowRight"&&cur<n-1){hold();go(cur+1);}else if(e.key==="ArrowLeft"&&cur>0){hold();go(cur-1);}
     else if(e.key==="Tab"){var f=[].slice.call(d.querySelectorAll("button,section:not([inert]) a")),k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?f.length-1:1))%f.length].focus();}}
@@ -66,8 +66,9 @@ function open(){
 window.epIntro=function(force){
   if(!force){
     // not for someone who comes over from the cost page, or whose browser can't remember that it was shown
-    if(/\/ghar(\.html)?([?#]|$)/.test(document.referrer))return;
-    try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1");if(localStorage.getItem(KEY)!=="1")return;}catch(e){return;}
+    // on the cost page: not over a choice that somebody sent or picked in the gallery
+    if(HERE?window.epQuiet:/\/ghar(\.html)?([?#]|$)/.test(document.referrer))return;
+    try{if(localStorage.getItem(KEY))return;localStorage.setItem(KEY,"1");if(HERE)localStorage.setItem("ep_intro_1","1");if(localStorage.getItem(KEY)!=="1")return;}catch(e){return;}
   }
   open();
 };

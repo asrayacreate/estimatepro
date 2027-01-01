@@ -149,6 +149,7 @@
   .gr{display:flex;gap:6px;padding:10px 16px 0}
   .gr button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.2;min-height:44px}
   .gr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .all{margin:12px 16px 4px}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
@@ -156,6 +157,10 @@
   .ask .btn{margin:14px 0 10px;font-size:19px;padding:15px 12px 13px;border:2px solid #fff}.ask .s a{color:#fff;font-weight:700;white-space:nowrap}
   .site{padding:0;overflow:hidden}
   .site .body{padding:16px 18px 18px}
+  .card,.crew{scroll-margin-top:66px}.crew{position:relative;aspect-ratio:16/9;background:#dfe6e4;overflow:hidden;border-bottom:3px solid #fff}
+  .crew div{position:absolute;inset:0;opacity:0;transition:opacity .35s}.crew div.on{opacity:1}
+  .crew img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden}.crew img.on{visibility:visible}
+  .crew p{position:absolute;left:10px;bottom:10px;margin:0;background:rgba(20,34,40,.82);color:#fff;border-radius:8px;padding:5px 11px 3px;font-size:16px;font-weight:650;line-height:1.35}
   .tl{display:flex;gap:3px;margin:0 0 14px}
   .tl button{border:0;padding:12px 0;background:none;min-width:0}
   .tl span{display:block;height:10px;border-radius:3px;background:#dbe3e0;transition:background .3s}
@@ -202,7 +207,7 @@
 <body>
 <header><div class="in">
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
-  <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
+  <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। यो निःशुल्क हो।</p>
 </div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
 <div class="fls noprint" id="fls" role="group" aria-label="कति तला?"><span>कति तला?</span><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div>
 <div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite"></p></div></header>
@@ -210,6 +215,7 @@
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
+    <a class="btn ghost all" href="namuna">घरका नमुनाहरू हेर्नुस्</a>
     <span class="hint">घरको चित्र छुनुस्, माथि ठूलो देखिन्छ। तला चित्रकै तल फेर्नुस्। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा खर्च फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
@@ -248,8 +254,9 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
-<script src="house.js?v=20"></script>
-<script src="ghar3d.js?v=20"></script>
+<script src="gallery.js?v=21"></script>
+<script src="house.js?v=21"></script>
+<script src="ghar3d.js?v=21"></script>
 <script>
 "use strict";
 /* ===== स्तर =====
@@ -277,6 +284,8 @@ const Q=new URLSearchParams(location.search),LINKED=Q.has("t")&&(Q.has("b")||(Q.
 if(LINKED){let own=false;try{own=!!localStorage.getItem("ep-owner-rates");}catch(e){}if(own)location.replace("jawaf"+location.search);
   const q=k=>{const v=parseFloat(Q.get(k));return v>0&&v<1e5?String(v):"";};
   Object.assign(S,Q.has("b")?{mode:"budget",bud:q("b")}:{mode:"size",m:false,len:q("l"),wid:q("w")},{fl:[1,1.5,2,2.5,3].includes(+q("t"))?+q("t"):1,lv:Q.get("s"),md:Q.get("m")||"prerak",pk:Q.has("m"),mv:2});}
+/* a house chosen in the gallery (/namuna) */
+const CHOSEN=!LINKED&&Q.has("m");if(CHOSEN){Object.assign(S,{md:Q.get("m"),pk:true,mv:2});if([1,1.5,2,2.5,3].includes(+Q.get("t")))S.fl=+Q.get("t");try{history.replaceState(null,"",location.pathname);}catch(e){}}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
 const MD=window.epPhoto?epPhoto.models:[];
 if(S.mv!==2){S.md={tower:"towerb",stone:"stoneb",curve:"prerak"}[S.md]||S.md;S.mv=2;} // models as they were named before; "curve" was what everyone began with
@@ -301,11 +310,13 @@ function calc(){
 /* the link opens the same choice again: for the visitor here, for Prerak on the answer page */
 function link(c){const n=v=>Math.round(v*100)/100;return "https://estimateproerp.com/ghar?"+(c.A?"l="+n(c.l)+"&w="+n(c.w):"b="+n(c.b/1e5))+"&t="+c.f+"&s="+S.lv+(S.pk?"&m="+S.md:"");}
 function text(c){
-  if(!(c.A||c.b))return "घर बनाउने कुरा गर्न चाहन्छु।";
-  return "घर बनाउने कुरा गर्न चाहन्छु।\n"+(c.A?`नाप: ${houseSize(c)}, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)`:`बजेट: रू ${lakh(c.b)}, ${c.f} तला`)+`\nस्तर: ${RATE[S.lv].nm}`+(S.pk?"\nमोडल: "+mdName():"")+(c.A?"\nयसको खर्च कति पर्छ?":"\nयो बजेटमा कत्रो घर बन्छ?")+"\n\n"+link(c);
+  const w=window.epWho?epWho():""; // name and phone, if the visitor has given them
+  if(!(c.A||c.b))return "घर बनाउने कुरा गर्न चाहन्छु।"+w;
+  return "घर बनाउने कुरा गर्न चाहन्छु।\n"+(c.A?`नाप: ${houseSize(c)}, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)`:`बजेट: रू ${lakh(c.b)}, ${c.f} तला`)+`\nस्तर: ${RATE[S.lv].nm}`+(S.pk?"\nमोडल: "+mdName():"")+(c.A?"\nयसको खर्च कति पर्छ?":"\nयो बजेटमा कत्रो घर बन्छ?")+w+"\n\n"+link(c);
 }
 /* घरको चित्र: hero shows the finished house, the site card shows it stage by stage */
-const STILL=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
+let off=false;try{off=localStorage.getItem("ep-ghar-still")==="1";}catch(e){} // switched off in the menu
+const STILL=off||matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
 let ST=6,stop=null,seen=false;
 function dims(c){
   if(c.l)return{l:c.l,w:c.w,d:S.m?[num(S.len)+" मिटर",num(S.wid)+" मिटर"]:[Math.round(c.l)+" फिट",Math.round(c.w)+" फिट"]};
@@ -318,29 +329,50 @@ const PART=[["","फोटो","",""],["x","बाहिर","","औँलाल
   ["s","स्ल्याब","#e6a21e","स्ल्याब भनेको तलाको भुइँ र माथिको छत हो।"],["w","गारो","#b5573a","गारोले कोठा छुट्याउँछ, भार भने पिलर र बिमले बोक्छन्।"]];
 let part="",V3=null;
 $("pt").innerHTML=PART.map(p=>`<button type="button" data-v="${p[0]}">${p[2]?`<i style="background:${p[2]}"></i>`:""}${p[1]}</button>`).join("");
-if(window.gharCan3d&&MD.length)$("turn").hidden=false;
+const isPhoto=m=>!!(window.epPhoto&&epPhoto.isPhoto(m)); // an uploaded photo can't be turned
 function view3(v){part=v;const on=v!=="";
   if(on&&!V3)V3=gharView($("v3"));
   $("v3").hidden=!on;$("hero").style.visibility=on?"hidden":"";$("turn").hidden=on;$("tag").hidden=on;$("parts").hidden=!on;document.querySelector(".shot").classList.toggle("on3",on);
   if(on)hero3();else if(V3)V3.stop();}
-function hero3(){const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
+function hero3(){if(isPhoto(S.md)){view3("");return;}const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
   const p=PART.find(p=>p[0]===part);document.querySelectorAll("#pt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===part);b.hidden=/[012]/.test(b.dataset.v)&&+b.dataset.v>=n;});
   $("ptN").textContent=p[3]+" यो बुझाउने नमुना मात्र हो, नक्सा वा संरचनाको डिजाइन होइन।";V3.show(pic(),part);}
-function pic(){return{m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
-function tag(c){const d=dims(c).d;$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
+function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
+function tag(c){const d=dims(c).d;if(isPhoto(show||S.md)){$("tag").textContent=mdName(show);return;}$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
 function mdName(v){const m=MD.find(m=>m[0]===(v||S.md));return m?m[1]:"घर";}
 function stageName(i){return i===STAGES.length-1&&RATE[S.lv].kit?"रङ, किचन र अन्तिम काम":STAGES[i][0];}
 /* houses whose stage pictures are not drawn yet: the amounts stand without a picture */
 const PEND="";
 function pend(){return PEND.split(",").includes(S.md+"-"+(num(S.fl)||1));}
+/* People at work on each stage: three pictures of one job, shown in turn so that the hands move.
+   Only the jobs of the stage on show are fetched, and only once the card is near the screen. */
+const WORK=[[["jag","जग खन्दै, डन्डी बाँध्दै"]],[["dhalan","छत ढलान गर्दै"]],[["garo","इँटाको गारो लगाउँदै"],["plaster","भित्तामा प्लास्टर गर्दै"]],[["jhyal","झ्यालको फ्रेम जडान गर्दै"]],
+  [["tile","भुइँमा टाइल लगाउँदै"]],[["dhara","प्लम्बर पाइप जोड्दै"],["bijuli","बिजुलीको तार जोड्दै"]],[["rang","भित्तामा रङ लगाउँदै"]]];
+const KITCHEN=["kitchen","किचनको दराज जडान गर्दै"],STEP=2800; // ms for a stage when they play by themselves
+let crewT=0;
+function crew(i){
+  const el=$("crew");if(!el)return;const L=WORK[i].concat(i===6&&RATE[S.lv].kit?[KITCHEN]:[]),key=L.map(w=>w[0]).join();if(el._k===key)return;el._k=key;el._n=0;clearInterval(crewT);
+  const one=()=>{
+    if(!el.isConnected){clearInterval(crewT);return;}
+    const r=el.getBoundingClientRect();if(document.hidden||r.bottom<-200||r.top>innerHeight+300)return;
+    const n=el._n,every=film?Math.floor(STEP/L.length/400):8,w=L[STILL?0:Math.floor(n/every)%L.length],f=STILL?1:[0,1,2,1][n%4];
+    let d=el.querySelector('[data-w="'+w[0]+'"]');
+    if(!d){d=document.createElement("div");d.dataset.w=w[0];d.innerHTML=(STILL?[1]:[0,1,2]).map(k=>`<img alt="" decoding="async" src="ghar-work/${w[0]}-${k}.webp" data-f="${k}">`).join("");el.insertBefore(d,el.lastElementChild);}
+    const im=[...d.children];if(!STILL&&!im.every(x=>x.complete))return; // the one before stays until all three are here
+    el._n=n+1;el.querySelectorAll("div").forEach(x=>x.classList.toggle("on",x===d));im.forEach(x=>x.classList.toggle("on",+x.dataset.f===f));
+    if(el.lastElementChild.textContent!==w[1]){el.lastElementChild.textContent=w[1];el.setAttribute("aria-label",w[1]);}
+  };
+  one();crewT=setInterval(one,400);
+}
 function setStage(i,c){
   ST=i;const e=$("site");if(!e||!c.A)return;
   e.style.display=pend()?"none":"";if(window.epPhoto&&!pend())epPhoto(e,Object.assign(pic(),{k:i}));
   document.querySelectorAll("[data-st]").forEach(b=>{const n=+b.dataset.st;b.classList.toggle("on",n<=i);if(n===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+  crew(i);
   $("now").innerHTML=`<b>${stageName(i)}</b><span class="a">करिब ${STAGES[i][1]}%</span><small>${STAGES[i][2]||"चौकोस, पल्ला र सिसा"}</small><small class="sum">यहाँसम्म जम्मा खर्चको करिब ${STAGES.slice(0,i+1).reduce((t,s)=>t+s[1],0)}%</small>`;
 }
 function play(c){if(stop)stop();if(!window.epPlay||pend())return;
-  stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],1700,k=>setStage(k,calc()),()=>{stop=null;if(film)later(3200);});}
+  stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],STEP,k=>setStage(k,calc()),()=>{stop=null;if(film)later(3200);});}
 function later(ms){clearTimeout(again);again=setTimeout(()=>{again=0;if(!film||!calc().A)return;if(inView($("site")))play(calc());else arm();},ms);}
 function arm(){if(film&&watch&&$("site")){seen=false;watch.observe($("site"));}} // waits until it is on screen again
 let film=!STILL,again=0; // the stages play round and round until one of them is tapped
@@ -348,7 +380,7 @@ function halt(){film=false;clearTimeout(again);again=0;if(stop){stop();stop=null
 function inView(e){if(!e)return false;const r=e.getBoundingClientRect();return !document.hidden&&r.bottom>60&&r.top<innerHeight-120;}
 /* The big picture and the row of models go from house to house by themselves, only to show them:
    what the visitor has chosen stays as it is. Any tap or drag on a house ends it. */
-let auto=!STILL&&!LINKED&&MD.length>1,show="",tick=0;
+let auto=!STILL&&!LINKED&&!CHOSEN&&MD.length>1,show="",tick=0;
 function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
   if(!part&&(inView($("hero"))||inView($("md")))){
     const L=MD.filter(m=>m[2]===gr),n=L[(L.findIndex(m=>m[0]===(show||S.md))+1)%L.length],im=window.epPhoto&&epPhoto.get?epPhoto.get({m:n[0],f:num(S.fl)||1,k:6}):null;
@@ -356,7 +388,7 @@ function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
     if(im&&im.decode)im.decode().then(go,turnPage);else go();
   }else turnPage();},3200);}
 function still(){if(!auto)return;auto=false;clearTimeout(tick);if(show){show="";hero();mark2();}}
-function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());}}
+function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!(window.gharCan3d&&MD.length&&!isPhoto(S.md));}}
 function mark2(){document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",!!S.pk&&b.dataset.v===S.md);b.classList.toggle("on",b.dataset.v===show);});}
 function along(v){const md=$("md"),b=md.querySelector('[data-v="'+v+'"]');if(b&&md.scrollTo)md.scrollTo({left:b.offsetLeft-md.offsetLeft-(md.clientWidth-b.offsetWidth)/2,behavior:STILL?"auto":"smooth"});}
 function pick(v){still();show="";if(S.md!==v||!S.pk){S.md=v;S.pk=true;render();}else{hero();mark2();}}
@@ -390,7 +422,7 @@ function render(){
   else if(c.need)h=`<section class="card"><p class="note" style="margin:0">${c.need}</p></section>`;
   else if(c.A){
     h=askCard(c)+`
-    <section class="card site"><div class="shot noprint eppic" id="site"></div><div class="body"><h2>घर कसरी बन्छ</h2>
+    <section class="card site"><div class="crew noprint" id="crew" role="img"><p></p></div><div class="shot noprint eppic" id="site"></div><div class="body"><h2>घर कसरी बन्छ</h2>
       <div class="tl">${STAGES.map((s,i)=>`<button type="button" data-st="${i}" style="flex:${s[1]}" aria-label="${stageName(i)}"><span></span></button>`).join("")}</div>
       <div class="now" id="now" aria-live="polite"></div>
       <div class="ctl noprint"><button type="button" class="btn ghost" id="prev" aria-label="अघिल्लो चरण">‹</button><button type="button" class="btn ghost" id="play">घर बन्दै गरेको हेर्ने</button><button type="button" class="btn ghost" id="next" aria-label="अर्को चरण">›</button></div>
@@ -400,14 +432,14 @@ function render(){
     <p class="note" style="margin:12px 0 0">पक्का खर्च साइट, माटो, सामान र नक्सा हेरेर कोटेसनमा आउँछ। 10% जति थप पैसा छुट्टै राख्नुस्।</p></section>
     <div class="acts noprint" id="acts"><button type="button" class="btn pdf" id="pdf" hidden>सेयर गर्ने</button><button type="button" class="btn pdf" id="share">सेयर गर्ने</button><div class="two"><button type="button" class="btn ghost" id="save" hidden>यो घर राख्ने</button><button type="button" class="btn ghost" id="print">छाप्ने</button></div><p class="note" id="saveN" aria-live="polite"></p></div>
     <p class="pf">घर बनाउनु परे, इन्टेरियर गर्नु परे प्रेरकलाई सम्झनुहोस्: <b>9801069733, 9855069733</b><br>प्रेरक मल्टिपर्पज प्रा. लि., हेटौँडा-2, कान्तिराजपथ, मकवानपुर · prerakmultipurpose.com</p>`;
-  const old=$("site"),was=!!stop||again;clearTimeout(again);again=0;if(stop){stop();stop=null;}
+  const old=$("site"),oldC=$("crew"),was=!!stop||again;clearTimeout(again);again=0;if(stop){stop();stop=null;}
   $("out").innerHTML=h;
   hero();
   if(part)hero3();
   if(c.A){
-    if(old){$("site").replaceWith(old);}
+    if(old){$("site").replaceWith(old);$("crew").replaceWith(oldC);}
     setStage(ST,c);
-    document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{halt();setStage(+b.dataset.st,calc());}));
+    document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{halt();setStage(+b.dataset.st,calc());if(b.classList.contains("row")&&$("crew").scrollIntoView)$("crew").scrollIntoView({block:"start",behavior:STILL?"auto":"smooth"});}));
     const go=d=>{halt();setStage(Math.max(0,Math.min(6,ST+d)),calc());};
     $("prev").addEventListener("click",()=>go(-1));$("next").addEventListener("click",()=>go(1));$("play").addEventListener("click",()=>{film=!STILL;play(calc());});
     if(film&&was)later(900);else arm();
@@ -435,6 +467,9 @@ document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();turnPage();
 </script>
-<script src="ghar-more.js?v=20"></script>
+<script src="ghar-more.js?v=21"></script>
+<script>window.epQuiet=LINKED||CHOSEN;window.epAgain=()=>{const c=calc();$("wa").href=waUrl(c);const a=$("ask");if(a)a.href=waUrl(c);}; // after a name is given</script>
+<script src="intro.js?v=21"></script>
+<script src="ghar-menu.js?v=21"></script>
 </body>
 </html>
