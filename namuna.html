@@ -24,7 +24,6 @@
   button,a{font:inherit;color:inherit;cursor:pointer}
   .in{max-width:900px;margin:0 auto;padding:0 16px}
   header{background:linear-gradient(#d3e5f1,#bcd5e8);padding:10px 0 16px}
-  .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none;color:var(--leaf)}
   h1{margin:2px 0 0;font-size:33px;line-height:1.12;font-weight:800;font-stretch:88%}header p{margin:4px 0 0;color:#2b4650}
   .fd{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 0}
   .fd button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 8px 9px;text-align:left}
@@ -51,7 +50,7 @@
 </style>
 </head>
 <body>
-<header><div class="in"><a class="back" href="ghar" id="back"></a><h1 id="h1">घरका नमुनाहरू</h1><p id="sub"></p></div></header>
+<header><div class="in"><h1 id="h1">घरका नमुनाहरू</h1><p id="sub"></p></div></header>
 <main class="in">
   <div class="fd" id="fd" role="group" hidden></div>
   <div class="gr" id="gr" role="group"></div>
@@ -66,8 +65,8 @@
 "use strict";
 /* The folders of the one gallery (gallery.js): house samples, and Prerak's own sites once they have pictures. */
 let EN=false;try{EN=localStorage.getItem("ep-lang")==="en";}catch(e){}
-const T=EN?{h:"House samples",back:"‹ Ask the cost",sub:"Tap a house to see it bigger, from 1 to 3 storeys.",all:"All",p:"Premium",s:"Standard",o:"Other designs",running:"Sites in progress",done:"Completed sites",signed:"Signed sites",n:"pictures",fl:"Storeys",go:"Choose this house",note:"These are our own sample pictures, not photos of finished houses. A house's style does not change its rate.",site:"Photos from Prerak's own sites.",x:"Close",pv:"Previous",nx:"Next",f:n=>n+(n>1?" storeys":" storey")}
- :{h:"घरका नमुनाहरू",back:"‹ खर्च सोध्ने पाना",sub:"घर छुनुस्, ठूलो देखिन्छ। 1 देखि 3 तलासम्म हेर्न मिल्छ।",all:"सबै",p:"प्रिमियम",s:"स्ट्यान्डर्ड",o:"अरू डिजाइन",running:"चलिरहेका साइट",done:"सम्पन्न साइट",signed:"सम्झौता भएका साइट",n:"वटा",fl:"कति तला?",go:"यो घर रोज्ने",note:"यी चित्र नमुना हुन्, बनिसकेका घरका फोटो होइनन्। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, खर्चको स्तर होइन।",site:"प्रेरकका आफ्नै साइटका फोटो।",x:"बन्द गर्ने",pv:"अघिल्लो",nx:"अर्को",f:n=>n+" तला"};
+const T=EN?{h:"House samples",sub:"Tap a house to see it bigger, from 1 to 3 storeys.",all:"All",p:"Premium",s:"Standard",o:"Other designs",running:"Sites in progress",done:"Completed sites",signed:"Signed sites",n:"pictures",fl:"Storeys",go:"Choose this house",note:"These are our own sample pictures, not photos of finished houses. A house's style does not change its rate.",site:"Photos from Prerak's own sites.",x:"Close",pv:"Previous",nx:"Next",f:n=>n+(n>1?" storeys":" storey")}
+ :{h:"घरका नमुनाहरू",sub:"घर छुनुस्, ठूलो देखिन्छ। 1 देखि 3 तलासम्म हेर्न मिल्छ।",all:"सबै",p:"प्रिमियम",s:"स्ट्यान्डर्ड",o:"अरू डिजाइन",running:"चलिरहेका साइट",done:"सम्पन्न साइट",signed:"सम्झौता भएका साइट",n:"वटा",fl:"कति तला?",go:"यो घर रोज्ने",note:"यी चित्र नमुना हुन्, बनिसकेका घरका फोटो होइनन्। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, खर्चको स्तर होइन।",site:"प्रेरकका आफ्नै साइटका फोटो।",x:"बन्द गर्ने",pv:"अघिल्लो",nx:"अर्को",f:n=>n+" तला"};
 const $=id=>document.getElementById(id),A=window.EP_GALLERY||{houses:[],sites:{}},nm=o=>EN&&o.en||o.name||"";
 document.documentElement.lang=EN?"en":"ne";
 const F=[{k:"houses",t:T.h,l:A.houses}].concat(["running","done","signed"].map(k=>({k,t:T[k],l:(A.sites||{})[k]||[]}))).filter(f=>f.l.length);
@@ -92,7 +91,7 @@ function show(){
   document.querySelectorAll("#fl button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===fl));
 }
 function open_(i){at=i;const d=$("dg");if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");}show();}
-$("back").textContent=T.back;$("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));document.title=T.h+(EN?" | Prerak, Hetauda":" | प्रेरक, हेटौँडा");
+$("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));document.title=T.h+(EN?" | Prerak, Hetauda":" | प्रेरक, हेटौँडा");
 $("fl").innerHTML="<span>"+T.fl+"</span>"+[1,1.5,2,2.5,3].map(n=>'<button type="button" data-v="'+n+'">'+n+"</button>").join("");$("fl").setAttribute("aria-label",T.fl);
 document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{fl=+b.dataset.v;show();});
 const go=d=>{const n=list().length;at=(at+d+n)%n;show();};$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
@@ -101,5 +100,6 @@ document.addEventListener("keydown",e=>{if(!$("dg").open)return;if(e.key==="Arro
 if(F.length>1){$("fd").hidden=false;F.forEach(f=>{const b=document.createElement("button");b.type="button";b.dataset.k=f.k;const i=document.createElement("i"),t=document.createElement("b"),s=document.createElement("small");t.textContent=f.t;s.textContent=f.l.length+" "+T.n;b.append(i,t,s);b.onclick=()=>{fo=f;gr="";draw();};$("fd").appendChild(b);const was=fo;fo=f;thumb(i,f.l[0]);fo=was;});}
 if(fo)draw();
 </script>
+<script src="ghar-menu.js?v=21"></script>
 </body>
 </html>

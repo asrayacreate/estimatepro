@@ -310,11 +310,13 @@ function calc(){
 /* the link opens the same choice again: for the visitor here, for Prerak on the answer page */
 function link(c){const n=v=>Math.round(v*100)/100;return "https://estimateproerp.com/ghar?"+(c.A?"l="+n(c.l)+"&w="+n(c.w):"b="+n(c.b/1e5))+"&t="+c.f+"&s="+S.lv+(S.pk?"&m="+S.md:"");}
 function text(c){
-  if(!(c.A||c.b))return "घर बनाउने कुरा गर्न चाहन्छु।";
-  return "घर बनाउने कुरा गर्न चाहन्छु।\n"+(c.A?`नाप: ${houseSize(c)}, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)`:`बजेट: रू ${lakh(c.b)}, ${c.f} तला`)+`\nस्तर: ${RATE[S.lv].nm}`+(S.pk?"\nमोडल: "+mdName():"")+(c.A?"\nयसको खर्च कति पर्छ?":"\nयो बजेटमा कत्रो घर बन्छ?")+"\n\n"+link(c);
+  const w=window.epWho?epWho():""; // name and phone, if the visitor has given them
+  if(!(c.A||c.b))return "घर बनाउने कुरा गर्न चाहन्छु।"+w;
+  return "घर बनाउने कुरा गर्न चाहन्छु।\n"+(c.A?`नाप: ${houseSize(c)}, ${c.f} तला (जम्मा ${area(c.A)} वर्गफिट)`:`बजेट: रू ${lakh(c.b)}, ${c.f} तला`)+`\nस्तर: ${RATE[S.lv].nm}`+(S.pk?"\nमोडल: "+mdName():"")+(c.A?"\nयसको खर्च कति पर्छ?":"\nयो बजेटमा कत्रो घर बन्छ?")+w+"\n\n"+link(c);
 }
 /* घरको चित्र: hero shows the finished house, the site card shows it stage by stage */
-const STILL=matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
+let off=false;try{off=localStorage.getItem("ep-ghar-still")==="1";}catch(e){} // switched off in the menu
+const STILL=off||matchMedia("(prefers-reduced-motion:reduce)").matches||!!(navigator.connection&&navigator.connection.saveData);
 let ST=6,stop=null,seen=false;
 function dims(c){
   if(c.l)return{l:c.l,w:c.w,d:S.m?[num(S.len)+" मिटर",num(S.wid)+" मिटर"]:[Math.round(c.l)+" फिट",Math.round(c.w)+" फिट"]};
@@ -466,5 +468,8 @@ $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["l
 render();turnPage();
 </script>
 <script src="ghar-more.js?v=21"></script>
+<script>window.epQuiet=LINKED||CHOSEN;window.epAgain=()=>{const c=calc();$("wa").href=waUrl(c);const a=$("ask");if(a)a.href=waUrl(c);}; // after a name is given</script>
+<script src="intro.js?v=21"></script>
+<script src="ghar-menu.js?v=21"></script>
 </body>
 </html>
