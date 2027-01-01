@@ -76,8 +76,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<script src="gallery.js?v=23"></script>
-<script src="ghar-lang.js?v=23"></script>
+<script src="gallery.js?v=24"></script>
+<script src="ghar-lang.js?v=24"></script>
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f;--ok:#1c7a44}
   *{box-sizing:border-box}
@@ -94,7 +94,7 @@
   #v3[hidden]{display:none}
   .v3m{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700}.v3m[hidden]{display:none}
   .turn{position:absolute;z-index:2;right:10px;top:10px;border:0;border-radius:999px;background:var(--brick);color:#fff;font-size:16px;font-weight:700;padding:9px 15px 7px;min-height:44px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(20,34,40,.3)}
-  .turn[hidden]{display:none}.turn svg{width:20px;height:20px}
+  .turn.lk{right:auto;left:10px;background:rgba(20,34,40,.82)}.turn[hidden]{display:none}.turn svg{width:20px;height:20px}
   .shot.on3{aspect-ratio:1/1;max-height:min(70vh,560px)}
   .fls{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto;padding:10px 14px}
   .fls span{font-weight:700;font-size:16px;white-space:nowrap;margin-right:4px}
@@ -104,6 +104,7 @@
   .parts{padding:2px 16px 10px;max-width:640px;margin:0 auto}
   .pt{display:flex;flex-wrap:wrap;gap:7px}
   .pt button{display:flex;align-items:center;gap:7px;border:2px solid #fff;background:#fff;border-radius:9px;padding:7px 11px 6px;font-size:16px;font-weight:700;line-height:1.3;min-height:44px}
+  .wl{display:flex;align-items:center;gap:9px;margin:10px 0 0;flex-wrap:wrap}.wl[hidden]{display:none}.wl span{font-weight:700;font-size:16px}.wl button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;padding:0;box-shadow:0 0 0 1px #8fa3a0}.wl button[aria-pressed=true]{box-shadow:0 0 0 3px var(--brick)}
   .pt button[hidden]{display:none}
   .pt i{width:13px;height:13px;border-radius:3px;flex:none}
   .pt button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
@@ -210,14 +211,14 @@
 <header><div class="in">
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
   <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। यो निःशुल्क हो।</p>
-</div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
+</div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn lk" id="lk" hidden></button><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
 <div class="fls noprint" id="fls" role="group" aria-label="कति तला?"><span>कति तला?</span><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div>
-<div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite"></p></div></header>
+<div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><div class="wl" id="wl" role="group" aria-label="भित्ताको रङ"><span>भित्ताको रङ</span></div><p id="ptN" aria-live="polite"></p></div></header>
 <main>
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
-    <a class="btn ghost all" href="namuna">घरका नमुनाहरू हेर्नुस्</a>
+    <a class="btn ghost all" href="namuna">ग्यालरीमा सबै घर हेर्नुस्</a>
     <span class="hint">घरको चित्र छुनुस्, माथि ठूलो देखिन्छ। तला चित्रकै तल फेर्नुस्। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा खर्च फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
@@ -256,8 +257,8 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
-<script src="house.js?v=23"></script>
-<script src="ghar3d.js?v=23"></script>
+<script src="house.js?v=24"></script>
+<script src="ghar3d.js?v=24"></script>
 <script>
 "use strict";
 window.epT=window.epT||(s=>s);
@@ -338,7 +339,15 @@ function view3(v){part=v;const on=v!=="";
   if(on)hero3();else if(V3)V3.stop();}
 function hero3(){if(isPhoto(S.md)){view3("");return;}const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
   const p=PART.find(p=>p[0]===part);document.querySelectorAll("#pt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===part);b.hidden=/[012]/.test(b.dataset.v)&&+b.dataset.v>=n;});
-  $("ptN").textContent=p[3]+" यो बुझाउने नमुना मात्र हो, नक्सा वा संरचनाको डिजाइन होइन।";V3.show(pic(),part);}
+  $("ptN").textContent=p[3]+" यो बुझाउने नमुना मात्र हो, नक्सा वा संरचनाको डिजाइन होइन।";$("wl").hidden=/[cbsw]/.test(part);paintLook();V3.show(pic(),part);}
+/* the look of the house: day, evening, night; and in 3D the colour of the painted walls */
+const LK={d:"दिन",e:"साँझ",n:"रात"},WALL=[["","जस्ताको तस्तै"],["#f4f1ea","सेतो"],["#ead9b8","क्रिम"],["#e9b98f","पिच"],["#d8a45a","पहेँलो"],["#b9cfc0","हल्का हरियो"],["#b3c6d4","हल्का नीलो"],["#a7543c","इँटा रङ"]];let wall="";
+function lookNow(){return window.epLookOf?epLookOf(show||S.md):"d";}
+function paintLook(){const b=$("lk");b.hidden=!window.epSetLook||!MD.length||isPhoto(show||S.md)||(!part&&!epLookReady(S.fl));b.textContent="थिम: "+LK[lookNow()];if(V3)V3.look(epLook()||"",wall);}
+$("lk").addEventListener("click",()=>epSetLook({d:"e",e:"n",n:"d"}[lookNow()]));
+document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();epPhotoSite();if(auto)turnPage();});
+function epPhotoSite(){const s=$("site");if(s&&ST===6&&!stop)setStage(6,calc());}
+WALL.forEach(w=>{const b=document.createElement("button");b.type="button";b.style.background=w[0]||"conic-gradient(#f4f1ea,#e9b98f,#b9cfc0,#b3c6d4,#f4f1ea)";b.setAttribute("aria-label",w[1]);b.title=w[1];b.setAttribute("aria-pressed",!w[0]);b.addEventListener("click",()=>{wall=w[0];document.querySelectorAll("#wl button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintLook();});$("wl").appendChild(b);});
 function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
 function tag(c){const d=dims(c).d;if(isPhoto(show||S.md)){$("tag").textContent=mdName(show);return;}$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
 function mdName(v){const m=MD.find(m=>m[0]===(v||S.md));return m?m[1]:"घर";}
@@ -390,7 +399,7 @@ function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
     if(im&&im.decode)im.decode().then(go,turnPage);else go();
   }else turnPage();},3200);}
 function still(){if(!auto)return;auto=false;clearTimeout(tick);if(show){show="";hero();mark2();}}
-function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!(window.gharCan3d&&MD.length&&!isPhoto(S.md));}}
+function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!(window.gharCan3d&&MD.length&&!isPhoto(S.md));paintLook();}}
 function mark2(){document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",!!S.pk&&b.dataset.v===S.md);b.classList.toggle("on",b.dataset.v===show);});}
 function along(v){const md=$("md"),b=md.querySelector('[data-v="'+v+'"]');if(b&&md.scrollTo)md.scrollTo({left:b.offsetLeft-md.offsetLeft-(md.clientWidth-b.offsetWidth)/2,behavior:STILL?"auto":"smooth"});}
 function pick(v){still();show="";if(S.md!==v||!S.pk){S.md=v;S.pk=true;render();}else{hero();mark2();}}
@@ -469,9 +478,9 @@ document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();turnPage();
 </script>
-<script src="ghar-more.js?v=23"></script>
+<script src="ghar-more.js?v=24"></script>
 <script>window.epQuiet=LINKED||CHOSEN;window.epAgain=()=>{const c=calc();$("wa").href=waUrl(c);const a=$("ask");if(a)a.href=waUrl(c);}; // after a name is given</script>
-<script src="intro.js?v=23"></script>
-<script src="ghar-menu.js?v=23"></script>
+<script src="intro.js?v=24"></script>
+<script src="ghar-menu.js?v=24"></script>
 </body>
 </html>
