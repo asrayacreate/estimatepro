@@ -1,9 +1,9 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v25";
+const CACHE = "estimatepro-v29";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=25", "ghar-lang.js?v=25", "lang-ne.js?v=25", "house.js?v=25", "ghar-more.js?v=25", "ghar-menu.js?v=25", "intro.js?v=25", "menu.js?v=25", "manifest.json",
+const ASSETS = ["./", "ghar", "namuna", "gallery.js?v=29", "ghar-lang.js?v=29", "lang-ne.js?v=29", "house.js?v=29", "ghar-more.js?v=29", "ghar-menu.js?v=29", "intro.js?v=29", "menu.js?v=29", "manifest.json",
   "ghar-img/prerak-2-6.webp", "ghar-img/towerb-2-6.webp", "ghar-img/prerak-1-6.webp",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
@@ -36,9 +36,26 @@ self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys().then(keys =>
       Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    ).then(() => self.clients.claim()).then(() => { renew(); })
   );
 });
+
+// The homeowner's page left open from an older version is loaded again. A page of today answers with its number
+// (ghar-menu.js); one from before that can't answer. The contractor's app is left alone: somebody may be at work in it.
+function renew() {
+  const now = +CACHE.split("-v")[1];
+  return self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(all => all
+    .filter(c => /^\/ghar(\.html)?$/.test(new URL(c.url).pathname))
+    .forEach(c => {
+      const ch = new MessageChannel();
+      const late = setTimeout(() => c.navigate(c.url).catch(() => {}), 8000);
+      ch.port1.onmessage = e => {
+        clearTimeout(late);
+        if (+e.data < now) c.navigate(c.url).catch(() => {});
+      };
+      c.postMessage("ep-version", [ch.port2]);
+    })).catch(() => {});
+}
 
 self.addEventListener("fetch", e => {
   const req = e.request;

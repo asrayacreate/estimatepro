@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>घरका नमुनाहरू | प्रेरक, हेटौँडा</title>
+<title>घरका नमुनाहरू: नेपाली घरका डिजाइन | इस्टिमेट प्रो (Estimate Pro Nepal)</title>
 <meta name="description" content="नेपालमा बन्ने खालका घरका नमुना 1 देखि 3 तलासम्म हेर्नुस्, मन परेको रोजेर खर्च प्रेरकलाई सोध्नुस्।">
 <meta name="author" content="Prerak Multipurpose Pvt. Ltd.">
 <link rel="canonical" href="https://estimateproerp.com/namuna">
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<script src="gallery.js?v=25"></script>
-<script src="ghar-lang.js?v=25"></script>
+<script src="gallery.js?v=29"></script>
+<script src="ghar-lang.js?v=29"></script>
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f}
   *{box-sizing:border-box}[hidden]{display:none!important}
@@ -59,10 +59,12 @@
   <div class="gr" id="gr" role="group"></div>
   <div class="gd" id="gd"></div>
   <p class="note" id="note"></p>
+  <p class="note">इस्टिमेट प्रोमा नेपालमा बन्ने खालका 24 थरी घरको चित्र छन्, 1 देखि 3 तलासम्म, सानो घडेरी, तल पसल माथि घर र ढुङ्गा वा इँटा लगाएका मोहडासमेत। मन परेको घर रोज्नुस्, त्यसको खर्च प्रेरकलाई सोध्नुस्।</p>
+  <p class="note" lang="en">House designs in Nepal: sample house pictures from Estimate Pro Nepal by Prerak Multipurpose Pvt. Ltd., Hetauda.</p>
 </main>
 <dialog id="dg" aria-labelledby="nm"><div class="big"><div id="pic" style="position:absolute;inset:0"></div><button type="button" class="x" id="x">×</button><button type="button" class="lk" id="lk" hidden></button><button type="button" class="nx" id="pv">‹</button><button type="button" class="nx" id="nx">›</button></div>
   <div class="tx"><h2 id="nm"></h2><div class="fl" id="fl" role="group"></div><a class="btn" id="go"></a></div></dialog>
-<script src="house.js?v=25"></script>
+<script src="house.js?v=29"></script>
 <script>
 "use strict";
 /* The folders of the one gallery (gallery.js): house samples, and Prerak's own sites once they have pictures. */
@@ -97,7 +99,7 @@ const LK=EN?{d:"Day",e:"Evening",n:"Night"}:{d:"दिन",e:"साँझ",n:"�
 $("lk").onclick=()=>epSetLook({d:"e",e:"n",n:"d"}[epLookOf(list()[at].id)]);
 document.addEventListener("eplook",()=>{draw();if($("dg").open)show();});
 function open_(i){at=i;const d=$("dg");if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");}show();}
-$("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));document.title=T.h+(EN?" | Prerak, Hetauda":" | प्रेरक, हेटौँडा");
+$("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));if(EN)document.title=T.h+" | Estimate Pro Nepal";
 $("fl").innerHTML="<span>"+T.fl+"</span>"+[1,1.5,2,2.5,3].map(n=>'<button type="button" data-v="'+n+'">'+n+"</button>").join("");$("fl").setAttribute("aria-label",T.fl);
 document.querySelectorAll("#fl button").forEach(b=>b.onclick=()=>{fl=+b.dataset.v;show();});
 const go=d=>{const n=list().length;at=(at+d+n)%n;show();};$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
@@ -106,6 +108,6 @@ document.addEventListener("keydown",e=>{if(!$("dg").open)return;if(e.key==="Arro
 if(F.length>1){$("fd").hidden=false;F.forEach(f=>{const b=document.createElement("button");b.type="button";b.dataset.k=f.k;const i=document.createElement("i"),t=document.createElement("b"),s=document.createElement("small");t.textContent=f.t;s.textContent=f.l.length+" "+T.n;b.append(i,t,s);b.onclick=()=>{fo=f;gr="";draw();};$("fd").appendChild(b);const was=fo;fo=f;thumb(i,f.l[0]);fo=was;});}
 if(fo)draw();
 </script>
-<script src="ghar-menu.js?v=25"></script>
+<script src="ghar-menu.js?v=29"></script>
 </body>
 </html>
