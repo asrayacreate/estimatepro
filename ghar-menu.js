@@ -107,6 +107,17 @@ mn.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b
   else if(a==="lang")epGharLang(window.epEN?"ne":"en");else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}});
 bar.querySelector(".op").addEventListener("click",function(){paint();show(mn);});bar.querySelector(".me").addEventListener("click",function(){ask();});
 paint();
+/* A tab left open for days, or one the browser brings back from its own store, must not go on showing an old page:
+   when it comes to the front it asks for the newest version number (the one in service-worker.js) and loads again if it is behind.
+   The choices are kept (ep-ghar). Not while somebody types, and at most once in 11 minutes for a version, since the host itself may lag. */
+var me=D.querySelector('script[src*="ghar-menu.js"]'),VER=me&&+(/[?&]v=(\d+)/.exec(me.getAttribute("src"))||[])[1]||0,asked=0;
+function newest(){var n=Date.now();if(!VER||!window.fetch||D.visibilityState==="hidden"||n-asked<60000)return;asked=n;
+  fetch("service-worker.js?_="+n,{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+    var v=+(/estimatepro-v(\d+)/.exec(t)||[])[1]||0,a=D.activeElement,g=(visit("ep-newest")||"").split(":");
+    if(v<=VER||(a&&/^(INPUT|TEXTAREA)$/.test(a.nodeName))||(+g[0]===v&&n-g[1]<66e4))return;
+    visit("ep-newest",v+":"+n);location.reload();}).catch(function(){asked=0;});}
+D.addEventListener("visibilitychange",newest);window.addEventListener("pageshow",newest);window.addEventListener("focus",newest);setInterval(newest,9e5);setTimeout(newest,2500);
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="ep-version"&&e.ports[0])e.ports[0].postMessage(VER);});
 // once in a visit, after the opening pictures; never over a choice somebody sent or picked in the gallery
 if(page==="ghar"&&!who()&&!window.epQuiet&&!visit("ep-asked")){
   var go=function(){if(who()||ms.open||mn.open||sd.open||visit("ep-asked"))return;visit("ep-asked","1");ask();};

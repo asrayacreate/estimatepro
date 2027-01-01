@@ -282,7 +282,8 @@ window.epBuild=function(el,o,ms,each,done){
 var still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,FL=[1,1.5,2,2.5,3];
 // name on file, name shown, group: p better finished, s plain, o other designs. The groups are about looks only, never the rate.
 var G=(window.EP_GALLERY||{}).houses||[],BY={},MODELS=G.map(function(h){BY[h.id]=h;return[h.id,h.name,h.group||"o",h.en||h.name];}); // the list itself is in gallery.js
-var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",prerak:"tower",stoneb:"tower",towerb:"tower",narrow:"tower",slopet:"slope",roundb:"open",jasta:"open",shutter:"tower",newa:"slope",corner:"open"};
+var DRAWN={box:"box",open:"open",slope:"slope",tower:"tower",terrace:"terrace",prerak:"tower",stoneb:"tower",towerb:"tower",narrow:"tower",slopet:"slope",roundb:"open",jasta:"open",shutter:"tower",newa:"slope",corner:"open",jaali:"tower",porch:"tower",dachib:"open",curve:"open",classic:"open"};
+window.epDrawn=function(m){return DRAWN[m]||DRAWN[BY[m]&&BY[m].like]||"box";}; // which of the five drawings is nearest to a model
 var st=document.createElement("style");st.textContent=
   ".eppic{position:relative;overflow:hidden;background:#b4c9d8}.eppic.epd{background:linear-gradient(#a9c8e2,#e9e6de 58%,#8fb36c 58%,#6f9a50)}"+
   ".eppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;display:block}.eppic img.epin{opacity:1}"+
@@ -326,7 +327,7 @@ function film(el,o){
 }
 function drawn(el,o){ // no picture (offline and never opened): the drawing
   if(!window.epHouse)return;el.classList.add("epd");var a=el.querySelectorAll("img");for(var i=0;i<a.length;i++)a[i].remove();
-  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:DRAWN[o.m]||"box",k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
+  epHouse(el,{l:34,w:24,f:floors(o.f),lv:"mid",m:epDrawn(o.m),k:o.small?6:o.k,thumb:o.small?1:0,alt:o.alt});
 }
 window.epPhoto.models=MODELS;window.epPhoto.isPhoto=photo;
 window.epPhoto.get=function(o){var i=new Image();i.src=src(o);return i;};
