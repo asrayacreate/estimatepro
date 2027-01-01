@@ -10,7 +10,7 @@ window.epGharLang=function(l){try{localStorage.setItem("ep-lang",l);}catch(e){}l
 if(!en)return;
 document.documentElement.lang="en";
 var D={
-"घर बनाउन कति खर्च लाग्छ?":"What does it cost to build a house?","घर बनाउन कति खर्च लाग्छ? | प्रेरक, हेटौँडा":"What does it cost to build a house? | Prerak, Hetauda",
+"घर बनाउन कति खर्च लाग्छ?":"What does it cost to build a house?","घर बनाउने खर्च: घर बनाउन कति लाग्छ? | इस्टिमेट प्रो, प्रेरक हेटौँडा":"What does it cost to build a house? | EstimatePro Nepal, Prerak Hetauda",
 "नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। यो निःशुल्क हो।":"Choose the size, storeys and finish, then ask Prerak the cost. It's free.",
 "घुमाएर हेर्नुस्":"Turn it in 3D","कति तला?":"How many storeys?","घरको कुन भाग हेर्ने":"Which part of the house to see","घरको मोडल छान्नुहोस्":"Choose a house model","घरको किसिम":"Kind of house",
 "घरका नमुनाहरू हेर्नुस्":"See all house samples","घरको चित्र छुनुस्, माथि ठूलो देखिन्छ। तला चित्रकै तल फेर्नुस्। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा खर्च फेरिँदैन।":"Tap a house to see it big above. Change the storeys right below the picture. The pictures are samples only. Premium and Standard here are only looks: changing the model does not change the cost.",
