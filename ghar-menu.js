@@ -60,7 +60,7 @@ D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(
 var bar=D.createElement("div");bar.className="mbar noprint";bar.innerHTML='<div><button type="button" class="op" aria-label="मेनु खोल्ने" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>इस्टिमेट प्रो<small>प्रेरक मल्टिपर्पज, हेटौँडा</small></b><button type="button" class="me" aria-label="मेरो विवरण"></button></div>';
 // opened from the app's own menu: a clear way back
 var fromApp=false;try{fromApp=sessionStorage.getItem("ep-from-app")==="1";}catch(e){}
-if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="./";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));}
+if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="./";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));bar.querySelector("small").remove();}
 D.body.insertBefore(bar,D.body.firstChild);
 var mn=dlg("mn","मेनु"),open=false;
 function link(i,t,h,x){return '<a href="'+h+'"'+(x||"")+">"+ic(i)+"<span>"+t+"</span></a>";}
