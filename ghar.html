@@ -149,7 +149,7 @@
   .gr{display:flex;gap:6px;padding:10px 16px 0}
   .gr button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.2;min-height:44px}
   .gr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-  .all{margin:12px 0 4px}
+  .all{margin:12px 16px 4px}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
@@ -157,7 +157,7 @@
   .ask .btn{margin:14px 0 10px;font-size:19px;padding:15px 12px 13px;border:2px solid #fff}.ask .s a{color:#fff;font-weight:700;white-space:nowrap}
   .site{padding:0;overflow:hidden}
   .site .body{padding:16px 18px 18px}
-  .crew{position:relative;aspect-ratio:16/9;background:#dfe6e4;overflow:hidden;border-bottom:3px solid #fff}
+  .card,.crew{scroll-margin-top:66px}.crew{position:relative;aspect-ratio:16/9;background:#dfe6e4;overflow:hidden;border-bottom:3px solid #fff}
   .crew div{position:absolute;inset:0;opacity:0;transition:opacity .35s}.crew div.on{opacity:1}
   .crew img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden}.crew img.on{visibility:visible}
   .crew p{position:absolute;left:10px;bottom:10px;margin:0;background:rgba(20,34,40,.82);color:#fff;border-radius:8px;padding:5px 11px 3px;font-size:16px;font-weight:650;line-height:1.35}
@@ -207,7 +207,7 @@
 <body>
 <header><div class="in">
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
-  <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। निःशुल्क, दर्ता गर्नु पर्दैन।</p>
+  <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। यो निःशुल्क हो।</p>
 </div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
 <div class="fls noprint" id="fls" role="group" aria-label="कति तला?"><span>कति तला?</span><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div>
 <div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite"></p></div></header>
@@ -439,7 +439,7 @@ function render(){
   if(c.A){
     if(old){$("site").replaceWith(old);$("crew").replaceWith(oldC);}
     setStage(ST,c);
-    document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{halt();setStage(+b.dataset.st,calc());}));
+    document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{halt();setStage(+b.dataset.st,calc());if(b.classList.contains("row")&&$("crew").scrollIntoView)$("crew").scrollIntoView({block:"start",behavior:STILL?"auto":"smooth"});}));
     const go=d=>{halt();setStage(Math.max(0,Math.min(6,ST+d)),calc());};
     $("prev").addEventListener("click",()=>go(-1));$("next").addEventListener("click",()=>go(1));$("play").addEventListener("click",()=>{film=!STILL;play(calc());});
     if(film&&was)later(900);else arm();
