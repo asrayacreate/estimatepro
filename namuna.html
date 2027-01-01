@@ -59,8 +59,8 @@
 </main>
 <dialog id="dg" aria-labelledby="nm"><div class="big"><div id="pic" style="position:absolute;inset:0"></div><button type="button" class="x" id="x">×</button><button type="button" class="nx" id="pv">‹</button><button type="button" class="nx" id="nx">›</button></div>
   <div class="tx"><h2 id="nm"></h2><div class="fl" id="fl" role="group"></div><a class="btn" id="go"></a></div></dialog>
-<script src="gallery.js?v=22"></script>
-<script src="house.js?v=22"></script>
+<script src="gallery.js?v=23"></script>
+<script src="house.js?v=23"></script>
 <script>
 "use strict";
 /* The folders of the one gallery (gallery.js): house samples, and Prerak's own sites once they have pictures. */
@@ -100,6 +100,6 @@ document.addEventListener("keydown",e=>{if(!$("dg").open)return;if(e.key==="Arro
 if(F.length>1){$("fd").hidden=false;F.forEach(f=>{const b=document.createElement("button");b.type="button";b.dataset.k=f.k;const i=document.createElement("i"),t=document.createElement("b"),s=document.createElement("small");t.textContent=f.t;s.textContent=f.l.length+" "+T.n;b.append(i,t,s);b.onclick=()=>{fo=f;gr="";draw();};$("fd").appendChild(b);const was=fo;fo=f;thumb(i,f.l[0]);fo=was;});}
 if(fo)draw();
 </script>
-<script src="ghar-menu.js?v=22"></script>
+<script src="ghar-menu.js?v=23"></script>
 </body>
 </html>
