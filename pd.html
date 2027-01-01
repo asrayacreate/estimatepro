@@ -1,17 +1,12 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>body{margin:0;background:#c5cbd0;display:flex;gap:12px;padding:12px;align-items:flex-start}iframe{border:0;width:375px;height:900px;border-radius:14px;background:#fff;flex:none}img{width:650px;background:#fff}</style></head><body><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><style>body{margin:0;background:#c5cbd0;display:flex;gap:12px;padding:12px;align-items:flex-start}iframe{border:0;width:375px;height:880px;border-radius:14px;background:#fff;flex:none}img{width:650px;background:#fff}</style></head><body><script>
 const W=ms=>new Promise(r=>setTimeout(r,ms)),q=new URLSearchParams(location.search).get("s")||"a";
-const T=Date.UTC(2026,11,31),sv=(r,s,B,b)=>({t:T,s:Object.assign({mode:"size",m:false,len:"40",wid:"25",bud:"",fl:2,lv:"mid",md:"prerak"},s),r,B:B||0,b:b||0});
 const S0={mode:"size",m:false,len:"40",wid:"25",bud:"",fl:2,lv:"mid",md:"prerak",mv:2};
-async function fr(ls,after){localStorage.clear();for(const k in ls)localStorage.setItem(k,typeof ls[k]==="string"?ls[k]:JSON.stringify(ls[k]));const f=document.createElement("iframe");f.src="ghar.html";document.body.append(f);await new Promise(r=>f.onload=r);await W(500);if(after)await after(f.contentWindow,f.contentDocument);return f;}
+async function fr(src,ls,after){localStorage.clear();for(const k in ls)localStorage.setItem(k,typeof ls[k]==="string"?ls[k]:JSON.stringify(ls[k]));const f=document.createElement("iframe");f.src=src;document.body.append(f);await new Promise(r=>f.onload=r);await W(600);if(after)await after(f.contentWindow,f.contentDocument);return f;}
 const jpg=async file=>{const b=new Uint8Array(await file.arrayBuffer());let i=0;while(!(b[i]===255&&b[i+1]===216))i++;return URL.createObjectURL(new Blob([b.slice(i)],{type:"image/jpeg"}));};
-const show=async(w)=>{const f=await w.epGharPdf();const i=new Image();i.src=await jpg(f);document.body.append(i);i.title=f.name+" "+f.size;console.log(f.name,f.size);document.title=f.name+" "+f.size;};
-window.addEventListener("unhandledrejection",e=>{document.title="ERR "+e.reason;document.body.append(String(e.reason&&e.reason.stack))});
-(async()=>{
- if(q==="a"){await fr({"ep-ghar":S0},async(w,d)=>{d.getElementById("acts").scrollIntoView({block:"center"});});
-  await fr({"ep-ghar":S0,"ep-ghar-call":String(Date.now()),"ep-ghar-saved":[sv(3400,{},2400),sv(3900,{lv:"good",md:"towerb",fl:1},1200)]});
-  await fr({"ep-ghar":S0,"ep-ghar-call":String(Date.now())},async(w,d)=>{d.getElementById("save").click();d.getElementById("acts").scrollIntoView();});}
- if(q==="p")await fr({"ep-ghar":S0,"ep-ghar-call":"9999999999999"},show);
- if(q==="b")await fr({"ep-ghar":Object.assign({},S0,{mode:"budget",bud:"60",lv:"basic",md:"stoneb",fl:2.5}),"ep-ghar-call":"9999999999999"},show);
- await W(1500);if(q==="a")document.title="ready";
-})();
+(async()=>{const C={"ep-ghar":S0,"ep-ghar-call":"9999999999999"};
+ if(q==="a"){await fr("ghar.html",C);await fr("ghar.html",C,(w,d)=>d.querySelector("#lv").scrollIntoView());await fr("ghar.html",C,(w,d)=>d.querySelector(".site").scrollIntoView());
+  await fr("ghar.html",C,(w,d)=>{d.querySelector("#save").click();d.querySelector("#acts").scrollIntoView();});}
+ if(q==="j"){const R={"ep-owner-rates":"[3300,3600,3900]"};await fr("jawaf.html?l=40&w=25&t=2&s=mid",R);await fr("jawaf.html?l=40&w=25&t=2&s=mid",R,(w,d)=>d.querySelector(".res").scrollIntoView());await fr("jawaf.html?b=60&t=1&s=good",R);await fr("jawaf.html?l=40&w=25&t=2&s=mid",{});}
+ if(q==="p")await fr("ghar.html",C,async w=>{const i=new Image();i.src=await jpg(await w.epGharPdf());document.body.append(i);});
+ document.title="ready";})();
 </script></body></html>
