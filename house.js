@@ -294,7 +294,7 @@ document.head.appendChild(st);
 function floors(f){f=parseFloat(f)||1;return FL.reduce(function(a,b){return Math.abs(b-f)<Math.abs(a-f)?b:a;});}
 /* The look ("थिम"): day, evening or night. Kept in "ep-look"; without a choice every house keeps the light it was drawn in
    (group o by day, the others in the evening), so only the other two have a picture of their own: <model>-<storeys>-6<d|e|n>.webp */
-var LOOKS={d:1,e:1,n:1},LOOKF=[1,2,2.5];
+var LOOKS={d:1,e:1,n:1},LOOKF=[1,1.5,2,2.5,3];
 function getLook(){try{var l=localStorage.getItem("ep-look");return LOOKS[l]?l:"";}catch(e){return "";}}
 window.epLook=getLook;window.epLookReady=function(f){return LOOKF.indexOf(floors(f))>=0;};
 window.epSetLook=function(l){try{if(LOOKS[l])localStorage.setItem("ep-look",l);else localStorage.removeItem("ep-look");}catch(e){}document.dispatchEvent(new Event("eplook"));};
