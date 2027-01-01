@@ -78,8 +78,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
-<script src="gallery.js?v=30"></script>
-<script src="ghar-lang.js?v=30"></script>
+<script src="gallery.js?v=31"></script>
+<script src="ghar-lang.js?v=31"></script>
 <style>
   :root{--ink:#17252b;--soft:#52636a;--line:#d3dcda;--bg:#edf1ef;--brick:#a63f27;--leaf:#1f5a45;--gold:#f2a41f;--ok:#1c7a44}
   *{box-sizing:border-box}
@@ -163,11 +163,9 @@
   .ask .btn{margin:14px 0 10px;font-size:19px;padding:15px 12px 13px;border:2px solid #fff}.ask .s a{color:#fff;font-weight:700;white-space:nowrap}
   .site{padding:0;overflow:hidden}
   .site .body{padding:16px 18px 18px}
-  /* the whole house with its foundation in the ground, drawn by epHouse (house.js) to the chosen size, storeys and finish */
-  .cut .land{position:relative;background:linear-gradient(#bfe4ec,#e6f4f0 56%,#8fb36c 56%,#7aa259 81.5%,#6f4a33 81.5%,#5d3d2a)}
-  .cut .hills{position:absolute;left:0;right:0;width:100%;bottom:44%;height:26%;pointer-events:none}
-  .cut .house{position:relative;height:clamp(220px,64vw,400px)}
-  .cut .body{padding:11px 18px 10px;font-size:15.5px;color:var(--soft)}
+  /* houses from the gallery, one after the other, in the storeys chosen: cut() below */
+  .cut .shot{max-width:none}.cut .eppic{position:absolute;inset:0}
+  .cut .body{padding:13px 18px 16px}.cut .body p{margin:0 0 10px;font-size:16px;color:var(--soft)}
   .card,.crew{scroll-margin-top:66px}.crew{position:relative;aspect-ratio:16/9;background:#dfe6e4;overflow:hidden;border-bottom:3px solid #fff}
   .crew div{position:absolute;inset:0;opacity:0;transition:opacity .35s}.crew div.on{opacity:1}
   .crew img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden}.crew img.on{visibility:visible}
@@ -274,8 +272,8 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
-<script src="house.js?v=30"></script>
-<script src="ghar3d.js?v=30"></script>
+<script src="house.js?v=31"></script>
+<script src="ghar3d.js?v=31"></script>
 <script>
 "use strict";
 window.epT=window.epT||(s=>s);
@@ -362,7 +360,7 @@ const LK={d:"दिन",e:"साँझ",n:"रात"},WALL=[["","जस्त�
 function lookNow(){return window.epLookOf?epLookOf(show||S.md):"d";}
 function paintLook(){const b=$("lk");b.hidden=!window.epSetLook||!MD.length||isPhoto(show||S.md)||(!part&&!epLookReady(S.fl));b.textContent="थिम: "+LK[lookNow()];if(V3)V3.look(epLook()||"",wall);}
 $("lk").addEventListener("click",()=>epSetLook({d:"e",e:"n",n:"d"}[lookNow()]));
-document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();models();epPhotoSite();if(auto)turnPage();});
+document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();models();epPhotoSite();if(cutV)cutShow(cutV);if(auto)turnPage();});
 function epPhotoSite(){const s=$("site");if(s&&ST===6&&!stop)setStage(6,calc());}
 WALL.forEach(w=>{const b=document.createElement("button");b.type="button";b.style.background=w[0]||"conic-gradient(#f4f1ea,#e9b98f,#b9cfc0,#b3c6d4,#f4f1ea)";b.setAttribute("aria-label",w[1]);b.title=w[1];b.setAttribute("aria-pressed",!w[0]);b.addEventListener("click",()=>{wall=w[0];document.querySelectorAll("#wl button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintLook();});$("wl").appendChild(b);});
 function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
@@ -403,6 +401,16 @@ function play(c){if(stop)stop();if(!window.epPlay||pend())return;
   stop=epPlay($("site"),pic(),[0,1,2,3,4,5,6],STEP,k=>setStage(k,calc()),()=>{stop=null;if(film)later(3200);});}
 function later(ms){clearTimeout(again);again=setTimeout(()=>{again=0;if(!film)return;if(inView($("site")))play(calc());else arm();},ms);}
 function arm(){if(film&&watch&&$("site")){seen=false;watch.observe($("site"));}} // waits until it is on screen again
+/* The gallery's own houses under the inquiry card: the chosen one first, then the other new ones (groups p and s, and
+   whatever photo is uploaded later), each in the chosen number of storeys. Only to look at: it changes no choice. */
+let cutT=0,cutV="",cutK="";
+function cutNext(){const L=MD.filter(m=>m[2]!=="o"||isPhoto(m[0])).map(m=>m[0]),n=L[(L.indexOf(cutV)+1)%L.length];return n||S.md;}
+function cutShow(v){const e=$("cut");if(!e||!window.epPhoto)return;cutV=v;const t=mdName(v)+(isPhoto(v)?"":", "+S.fl+" तला");
+  epPhoto(e,{m:v,f:num(S.fl)||1,k:6,alt:t});$("cutN").textContent=isPhoto(v)?mdName(v):mdName(v)+" · "+S.fl+" तला";}
+function cut(){const k=S.md+"-"+S.fl;if(k!==cutK){cutK=k;cutV=S.md;}cutShow(cutV);clearTimeout(cutT);
+  const c=navigator.connection;if(STILL||!MD.length||(c&&c.saveData))return;
+  const go=()=>{cutT=setTimeout(()=>{if(!inView($("cut")))return go();
+    const n=cutNext(),key=cutK,im=epPhoto.get({m:n,f:num(S.fl)||1,k:6}),ok=()=>{if(key===cutK)cutShow(n);go();};if(im.decode)im.decode().then(ok,()=>{cutV=n;go();});else ok();},3600);};go();}
 let film=!STILL,again=0; // the stages play round and round until one of them is tapped
 function halt(){film=false;clearTimeout(again);again=0;if(stop){stop();stop=null;}}
 function inView(e){if(!e)return false;const r=e.getBoundingClientRect();return !document.hidden&&r.bottom>60&&r.top<innerHeight-120;}
@@ -452,7 +460,7 @@ function render(){
   // the house and its stages stay whatever is filled in: a size, a budget or nothing yet
   {
     h+=`
-    <section class="card site cut noprint"><div class="land"><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#b4dad5" d="M0 80V44C30 34 44 14 74 18s40 24 66 18 40-34 72-32 38 30 66 26 34-22 62-16 40 24 60 26v40z"/><path fill="#7db7a0" d="M0 80V60c36-4 58-22 96-18s62 20 102 14 60-22 100-16 66 20 102 16v24z"/></svg><div class="house" id="cut"></div></div><div class="body">जमिनमुनिको जगदेखि छतसम्म, ${c.A?"तपाईंले रोजेको नाप र तलामा।":"तपाईंले रोजेको तलामा।"}</div></section>
+    <section class="card site cut noprint"><div class="shot"><div class="eppic" id="cut"></div><div class="tag" id="cutN"></div></div><div class="body"><p>ग्यालरीका नयाँ घर, तपाईंले रोजेको तलामा।</p><a class="btn ghost all" href="namuna">ग्यालरीमा सबै घर हेर्नुस्</a></div></section>
     <section class="card site"><div class="crew noprint" id="crew" role="img"><p></p></div><div class="shot noprint eppic" id="site"></div><div class="body"><h2>घर कसरी बन्छ</h2>
       <div class="tl">${STAGES.map((s,i)=>`<button type="button" data-st="${i}" style="flex:${s[1]}" aria-label="${stageName(i)}"><span></span></button>`).join("")}</div>
       <div class="now" id="now" aria-live="polite"></div>
@@ -469,7 +477,7 @@ function render(){
   if(part)hero3();
   {
     if(old){$("site").replaceWith(old);$("crew").replaceWith(oldC);$("cut").replaceWith(oldH);}
-    if(window.epHouse)epHouse($("cut"),{l:c.A?dims(c).l:30,w:c.A?dims(c).w:25,f:num(S.fl)||1,lv:S.lv,m:window.epDrawn?epDrawn(S.md):"box",k:6,alt:"जगसहित पूरा घरको चित्र, "+S.fl+" तला"});
+    cut();
     setStage(ST,c);
     document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>{halt();setStage(+b.dataset.st,calc());if(b.classList.contains("row")&&$("crew").scrollIntoView)$("crew").scrollIntoView({block:"start",behavior:STILL?"auto":"smooth"});}));
     const go=d=>{halt();setStage(Math.max(0,Math.min(6,ST+d)),calc());};
@@ -499,9 +507,9 @@ document.querySelectorAll("#pt button").forEach(b=>b.addEventListener("click",()
 $("unit").addEventListener("click",()=>{const f=S.m?1/0.3048:0.3048;S.m=!S.m;["len","wid"].forEach(id=>{const n=num(S[id]);if(n){S[id]=String(Math.round(n*f*100)/100);$(id).value=S[id];}});render();});
 render();turnPage();
 </script>
-<script src="ghar-more.js?v=30"></script>
+<script src="ghar-more.js?v=31"></script>
 <script>window.epQuiet=LINKED||CHOSEN;window.epAgain=()=>{const c=calc();$("wa").href=waUrl(c);const a=$("ask");if(a)a.href=waUrl(c);}; // after a name is given</script>
-<script src="intro.js?v=30"></script>
-<script src="ghar-menu.js?v=30"></script>
+<script src="intro.js?v=31"></script>
+<script src="ghar-menu.js?v=31"></script>
 </body>
 </html>
