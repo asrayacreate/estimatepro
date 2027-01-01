@@ -345,7 +345,7 @@ const LK={d:"दिन",e:"साँझ",n:"रात"},WALL=[["","जस्त�
 function lookNow(){return window.epLookOf?epLookOf(show||S.md):"d";}
 function paintLook(){const b=$("lk");b.hidden=!window.epSetLook||!MD.length||isPhoto(show||S.md)||(!part&&!epLookReady(S.fl));b.textContent="थिम: "+LK[lookNow()];if(V3)V3.look(epLook()||"",wall);}
 $("lk").addEventListener("click",()=>epSetLook({d:"e",e:"n",n:"d"}[lookNow()]));
-document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();epPhotoSite();if(auto)turnPage();});
+document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();models();epPhotoSite();if(auto)turnPage();});
 function epPhotoSite(){const s=$("site");if(s&&ST===6&&!stop)setStage(6,calc());}
 WALL.forEach(w=>{const b=document.createElement("button");b.type="button";b.style.background=w[0]||"conic-gradient(#f4f1ea,#e9b98f,#b9cfc0,#b3c6d4,#f4f1ea)";b.setAttribute("aria-label",w[1]);b.title=w[1];b.setAttribute("aria-pressed",!w[0]);b.addEventListener("click",()=>{wall=w[0];document.querySelectorAll("#wl button").forEach(x=>x.setAttribute("aria-pressed",x===b));paintLook();});$("wl").appendChild(b);});
 function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}

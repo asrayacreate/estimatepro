@@ -303,7 +303,7 @@ function lit(o){var l=getLook();return l&&BY[o.m]&&LOOKF.indexOf(floors(o.f))>=0
 function photo(m){return !!(BY[m]&&BY[m].photo);}
 function src(o){
   if(photo(o.m)){if(o.small||o.k===undefined||+o.k>5)return BY[o.m].photo;o=Object.assign({},o,{m:BY[o.m].like||"sada"});} // an uploaded photo has no stages of its own
-  return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":+o.k===6&&!o.plain?"6"+lit(o):o.k)+".webp";}
+  return "ghar-img/"+o.m+"-"+floors(o.f)+"-"+(o.small?"t":o.k)+(o.plain||!(o.small||+o.k===6)?"":lit(o))+".webp";}
 window.epPhoto=function(el,o){
   o=Object.assign({m:"prerak",f:1,k:6},o);var u=src(o);
   if(!el.classList.contains("eppic"))el.classList.add("eppic");

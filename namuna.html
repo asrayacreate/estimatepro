@@ -95,7 +95,7 @@ function show(){
 }
 const LK=EN?{d:"Day",e:"Evening",n:"Night"}:{d:"दिन",e:"साँझ",n:"रात"};
 $("lk").onclick=()=>epSetLook({d:"e",e:"n",n:"d"}[epLookOf(list()[at].id)]);
-document.addEventListener("eplook",()=>{if($("dg").open)show();});
+document.addEventListener("eplook",()=>{draw();if($("dg").open)show();});
 function open_(i){at=i;const d=$("dg");if(!d.open){if(d.showModal)d.showModal();else d.setAttribute("open","");}show();}
 $("go").textContent=T.go;[["x","x"],["pv","pv"],["nx","nx"]].forEach(a=>$(a[0]).setAttribute("aria-label",T[a[1]]));document.title=T.h+(EN?" | Prerak, Hetauda":" | प्रेरक, हेटौँडा");
 $("fl").innerHTML="<span>"+T.fl+"</span>"+[1,1.5,2,2.5,3].map(n=>'<button type="button" data-v="'+n+'">'+n+"</button>").join("");$("fl").setAttribute("aria-label",T.fl);
