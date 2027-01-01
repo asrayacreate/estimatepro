@@ -149,6 +149,7 @@
   .gr{display:flex;gap:6px;padding:10px 16px 0}
   .gr button{flex:1;border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.2;min-height:44px}
   .gr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .all{margin:12px 0 4px}
   .res{background:var(--brick);color:#fff;border:0}
   .res .t{font-weight:600;color:#ffe3d6}
   .res .big{font-size:40px;font-weight:800;font-stretch:88%;line-height:1.1;margin:2px 0 8px;font-variant-numeric:tabular-nums}
@@ -214,6 +215,7 @@
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
     <div class="md" id="md" role="group" aria-labelledby="mdT"></div>
+    <a class="btn ghost all" href="namuna">घरका नमुनाहरू हेर्नुस्</a>
     <span class="hint">घरको चित्र छुनुस्, माथि ठूलो देखिन्छ। तला चित्रकै तल फेर्नुस्। चित्र नमुना मात्र हो। प्रिमियम र स्ट्यान्डर्ड घरको रूप मात्र हो, मोडल फेर्दा खर्च फेरिँदैन।</span>
   </section>
   <section class="card" id="form">
@@ -252,6 +254,7 @@
   <a class="btn call" href="tel:+9779801069733">प्रेरकलाई बोलाउनुस्</a>
   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/9779801069733">WhatsApp गर्नुस्</a>
 </div></div></div>
+<script src="gallery.js?v=21"></script>
 <script src="house.js?v=21"></script>
 <script src="ghar3d.js?v=21"></script>
 <script>
@@ -281,6 +284,8 @@ const Q=new URLSearchParams(location.search),LINKED=Q.has("t")&&(Q.has("b")||(Q.
 if(LINKED){let own=false;try{own=!!localStorage.getItem("ep-owner-rates");}catch(e){}if(own)location.replace("jawaf"+location.search);
   const q=k=>{const v=parseFloat(Q.get(k));return v>0&&v<1e5?String(v):"";};
   Object.assign(S,Q.has("b")?{mode:"budget",bud:q("b")}:{mode:"size",m:false,len:q("l"),wid:q("w")},{fl:[1,1.5,2,2.5,3].includes(+q("t"))?+q("t"):1,lv:Q.get("s"),md:Q.get("m")||"prerak",pk:Q.has("m"),mv:2});}
+/* a house chosen in the gallery (/namuna) */
+const CHOSEN=!LINKED&&Q.has("m");if(CHOSEN){Object.assign(S,{md:Q.get("m"),pk:true,mv:2});if([1,1.5,2,2.5,3].includes(+Q.get("t")))S.fl=+Q.get("t");try{history.replaceState(null,"",location.pathname);}catch(e){}}
 if(!RATE[S.lv])S.lv="mid";if(!["size","budget"].includes(S.mode))S.mode="size";
 const MD=window.epPhoto?epPhoto.models:[];
 if(S.mv!==2){S.md={tower:"towerb",stone:"stoneb",curve:"prerak"}[S.md]||S.md;S.mv=2;} // models as they were named before; "curve" was what everyone began with
@@ -322,16 +327,16 @@ const PART=[["","फोटो","",""],["x","बाहिर","","औँलाल
   ["s","स्ल्याब","#e6a21e","स्ल्याब भनेको तलाको भुइँ र माथिको छत हो।"],["w","गारो","#b5573a","गारोले कोठा छुट्याउँछ, भार भने पिलर र बिमले बोक्छन्।"]];
 let part="",V3=null;
 $("pt").innerHTML=PART.map(p=>`<button type="button" data-v="${p[0]}">${p[2]?`<i style="background:${p[2]}"></i>`:""}${p[1]}</button>`).join("");
-if(window.gharCan3d&&MD.length)$("turn").hidden=false;
+const isPhoto=m=>!!(window.epPhoto&&epPhoto.isPhoto(m)); // an uploaded photo can't be turned
 function view3(v){part=v;const on=v!=="";
   if(on&&!V3)V3=gharView($("v3"));
   $("v3").hidden=!on;$("hero").style.visibility=on?"hidden":"";$("turn").hidden=on;$("tag").hidden=on;$("parts").hidden=!on;document.querySelector(".shot").classList.toggle("on3",on);
   if(on)hero3();else if(V3)V3.stop();}
-function hero3(){const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
+function hero3(){if(isPhoto(S.md)){view3("");return;}const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
   const p=PART.find(p=>p[0]===part);document.querySelectorAll("#pt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===part);b.hidden=/[012]/.test(b.dataset.v)&&+b.dataset.v>=n;});
   $("ptN").textContent=p[3]+" यो बुझाउने नमुना मात्र हो, नक्सा वा संरचनाको डिजाइन होइन।";V3.show(pic(),part);}
-function pic(){return{m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
-function tag(c){const d=dims(c).d;$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
+function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
+function tag(c){const d=dims(c).d;if(isPhoto(show||S.md)){$("tag").textContent=mdName(show);return;}$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
 function mdName(v){const m=MD.find(m=>m[0]===(v||S.md));return m?m[1]:"घर";}
 function stageName(i){return i===STAGES.length-1&&RATE[S.lv].kit?"रङ, किचन र अन्तिम काम":STAGES[i][0];}
 /* houses whose stage pictures are not drawn yet: the amounts stand without a picture */
@@ -373,7 +378,7 @@ function halt(){film=false;clearTimeout(again);again=0;if(stop){stop();stop=null
 function inView(e){if(!e)return false;const r=e.getBoundingClientRect();return !document.hidden&&r.bottom>60&&r.top<innerHeight-120;}
 /* The big picture and the row of models go from house to house by themselves, only to show them:
    what the visitor has chosen stays as it is. Any tap or drag on a house ends it. */
-let auto=!STILL&&!LINKED&&MD.length>1,show="",tick=0;
+let auto=!STILL&&!LINKED&&!CHOSEN&&MD.length>1,show="",tick=0;
 function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
   if(!part&&(inView($("hero"))||inView($("md")))){
     const L=MD.filter(m=>m[2]===gr),n=L[(L.findIndex(m=>m[0]===(show||S.md))+1)%L.length],im=window.epPhoto&&epPhoto.get?epPhoto.get({m:n[0],f:num(S.fl)||1,k:6}):null;
@@ -381,7 +386,7 @@ function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
     if(im&&im.decode)im.decode().then(go,turnPage);else go();
   }else turnPage();},3200);}
 function still(){if(!auto)return;auto=false;clearTimeout(tick);if(show){show="";hero();mark2();}}
-function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());}}
+function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!(window.gharCan3d&&MD.length&&!isPhoto(S.md));}}
 function mark2(){document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",!!S.pk&&b.dataset.v===S.md);b.classList.toggle("on",b.dataset.v===show);});}
 function along(v){const md=$("md"),b=md.querySelector('[data-v="'+v+'"]');if(b&&md.scrollTo)md.scrollTo({left:b.offsetLeft-md.offsetLeft-(md.clientWidth-b.offsetWidth)/2,behavior:STILL?"auto":"smooth"});}
 function pick(v){still();show="";if(S.md!==v||!S.pk){S.md=v;S.pk=true;render();}else{hero();mark2();}}
