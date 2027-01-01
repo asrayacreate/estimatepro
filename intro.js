@@ -6,7 +6,7 @@ var KEY="ep_intro_1",still=window.matchMedia&&matchMedia("(prefers-reduced-motio
 var S=[
   {h:"आफ्नो घर रोज्नुस्",p:"24 थरी नेपाली घर, 1 देखि 3 तलासम्म",e:"Pick a house you like",pics:["ghar-img/towerb-2-6.webp","ghar-img/jaali-2-6.webp","ghar-img/sada-2-6.webp"]},
   {h:"घुमाएर हेर्नुस्",p:"कोठा, पिलर, बिम र स्ल्याब छुट्टाछुट्टै",e:"Turn it with a finger in 3D",pics:["ghar-img/intro-3d-1.webp","ghar-img/intro-3d-2.webp","ghar-img/intro-3d-3.webp","ghar-img/intro-3d-4.webp"]},
-  {h:"खर्च तुरुन्तै हेर्नुस्",p:"जगदेखि रङसम्म कहिले कति पैसा चाहिन्छ",e:"See the cost, stage by stage",pics:["ghar-img/prerak-2-1.webp","ghar-img/prerak-2-2.webp","ghar-img/prerak-2-4.webp","ghar-img/prerak-2-6.webp"]},
+  {h:"खर्च सोध्नुस्",p:"नाप, तला र स्तर रोजेर प्रेरकलाई पठाउनुस्",e:"Ask Prerak what it costs",pics:["ghar-img/prerak-2-1.webp","ghar-img/prerak-2-2.webp","ghar-img/prerak-2-4.webp","ghar-img/prerak-2-6.webp"]},
   {h:"प्रेरकलाई सम्झनुहोस्",p:"घर बनाउनु परे, इन्टेरियर गर्नु परे",e:"Call Prerak to build it",pics:["ghar-img/stoneb-2-6.webp"],call:1}
 ];
 var css=
