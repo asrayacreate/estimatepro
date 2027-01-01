@@ -17,6 +17,7 @@ function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 var st=D.createElement("style");st.textContent=
   ".mbar{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid #d3dcda;padding-top:env(safe-area-inset-top)}.mbar div{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 4px}"+
   ".mbar button{border:0;background:none;min-width:48px;height:48px;display:grid;place-items:center;border-radius:10px;padding:0 10px}.mbar svg{width:27px;height:27px}.mbar b{flex:1;min-width:0;font-size:20px;font-weight:800;line-height:1.2;padding-top:3px}.mbar b small{display:block;font-size:13.5px;font-weight:600;color:#52636a}"+
+  ".mbar .bk{flex:none;min-height:44px;display:flex;align-items:center;padding:3px 12px 0;border:2px solid #1f5a45;border-radius:999px;color:#1f5a45;text-decoration:none;font-weight:750;font-size:16px;white-space:nowrap}"+
   ".mbar .me{width:40px;min-width:40px;height:40px;border-radius:50%;background:#1f5a45;color:#fff;font-weight:800;font-size:18px;padding:3px 0 0}.mbar .me svg{width:22px;height:22px;margin-top:-3px}"+
   "dialog.mn{border:0;padding:0;margin:0;position:fixed;inset:0 auto 0 0;width:min(340px,88vw);height:100%;max-height:none;max-width:none;background:#fff;color:#17252b;overflow:auto;overscroll-behavior:contain;box-shadow:8px 0 40px rgba(14,24,29,.35)}"+
   "dialog.mn[open]{animation:mnin .24s cubic-bezier(.2,.7,.3,1)}@keyframes mnin{from{transform:translateX(-100%)}}dialog.mn::backdrop,dialog.ms::backdrop{background:rgba(14,24,29,.6)}"+
@@ -57,6 +58,9 @@ D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(
 
 /* ---- the menu ---- */
 var bar=D.createElement("div");bar.className="mbar noprint";bar.innerHTML='<div><button type="button" class="op" aria-label="मेनु खोल्ने" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>इस्टिमेट प्रो<small>प्रेरक मल्टिपर्पज, हेटौँडा</small></b><button type="button" class="me" aria-label="मेरो विवरण"></button></div>';
+// opened from the app's own menu: a clear way back
+var fromApp=false;try{fromApp=sessionStorage.getItem("ep-from-app")==="1";}catch(e){}
+if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="./";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));bar.querySelector("small").remove();}
 D.body.insertBefore(bar,D.body.firstChild);
 var mn=dlg("mn","मेनु"),open=false;
 function link(i,t,h,x){return '<a href="'+h+'"'+(x||"")+">"+ic(i)+"<span>"+t+"</span></a>";}
@@ -70,7 +74,7 @@ function paint(){
     (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("grid","घरका नमुनाहरू","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
     btn("set","सेटिङ्स","set")+'<div class="se"'+(open?"":" hidden")+">"+(page==="ghar"?seg("घरको नाप","unit",meter?"m":"f",[["f","फिट"],["m","मिटर"]]):"")+seg("चित्र आफैँ चल्ने","still",get("ep-ghar-still")==="1"?"1":"0",[["0","चल्ने"],["1","नचल्ने"]])+(w||k?'<button type="button" class="del" data-a="del">मेरो विवरण र राखेका घर मेटाउने</button>':"")+"</div><hr>"+
     link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
-    (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app","ठेकेदार र इन्जिनियरको एप","./")+"</nav>";
+    (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","./")+"</nav>";
   mn.querySelector(".hd b").textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
   mn.querySelector('[data-a="set"]').setAttribute("aria-expanded",open);
 }
