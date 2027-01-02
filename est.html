@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>est</title><pre id=o>wait</pre><iframe id=f src="/app" style="width:900px;height:300px"></iframe><script>
+function fill(L,W,f){var P=2*(L+W),I=Math.round(P*.45),B=P+I,w=B-12,F=f>1?5.5:4.5,d=f>1?5:4.5,H=f>1?23:13,r=(n,l,w,h)=>({no:n,l:l,w:w,h:h}),ded=[{no:6*f,l:4,h:4},{no:1,l:3.5,h:7},{no:4*f,l:3,h:7}];
+ var pl=[{no:1,l:P,h:11.5+10*(f-1)},{no:f,l:P-3,h:9.5},{no:2*f,l:I,h:9.5},{no:f,l:L-2,h:W-2}];
+ return {soling:[{no:12,l:F,h:F},{no:1,l:L-1.5,h:W-1.5}],pcc:[r(12,F,F,.25),r(1,L-1.5,W-1.5,.25)],
+ rcc:[r(12,F-.5,F-.5,f>1?1.25:1),r(12,1,1,H),r(1,B,.75,1),r(f,B,.75,.75),r(f,L+2,W+2,.42)].concat(f>1?[r(1,26,3.5,.6)]:[]),
+ dpc:[{no:1,l:B,h:.75}],brick:{rows:[{no:f,l:w,h:9},{no:1,l:P,h:2}],ded:ded},plaster:{rows:pl,ded:ded},tile:[{no:f,l:L-2,h:W-2},{no:f,l:24,h:7},{no:f,l:10,h:2}],waterproof:[{no:1,l:L+2,h:W+2}]}}
+setTimeout(()=>{try{var w=document.getElementById("f").contentWindow,o="";[[30,20,1],[36,24,1],[30,20,2],[36,24,2]].forEach(h=>{w.__v=JSON.stringify(fill(...h));
+ var r=w.eval("(function(){var F=JSON.parse(window.__v),out={};for(var c in F){state.vals[c]=Array.isArray(F[c])?{rows:F[c],ded:[]}:F[c];var a=analyze(c);out[c]=a.rows.map(function(x){return [x.n,Math.round(x.val*10)/10,x.u]})}return out})()");
+ var s={};for(var c in r)r[c].forEach(x=>{var k=x[0].replace(/<[^>]*>|\(.*?\)/g,"").trim()+"|"+x[2];s[k]=Math.round(((s[k]||0)+x[1])*10)/10});o+=h.join("x")+" "+JSON.stringify(s)+"\n\n"});
+ var t={};Object.assign(t,w.eval("TEMPLATES.house1.fill"));o+="TEMPLATE rcc "+w.eval("(function(){state.vals.rcc={rows:TEMPLATES.house1.fill.rcc,ded:[]};return JSON.stringify(analyze('rcc').rows.map(function(x){return [x.n,x.val,x.u]}))})()");
+ document.getElementById("o").textContent=o}catch(e){document.getElementById("o").textContent="ERR "+e.stack}},3500)</script>
