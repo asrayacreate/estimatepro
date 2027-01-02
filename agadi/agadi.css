@@ -147,6 +147,7 @@ footer{background:var(--ink);color:#cbd6e6}footer .in{display:flex;flex-wrap:wra
 @media(max-width:860px){
  .in{padding-left:18px;padding-right:18px}
  .top .in{height:60px;gap:8px}.logo img{width:36px;height:36px}.logo b{font-size:19px}.logo small{display:none}.lang{padding:0 9px;font-size:15px}.top .go{display:none}
+ html{scroll-padding-top:60px}
  /* phone: a website first. Menu on top, a big house, the headline; the app itself comes further down */
  .mb{display:inline-flex;align-items:center;gap:9px;border:0;background:var(--ink);color:#fff;border-radius:10px;min-height:44px;padding:0 13px;font-weight:700;font-size:17px;cursor:pointer;white-space:nowrap}.mb span{padding-top:2px}
  .mb i{position:relative;width:20px;height:14px}.mb i::before,.mb i::after{content:"";position:absolute;left:0;right:0;height:2.5px;border-radius:2px;background:#fff;transition:transform .2s}.mb i::before{top:0;box-shadow:0 5.75px 0 #fff}.mb i::after{bottom:0}
@@ -155,7 +156,7 @@ footer{background:var(--ink);color:#cbd6e6}footer .in{display:flex;flex-wrap:wra
  .top.open nav .m{display:block}.top.open nav a{grid-column:1/-1;font-size:20px;font-weight:700;padding:13px 4px 10px;border-radius:0;border-bottom:1px solid var(--line);white-space:normal}
  .top.open nav .o1,.top.open nav .o2{grid-column:auto;display:flex;align-items:center;justify-content:center;text-align:center;margin-top:16px;border:2px solid var(--ink);border-radius:12px;min-height:52px;padding:8px 8px 5px;font-size:17px;line-height:1.2}.top.open nav .o2{background:var(--gold);border-color:var(--gold)}
  .hero{background:#eef4f9}
- .bg{position:relative;inset:auto;z-index:0;height:45vh;height:clamp(210px,45svh,440px);overflow:hidden;background:#b7cfe3}.bg img{object-position:50% 72%}.bg::after{display:none}
+ .bg{position:relative;inset:auto;z-index:0;height:42vh;height:clamp(200px,42svh,430px);overflow:hidden;background:#b7cfe3}.bg img{object-position:50% 72%}.bg::after{display:none}
  .hero .in{display:block;min-height:0;padding:18px 18px 24px}
  h1{font-size:clamp(35px,10.4vw,52px)}.lead{font-size:18px;margin:8px 0 16px;line-height:1.42}
  .hero .acts{display:flex;flex-wrap:nowrap;gap:10px}.big{flex:none;font-size:18px;min-height:52px;padding:11px 16px 8px;border-radius:12px;gap:7px;box-shadow:0 3px 0 #c07c0b}.big svg{width:21px;height:21px}.say{padding-top:0}.say .tiny{display:none}
