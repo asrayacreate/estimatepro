@@ -1946,8 +1946,8 @@
   </div>
 </div>
 
-<script src="lang-ne.js?v=35"></script>
-<script src="menu.js?v=35"></script>
+<script src="lang-ne.js?v=36"></script>
+<script src="menu.js?v=36"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -3148,11 +3148,14 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   const grR=r1.length+1;r1.push(["","","","","GRAND TOTAL",null]);
   r1.push([]);r1.push(["Amount in words:",amountInWords(t.grand)]);
   const ws1=XLSX.utils.aoa_to_sheet(r1);
-  amtRows.forEach(rw=>{ws1["F"+rw]={t:'n',f:"C"+rw+"*E"+rw,z:fmtN};if(ws1["E"+rw])ws1["E"+rw].z=fmtQ;if(ws1["C"+rw])ws1["C"+rw].z=fmtQ;});
-  ws1["F"+subR]={t:'n',f:amtRows.length?"SUM(F"+amtRows[0]+":F"+amtRows[amtRows.length-1]+")":"0",z:fmtN};
-  if(discR)ws1["F"+discR]={t:'n',f:"-F"+subR+"*"+q.discount+"/100",z:fmtN};
-  if(vatR)ws1["F"+vatR]={t:'n',f:"(F"+subR+(discR?"+F"+discR:"")+")*0.13",z:fmtN};
-  ws1["F"+grR]={t:'n',f:"F"+subR+(discR?"+F"+discR:"")+(vatR?"+F"+vatR:""),z:fmtN};
+  // keep the worked-out value beside each formula: phone previews show the stored value, they don't calculate
+  let subV=0;
+  amtRows.forEach(rw=>{const v=r1[rw-1][2]*r1[rw-1][4];subV+=v;ws1["F"+rw]={t:'n',v,f:"C"+rw+"*E"+rw,z:fmtN};if(ws1["E"+rw])ws1["E"+rw].z=fmtQ;if(ws1["C"+rw])ws1["C"+rw].z=fmtQ;});
+  const discV=discR?-subV*q.discount/100:0,vatV=vatR?(subV+discV)*0.13:0;
+  ws1["F"+subR]={t:'n',v:subV,f:amtRows.length?"SUM(F"+amtRows[0]+":F"+amtRows[amtRows.length-1]+")":"0",z:fmtN};
+  if(discR)ws1["F"+discR]={t:'n',v:discV,f:"-F"+subR+"*"+q.discount+"/100",z:fmtN};
+  if(vatR)ws1["F"+vatR]={t:'n',v:vatV,f:"(F"+subR+(discR?"+F"+discR:"")+")*0.13",z:fmtN};
+  ws1["F"+grR]={t:'n',v:subV+discV+vatV,f:"F"+subR+(discR?"+F"+discR:"")+(vatR?"+F"+vatR:""),z:fmtN};
   ws1["!cols"]=[{wch:6},{wch:52},{wch:10},{wch:9},{wch:13},{wch:16}];
   ws1["!merges"]=[{s:{r:0,c:0},e:{r:0,c:5}},{s:{r:1,c:0},e:{r:1,c:5}},{s:{r:2,c:0},e:{r:2,c:5}}];
   XLSX.utils.book_append_sheet(wb,ws1,"Measurement BOQ");
@@ -4858,9 +4861,9 @@ if('serviceWorker' in navigator){
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
 })();
 </script>
-<script src="intro.js?v=35"></script>
-<script src="gallery.js?v=35"></script>
-<script src="house.js?v=35"></script>
+<script src="intro.js?v=36"></script>
+<script src="gallery.js?v=36"></script>
+<script src="house.js?v=36"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){
