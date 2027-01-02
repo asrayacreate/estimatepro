@@ -1946,8 +1946,8 @@
   </div>
 </div>
 
-<script src="lang-ne.js?v=34"></script>
-<script src="menu.js?v=34"></script>
+<script src="lang-ne.js?v=35"></script>
+<script src="menu.js?v=35"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -3036,30 +3036,89 @@ document.getElementById("tcSaveTpl").addEventListener("click",()=>{
 
 //// ===== export to Excel (multi-sheet XLSX with live formulas) =====
 function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
-// approximate material coefficients from item description keywords
+// which work does a description name? The kind of work decides, not the place it is done in:
+// "Excavation for footing" is earthwork, "Plaster on column" is plaster, "Formwork for slab" is formwork.
+const MAT_WORKS=[
+  ["none",/demoli|removal|dismantl|clearing|grubbing|anti-?\s?termite|\bcuring\b|cleaning|polythene|expansion joint|asphalt|bitumin|\bdbst\b|investigation|brick\s*bat/],
+  ["earth",/excavat|earth\s*-?work|\bdigging\b|back\s*-?fill|(earth|soil|sand|mud|murram|gravel|hardcore|trench|plinth)\s*-?\s*(filling|cutting|fill\b)|^\s*filling|embankment/],
+  ["form",/form\s*-?work|shutter|cent(er|r)ing\b|scaffold/],
+  ["steel",/reinforc(ement|ing)(?!\s*(cement\s*)?concrete)|re-?\s?bars?\b|\btmt\b|\bsteel\b/],
+  ["wet",/water\s*-?proof|damp|\bdpc\b/],
+  ["soling",/soling/],
+  ["aac",/\baac\b/],
+  ["plaster",/plaster(ing)?\b/],
+  ["tile",/\btil(es?|ing)\b|\bdado\b|flooring|marble|granite/],
+  ["paint",/paint|putty|emulsion|distemper|primer/],
+  ["screed",/screed|punning/],
+  ["pcc",/p\.?c\.?c\b|blinding|\blean\b|\bmass\b|plain (cement )?concrete|1\s*:\s*3\s*:\s*6|1\s*:\s*4\s*:\s*8/],
+  ["stone",/(stone|rubble|boulder|gabion).*(masonry|wall|work)|(concrete|cement|hollow|solid)\s*blocks?\b|block\s*(masonry|work|wall)/],
+  ["brick",/brick|masonry/],
+  ["rcc",/r\.?c\.?c\b|\br\.?c\b|concrete|concreting/],
+];
+const MAT_FINISH=["none","earth","form","steel","wet","soling","plaster","tile","paint"]; // after "RCC slab ..." these name the work; RCC only says what it is done to
+function matKind(desc){
+  const find=t=>{let hit=null;MAT_WORKS.forEach(([k,re])=>{const m=re.exec(t);if(m&&(!hit||m.index<hit.i))hit={k,i:m.index};});
+    if(hit&&(hit.k==="rcc"||hit.k==="pcc"||hit.k==="brick")){ // "RCC column formwork", "brick wall plaster"
+      const rest=t.slice(hit.i).split(/[,;+&\/]|\b(?:and|on|over|in|for|under|above|below|to)\b/)[0];let f=null;
+      MAT_WORKS.forEach(([k,re])=>{if(MAT_FINISH.includes(k)){const m=re.exec(rest);if(m&&(!f||m.index<f.i))f={k,i:m.index};}});
+      if(f)return f.k;
+    }
+    return hit&&hit.k;};
+  const d=String(desc||"").toLowerCase(),head=d.replace(/\([^)]*\)/g," ").split(/\b(?:incl|including|inclusive|with|using|excl|excluding|without|complete)\b/)[0];
+  // earthwork and masonry or concrete joined in one line ("Excavation + PCC + footing") can't be separated
+  const parts=d.replace(/[()]/g," + ").split(/[+&,;]|\band\b/).map(t=>[find(t),/\b(slabs?|footings?|beams?|columns?)\b/.test(t)]),solid=p=>/^(pcc|rcc|brick|stone)$/.test(p[0]||"");
+  const e=parts.findIndex(p=>p[0]==="earth");
+  if(e>=0&&(parts.some(solid)||parts.slice(0,e).some(p=>!p[0]&&p[1])))return"mixed";
+  const k=find(head)||find(d);if(k)return k;
+  // only a part of the building is named ("Roof slab", "Column C1"): that is RCC, unless it is a fitting or another material
+  if(/\b(slabs?|columns?|beams?|footings?|lintels?|pillars?)\b/.test(d)&&!/wood|timber|ply|gypsum|truss|railing|door|window|gate|grill|tank|pipe|sink|light|point|fan|electric|polish|epoxy|\bcut/.test(d))return"rcc";
+  return"";
+}
+// thickness written in the description, in feet; bar sizes and spacings are not thicknesses
+function matThick(desc,lo,hi,def){
+  const re=/(\d+(?:\.\d+)?)\s*(mm|cm|inch(?:es)?|in\b|"|”)(?!\s*(?:dia|ø|φ|c\/c|bar|rod|@|size|aggregate))/g,d=String(desc||"").toLowerCase();let m;
+  while((m=re.exec(d))){const mm=+m[1]*(m[2]==="mm"?1:m[2]==="cm"?10:25.4);if(mm>=lo&&mm<=hi)return mm/304.8;}
+  return def;
+}
+// approximate materials from the description, quantity and unit of each item
 function materialsAbstract(items){
-  let cementBags=0,sandCft=0,aggCft=0,brickPcs=0,aacPcs=0,steelKg=0,plasterSqft=0,tilesSqft=0,paintSqft=0;
-  const num=v=>parseFloat(v)||0;
+  let cementBags=0,sandCft=0,aggCft=0,brickPcs=0,aacPcs=0,steelKg=0,plasterSqft=0,tilesSqft=0,paintSqft=0,barKg=0,rccSteel=0,rccSteelIncl=0;
+  const num=v=>parseFloat(v)||0,skipped=[];
   const ROWS={"Cement":v=>cementBags+=v,"Sand":v=>sandCft+=v,"Aggregate":v=>aggCft+=v,"Steel rod":v=>steelKg+=v,"Bricks":v=>brickPcs+=v};
   items.forEach(it=>{
     const d=(it.cat||"").toLowerCase(),q=num(it.qty),u=(it.unit||"").toLowerCase();
     const isVol=/cu\.?m|cum|m³|m3|cft|cu\.?ft/.test(u),isArea=/sq\.?m|sqm|m²|m2|sft|sq\.?ft/.test(u);
     const cft=/cu\.?m|cum|m³|m3/.test(u)?q*35.3147:q,sft=/sq\.?m|sqm|m²|m2/.test(u)?q*10.7639:q;
-    const thk=t=>isVol?cft:isArea?sft*t:0; // sq.ft items need a thickness (ft) to become a volume
+    const wt=/tonne|ton|^mt$/.test(u)?q*1000:/qtl|quintal/.test(u)?q*100:/kg/.test(u)?q:0;
+    const thk=(lo,hi,def)=>isVol?cft:isArea?sft*matThick(d,lo,hi,def):0; // sq.ft items need a thickness (ft) to become a volume
     if(it.rows&&it.rows.length&&!it.edited&&!it.analyzed){ // category items already carry their own material quantities
       it.rows.forEach(r=>{if(ROWS[r.n])ROWS[r.n](num(r.val));else if(/^AAC blocks/.test(r.n))aacPcs+=num(r.val);});
       if(/plaster/.test(d))plasterSqft+=sft;if(/til/.test(d))tilesSqft+=sft;if(/paint/.test(d))paintSqft+=sft;return;}
-    if(/demolition|removal|dismantl/.test(d))return;
-    if(/rcc|concrete|slab|column|beam|footing/.test(d)&&!/pcc|lean/.test(d)){const v=thk(0.42);cementBags+=v*0.226;sandCft+=v*0.462;aggCft+=v*0.924;steelKg+=v*2.5;}
-    else if(/pcc|screed|blinding|lean/.test(d)){const v=thk(0.25);cementBags+=v*0.125;sandCft+=v*0.38;aggCft+=v*0.76;}
-    else if(/aac/.test(d)){if(isArea)aacPcs+=sft/1.29;else if(/no|pc/.test(u))aacPcs+=q;}
-    else if(/brick|masonry/.test(d)){const v=thk(0.75);brickPcs+=v*11.6;cementBags+=v*0.036;sandCft+=v*0.27;}
-    else if(/plaster/.test(d)){if(isArea){plasterSqft+=sft;cementBags+=sft*0.009;sandCft+=sft*0.043;}}
-    else if(/tile|dado|flooring|marble|granite/.test(d)){if(isArea){tilesSqft+=sft;cementBags+=sft*0.02;sandCft+=sft*0.1;}}
-    else if(/paint|putty|emulsion|distemper/.test(d)){if(isArea)paintSqft+=sft;}
-    else if(/steel|reinforc|rebar|tmt/.test(d)){steelKg+=/tonne|ton/.test(u)?q*1000:/qtl|quintal/.test(u)?q*100:/kg/.test(u)?q:0;}
+    // a line that is itself a material ("Cement 50 bags")
+    if(/^(opc |ppc |portland )?cement\b/.test(d)&&/bag/.test(u)){cementBags+=q;return;}
+    if(/^(river )?sand$/.test(d.trim())&&isVol){sandCft+=cft;return;}
+    if(/^(coarse )?aggregate/.test(d)&&!/base/.test(d)&&isVol){aggCft+=cft;return;}
+    if(/^bricks?$/.test(d.trim())&&/no|pc/.test(u)){brickPcs+=q;return;}
+    const k=matKind(d);
+    if(k==="rcc"&&wt){barKg+=wt;return;} // concrete is never sold by weight: "Slab steel", "Column 12mm" in kg is rod
+    const v=k==="rcc"?thk(75,600,0.42):k==="pcc"?thk(40,300,0.25):k==="screed"?thk(15,100,0.125):k==="brick"?thk(90,600,0.75):0;
+    if(k==="rcc"){cementBags+=v*0.226;sandCft+=v*0.462;aggCft+=v*0.924;
+      if(/\b(incl|including|inclusive|with)\b.*(reinforc|re-?\s?bar|steel|\brod)/.test(d))rccSteelIncl+=v*2.5;else rccSteel+=v*2.5;}
+    else if(k==="pcc"){cementBags+=v*0.125;sandCft+=v*0.46;aggCft+=v*0.92;}
+    else if(k==="screed"){cementBags+=v*0.21;sandCft+=v*1.03;}
+    else if(k==="aac"){if(isArea)aacPcs+=sft/1.29;else if(/no|pc/.test(u))aacPcs+=q;}
+    else if(k==="brick"){brickPcs+=v*11.6;cementBags+=v*0.036;sandCft+=v*0.27;}
+    else if(k==="stone"&&isVol&&/stone|rubble/.test(d)&&!/gabion|\bdry\b/.test(d)){cementBags+=cft*0.05;sandCft+=cft*0.37;} // mortar only, no bricks
+    else if(k==="soling"){if(/brick/.test(d)&&isArea)brickPcs+=sft*3.3;}
+    else if(k==="plaster"){if(isArea){const t=/ready\s*-?mix|gypsum|\bpop\b/.test(d)?0:matThick(d,6,40,12/304.8)*304.8/12;plasterSqft+=sft;cementBags+=sft*0.009*t;sandCft+=sft*0.043*t;}}
+    else if(k==="tile"){if(isArea){tilesSqft+=sft;cementBags+=sft*0.02;sandCft+=sft*0.1;}}
+    else if(k==="paint"){if(isArea)paintSqft+=sft;}
+    else if(k==="steel"){if(/reinforc|re-?\s?bar|\btmt\b|\brods?\b|\bbars?\b/.test(d))barKg+=wt;else steelKg+=wt;}
+    if(q>0&&!(isVol||isArea||wt)&&!(k==="aac"&&/no|pc/.test(u))&&["mixed","rcc","pcc","screed","brick","aac","plaster","tile","stone"].includes(k)||q>0&&(k==="mixed"||k==="stone"&&/block/.test(d)))skipped.push(it.cat);
   });
-  return {cementBags,sandCft,aggCft,brickPcs,aacPcs,steelKg,plasterSqft,tilesSqft,paintSqft};
+  // rod listed on its own lines replaces the usual allowance for RCC, so the same rod is not counted twice
+  steelKg+=barKg+rccSteelIncl+(barKg>0?0:rccSteel);
+  return {cementBags,sandCft,aggCft,brickPcs,aacPcs,steelKg,plasterSqft,tilesSqft,paintSqft,skipped};
 }
 document.getElementById("xlsQuote").addEventListener("click",()=>{
   if(!ensureLicensed())return;
@@ -3121,6 +3180,7 @@ document.getElementById("xlsQuote").addEventListener("click",()=>{
   mrow("Plaster area",m.plasterSqft,"sq.ft","Plastering works");
   mrow("Tiling area",m.tilesSqft,"sq.ft","Floor/wall tiling");
   mrow("Painting area",m.paintSqft,"sq.ft","Paint / putty works");
+  if(m.skipped.length){r3.push([]);r3.push(["Not counted here (several works in one line, or no volume / area given): "+m.skipped.join("; ")]);}
   r3.push([]);r3.push(["Note: standard coefficients — add ~5% wastage & verify on site before bulk purchase."]);
   const ws3=XLSX.utils.aoa_to_sheet(r3);ws3["!cols"]=[{wch:30},{wch:14},{wch:12},{wch:44}];
   ws3["!merges"]=[{s:{r:0,c:0},e:{r:0,c:3}},{s:{r:1,c:0},e:{r:1,c:3}}];
@@ -4690,7 +4750,7 @@ function deReportHTML(tab){
     const m=materialsAbstract(rows.map(r=>({cat:r.d,qty:deCalc(r),unit:r.unit})));
     const mr=(n,v,u,note)=>v>0.5?`<tr><td>${esc(n)}</td><td class="r">${Math.round(v).toLocaleString('en-IN')}</td><td class="c">${u}</td><td>${note}</td></tr>`:"";
     const body=[mr("Cement (OPC)",m.cementBags,"bags","Concrete/masonry/plaster"),mr("Sand",m.sandCft,"cu.ft","Wet works"),mr("Aggregate (gitti)",m.aggCft,"cu.ft","Concrete + PCC"),mr("Bricks",m.brickPcs,"pcs","Brick masonry"),mr("AAC blocks",m.aacPcs,"pcs","AAC masonry"),mr("Steel",m.steelKg,"kg","RCC + steel"),mr("Plaster area",m.plasterSqft,"sq.ft","Plastering"),mr("Tiling area",m.tilesSqft,"sq.ft","Tiling"),mr("Painting area",m.paintSqft,"sq.ft","Paint/putty")].join("");
-    return deWrap(deRepHeader("MATERIALS ABSTRACT (approx.)")+(body?`<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Material</th><th>Qty</th><th>Unit</th><th style="text-align:left">Basis</th></tr></thead><tbody>${body}</tbody></table><div style="font-size:9.5px;color:#8a93a6;margin-top:6px">Approx. from standard coefficients — add ~5% wastage & verify on site before purchase.</div>`:'<div style="padding:20px;color:#8a93a6">No standard material items detected in descriptions.</div>'));
+    return deWrap(deRepHeader("MATERIALS ABSTRACT (approx.)")+(body?`<table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">Material</th><th>Qty</th><th>Unit</th><th style="text-align:left">Basis</th></tr></thead><tbody>${body}</tbody></table><div style="font-size:9.5px;color:#8a93a6;margin-top:6px">Approx. from standard coefficients — add ~5% wastage & verify on site before purchase.</div>`:'<div style="padding:20px;color:#8a93a6">No standard material items detected in descriptions.</div>')+(m.skipped.length?`<div style="font-size:10.5px;color:#8a5a00;background:#fff6e3;border-radius:6px;padding:7px 9px;margin-top:8px"><b>यहाँ नगनिएका काम</b> (एउटै लाइनमा धेरै काम छन्, वा घनफल/क्षेत्रफल छैन): ${esc(m.skipped.join("; "))}</div>`:""));
   }
   // default: Cost Estimate / Quotation
   let b="";rows.forEach((r,i)=>{const q=deCalc(r),amt=q*(parseFloat(r.rate)||0);b+=`<tr><td>${i+1}</td><td>${esc(r.d)}</td><td class="c">${fx(q,2)}</td><td class="c">${esc(r.unit||"")}</td><td class="r">${money(parseFloat(r.rate)||0)}</td><td class="r">${money(amt)}</td></tr>`;});
@@ -4798,9 +4858,9 @@ if('serviceWorker' in navigator){
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
 })();
 </script>
-<script src="intro.js?v=34"></script>
-<script src="gallery.js?v=34"></script>
-<script src="house.js?v=34"></script>
+<script src="intro.js?v=35"></script>
+<script src="gallery.js?v=35"></script>
+<script src="house.js?v=35"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){
