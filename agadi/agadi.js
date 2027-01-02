@@ -175,5 +175,16 @@ if(!still&&window.IntersectionObserver){var io=new IntersectionObserver(function
   each("main>section:not(.hero)>.in>*,main>section.in>*,.row,.bento>*",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
 
 words();
+/* A tab left open from before, or one the phone brings back as it was, must not go on showing an old front page:
+   when it comes to the front it asks for the newest version number (the one in service-worker.js) and loads again if it is behind.
+   Not while a message is being written, and at most once in 11 minutes for a version, since the host itself may lag. Same as in ghar-menu.js. */
+var ME=D.querySelector('script[src*="agadi.js"]'),VER=ME&&+(/[?&]v=(\d+)/.exec(ME.getAttribute("src"))||[])[1]||0,asked=0;
+function newest(){var n=Date.now();if(!VER||!window.fetch||D.visibilityState==="hidden"||n-asked<60000)return;asked=n;
+  fetch("service-worker.js?_="+n,{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(x){
+    var v=+(/estimatepro-v(\d+)/.exec(x)||[])[1]||0,a=D.activeElement,g=[];try{g=(sessionStorage.getItem("ep-newest-site")||"").split(":");}catch(e){}
+    if(v<=VER||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName))||$("mn").value||$("mp").value||$("mm").value||(+g[0]===v&&n-g[1]<66e4))return;
+    try{sessionStorage.setItem("ep-newest-site",v+":"+n);}catch(e){return;}location.reload();}).catch(function(){asked=0;});}
+D.addEventListener("visibilitychange",newest);window.addEventListener("pageshow",newest);window.addEventListener("focus",newest);setInterval(newest,9e5);setTimeout(newest,2500);
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="ep-version"&&e.ports[0])e.ports[0].postMessage(VER);});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){});});
 })();
