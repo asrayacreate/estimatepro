@@ -91,11 +91,51 @@ function reel(){var r=$("reel");if(r._d){each("figcaption",function(c,i){c.textC
   setInterval(function(){if(!on||D.hidden)return;var R=innerWidth,see=[].filter.call(all,function(f){var b=f.getBoundingClientRect();return b.left>-60&&b.right<R+60;});if(!see.length)return;
     var f=see[Math.floor(k/8)%see.length],q=[0,1,2,1][k%4];each(".f img",function(m){var h=m.parentNode===f?q:0;m.classList.toggle("on",[].indexOf.call(m.parentNode.children,m)===h);},r);k++;},480);}
 
-/* ---- houses by day, evening and night ---- */
-var HS=[["prerak","आर्क मोहडा","Arched front"],["stoneb","ढुङ्गा र इँटा","Stone and brick"],["jaali","माटोको जाली","Clay screen"],["frameb","सेतो फ्रेम","White frame"],["slopet","टायल छाना","Tiled roof"],["roundb","गोलो बार्दली","Round balcony"],["towerb","इँटाको भर्याङ","Brick stair tower"]],sky="";
-function homes(){var r=$("homes");if(r.children.length){each("span",function(c,i){c.textContent=t(HS[i][1],HS[i][2]);},r);each("img",function(m,i){var u="ghar-img/"+HS[i][0]+"-2-6"+sky+".webp";if(m.getAttribute("src")!==u)m.src=u;},r);return;}
-  r.innerHTML=HS.map(function(h){return '<a href="ghar?m='+h[0]+'"><img loading="lazy" alt="" width="960" height="600" src="ghar-img/'+h[0]+'-2-6.webp"><span>'+t(h[1],h[2])+"</span></a>";}).join("");}
-each(".sky button",function(b){b.onclick=function(){sky=b.getAttribute("data-k");each(".sky button",function(c){c.setAttribute("aria-pressed",c===b);});homes();};});
+/* ---- houses. All of it is read from gallery.js, so a house uploaded there shows up in all three places below ---- */
+var G=(window.EP_GALLERY||{}).houses||[],nm=function(h){return EN&&h.en||h.name||"";},FL=[1,1.5,2,2.5,3];
+/* a house with its own renders has five storey counts and three lights; an uploaded one has its photo */
+function src(h,f,small,look){if(h.photo)return h.photo;var own=(h.group||"o")==="o"?"d":"e";return "ghar-img/"+h.id+"-"+f+"-"+(small?"t":"6")+(look&&look!==own?look:"")+".webp";}
+function swap(box,u,alt){ // the old picture stays until the new one has come
+  if(box._u===u)return;box._u=u;var i=new Image();i.alt=alt;i.onload=function(){if(box._u!==u)return;box.appendChild(i);setTimeout(function(){each("img",function(m){if(m!==i&&m.parentNode===box)m.remove();},box);},still?0:620);};i.src=u;}
+function ask(h,f){return "ghar?m="+encodeURIComponent(h.id)+"&t="+f;}
+var byNew=G.slice().sort(function(a,b){return (b.added||"")>(a.added||"")?1:(b.added||"")<(a.added||"")?-1:G.indexOf(a)-G.indexOf(b);});
+
+/* a house with its estimate: quantities worked out in the app, never an amount */
+var ES=byNew.filter(function(h){return h.est;}).slice(0,5),ea=0,et=0,emine=false;
+function estShow(k,count){
+  var h=ES[k],e=h.est,b=$("est");ea=k;
+  swap($("epic"),src(h,e.f,0,"e"),nm(h));each(".ethumb button",function(x,i){x.setAttribute("aria-pressed",i===k);},b);
+  $("en").textContent=nm(h);$("es").innerHTML="<b>"+e.l+" × "+e.w+" "+t("फिट","ft")+", "+e.f+" "+t("तला",e.f>1?"storeys":"storey")+"</b>, "+t("जम्मा ","")+fmt(e.l*e.w*e.f)+" "+t("वर्गफिट","sq.ft in all");$("ea").href=ask(h,e.f);
+  clearInterval(et);var n=0;each("dd b",function(d){d._t=e[d.getAttribute("data-q")];},b);
+  (function put(){each("dd b",function(d){d.textContent=fmt(count?Math.round(d._t*(1-Math.pow(1-n/14,3))/10)*10:d._t);if(n>=14)d.textContent=fmt(d._t);},b);if(count&&n<14){n++;et=setTimeout(put,40);}})();
+}
+function est(){
+  if(!ES.length){$("yasto").hidden=true;return;}
+  var q=[["brick",t("इँटा","Bricks"),t("वटा","pcs")],["cement",t("सिमेन्ट","Cement"),t("बोरा","bags")],["steel",t("डन्डी","Steel"),t("किलो","kg")],["sand",t("बालुवा","Sand"),t("घनफिट","cu.ft")]];
+  $("est").innerHTML='<div class="epic"><div id="epic"></div><div class="ethumb">'+ES.map(function(h){return '<button type="button" aria-label="'+nm(h)+'"><img loading="lazy" alt="" width="256" height="160" src="'+src(h,h.est.f,1,"e")+'"></button>';}).join("")+'</div></div><div class="edat"><h3 id="en"></h3><p class="sz" id="es"></p><dl>'+
+    q.map(function(x){return "<div><dt>"+x[1]+'</dt><dd><b data-q="'+x[0]+'"></b><small>'+x[2]+"</small></dd></div>";}).join("")+'</dl><p class="fine">'+t("एपले निकालेको मोटामोटी हिसाब, जगदेखि छत, गारो, प्लास्टर र टाइलसम्म। माटो र नक्सा अनुसार घटबढ हुन्छ।","A rough sum from the app: foundation to roof, walls, plaster and tiles. Soil and drawing change it.")+'</p><a class="btn go" id="ea">'+t("यस्तै घरको खर्च सोध्नुस्","Ask the cost of a house like this")+"</a></div>";
+  each(".ethumb button",function(x,i){x.onclick=function(){emine=true;estShow(i,!still);};});estShow(ea);
+}
+if(ES.length>1&&!still&&window.IntersectionObserver){var eon=false;new IntersectionObserver(function(e){if(e[0].isIntersecting&&!eon)estShow(ea,true);eon=e[0].isIntersecting;},{threshold:.35}).observe($("est"));
+  setInterval(function(){if(eon&&!emine&&!D.hidden)estShow((ea+1)%ES.length,true);},6500);}
+
+/* the newest ones that are not already shown above */
+function fresh(){$("newh").innerHTML=byNew.filter(function(h){return ES.indexOf(h)<0;}).slice(0,6).map(function(h){return '<a href="'+ask(h,2)+'"><img loading="lazy" alt="" width="960" height="600" src="'+src(h,2,0,"d")+'"><i>'+t("नयाँ","New")+"</i><span>"+nm(h)+"</span></a>";}).join("");}
+
+/* the gallery */
+var sky="e",gk="",gi=0,gf=2;
+function glist(){return G.filter(function(h){return !gk||(h.group||"o")===gk;});}
+function gshow(){var L=glist(),h=L[gi];if(!h)return;swap($("gpic"),src(h,gf,0,sky),nm(h));$("gname").textContent=nm(h);$("gask").href=$("g3d").href=ask(h,gf);
+  $("gfl").hidden=$("glab").hidden=!!h.photo;$("g3d").hidden=!!h.photo;each("button",function(b,i){b.setAttribute("aria-pressed",FL[i]===gf);},$("gfl"));each("button",function(b,i){b.setAttribute("aria-pressed",i===gi);},$("gth"));}
+function gdraw(){
+  $("gchips").innerHTML=[["",t("सबै","All")],["p",t("प्रिमियम","Premium")],["s",t("स्ट्यान्डर्ड","Standard")],["o",t("अरू डिजाइन","Other designs")]].map(function(c){return '<button type="button" data-g="'+c[0]+'" aria-pressed="'+(c[0]===gk)+'">'+c[1]+" "+G.filter(function(h){return !c[0]||(h.group||"o")===c[0];}).length+"</button>";}).join("");
+  each("button",function(b){b.onclick=function(){gk=b.getAttribute("data-g");gi=0;gdraw();};},$("gchips"));
+  $("gth").innerHTML=glist().map(function(h){return '<button type="button"><img loading="lazy" alt="" width="256" height="160" src="'+src(h,2,1,sky)+'">'+nm(h)+"</button>";}).join("");
+  each("button",function(b,i){b.onclick=function(){gi=i;gshow();var r=$("gpic").getBoundingClientRect();if(r.top<60||r.top>innerHeight*.6)scrollTo({top:scrollY+r.top-76,behavior:still?"auto":"smooth"});};},$("gth"));gshow();
+}
+$("gfl").innerHTML=FL.map(function(f){return '<button type="button">'+f+"</button>";}).join("");each("button",function(b,i){b.onclick=function(){gf=FL[i];gshow();};},$("gfl"));
+each(".sky button",function(b){b.onclick=function(){sky=b.getAttribute("data-k");each(".sky button",function(c){c.setAttribute("aria-pressed",c===b);});gdraw();};});
+function homes(){est();fresh();gdraw();}
 
 /* ---- other products ---- */
 function prods(){$("prods").innerHTML=PRODUCTS.map(function(p){var go=p.url||p.play,n=t(p.ne,p.en);
@@ -103,7 +143,7 @@ function prods(){$("prods").innerHTML=PRODUCTS.map(function(p){var go=p.url||p.p
   (go?'<div class="ls">'+(p.url?'<a target="_blank" rel="noopener" href="'+p.url+'" aria-label="'+n+": "+t("खोल्नुहोस्","Open")+'">'+t("खोल्नुहोस्","Open")+"</a>":"")+(p.play?'<a target="_blank" rel="noopener" href="'+p.play+'" aria-label="'+n+': Google Play">Google Play</a>':"")+"</div>":'<div class="by">'+t("प्रेरकले बनाएको","Developed by Prerak")+"</div>")+"</article>";}).join("");}
 
 /* ---- arrows beside the two rows of pictures ---- */
-each(".arr",function(a){var r=$(a.getAttribute("data-for"));["M15 5l-7 7 7 7","M9 5l7 7-7 7"].forEach(function(p,i){var b=D.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';b.setAttribute("aria-label",i?"अर्को":"अघिल्लो");b.onclick=function(){r.scrollBy({left:(i?1:-1)*r.clientWidth*.7,behavior:still?"auto":"smooth"});};a.appendChild(b);});});
+each(".arr",function(a){var r=$(a.getAttribute("data-for"));["M15 5l-7 7 7 7","M9 5l7 7-7 7"].forEach(function(p,i){var b=D.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';b.setAttribute("aria-label",i?"अर्को":"अघिल्लो");b.onclick=function(){if(!r){var n=glist().length;gi=(gi+(i?1:-1)+n)%n;gshow();return;}r.scrollBy({left:(i?1:-1)*r.clientWidth*.7,behavior:still?"auto":"smooth"});};a.appendChild(b);});});
 
 /* ---- the message: written here, sent by the visitor from WhatsApp or SMS ---- */
 function note(){var n=$("mn").value.trim(),p=$("mp").value.trim(),m=$("mm").value.trim(),e=$("me"),bad=!n?t("आफ्नो नाम लेख्नुस्।","Please write your name."):!m?t("सन्देश लेख्नुस्।","Please write a message."):"";
@@ -114,7 +154,7 @@ $("ms").onclick=function(){var x=note();if(x)location.href="sms:+9779801069733"+
 
 /* ---- sections come in gently as they are reached; without this script they are simply there ---- */
 if(!still&&window.IntersectionObserver){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in2");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-  each("main>section:not(.hero)>.in>*,main>section.in>*,.row",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
+  each("main>section:not(.hero)>.in>*,main>section.in>*,.row,.bento>*",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
 
 words();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){});});
