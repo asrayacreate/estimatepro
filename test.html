@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>test</title><style>body{font:15px/1.4 monospace;margin:12px;white-space:pre-wrap}iframe{position:absolute;left:-5000px;border:0}</style><p>ready</p><div id=o></div><script>
+var o=document.getElementById("o"),log=x=>o.textContent+=x+"\n",w=ms=>new Promise(r=>setTimeout(r,ms));
+function fr(u,W){return new Promise(r=>{var f=document.createElement("iframe");f.style.width=W+"px";f.style.height="800px";f.src=u;f.onload=()=>r(f);document.body.append(f);setTimeout(()=>r(f),9000)})}
+setTimeout(async()=>{
+ for(var W of [320,360,390,768,1024,1440]){var f=await fr("/?t="+W,W);await w(700);var d=f.contentDocument,bad=[...d.querySelectorAll("main *,header *,footer *")].filter(e=>{var b=e.getBoundingClientRect();return b.width&&b.right>W+2&&!e.closest(".reel,.row,.tick,.bg,.demo,.corner,#open")}).slice(0,4).map(e=>e.className||e.tagName);log(W+" px: page width "+d.documentElement.scrollWidth+" spill: "+(bad.join(",")||"none"));if(W==390)var F=f;else f.remove()}
+ var D=F.contentDocument,V=F.contentWindow,$=i=>D.getElementById(i);
+ $("cl").value=100;$("ch").value=6;$("cf").dispatchEvent(new V.Event("input",{bubbles:true}));log("wall 100x6x9: "+[$("rb"),$("rc"),$("rs")].map(x=>x.textContent)+"  (app: 5,214 / 16 / 118)");
+ D.querySelector("input[name=t][value='4.5']").click();log("wall 100x6x4.5: "+[$("rb"),$("rc"),$("rs")].map(x=>x.textContent));
+ var got="";V.open=u=>{got=u};$("mf").requestSubmit();log("empty form: '"+got+"' says: "+$("me").textContent);
+ $("mn").value="नमुना";$("mp").value="98000";$("mm").value="घरको कुरा & 2 तला";$("mf").requestSubmit();log("form -> "+decodeURIComponent(got)+" | error hidden "+$("me").hidden);
+ log("play button hidden: "+$("play").hidden+", back bar hidden: "+$("back").hidden);
+ $("lang").click();await w(200);var left=[...D.querySelectorAll("body *")].filter(e=>!e.children.length&&/[\u0900-\u097f]/.test(e.textContent)&&e.getClientRects().length).map(e=>e.textContent.trim().slice(0,30));log("English, still Nepali: "+left.join(" | "));log("lang "+D.documentElement.lang+" h1: "+$("main").querySelector("h1").innerText.replace("\n"," "));$("lang").click();
+ var c=await caches.keys();log("caches "+c);for(var u of ["/app","/","/ghar","/agadi/agadi.css?v=32g","/agadi/agadi.js?v=32"])log(" cached "+u+": "+!!(await caches.match(u)));
+ var a=await fr("/app",390);await w(2500);log("app: "+a.contentDocument.title+" | company "+a.contentWindow.eval("profile.company")+" | projects "+a.contentWindow.eval("PROJECTS.length")+" clients "+a.contentWindow.eval("CLIENTS.length")+" items "+a.contentWindow.eval("state.quote.items.length"));
+ var g=await fr("/ghar",390);await w(1200);log("ghar: "+g.contentDocument.title+" app link "+[...g.contentDocument.querySelectorAll('a')].filter(x=>/\/app$/.test(x.href)).length+" root links "+[...g.contentDocument.querySelectorAll('a')].filter(x=>new URL(x.href).pathname=="/"&&new URL(x.href).host==location.host).length);
+ log("DONE")
+},3000);
+</script>
