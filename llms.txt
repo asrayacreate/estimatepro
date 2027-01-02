@@ -1,0 +1,14 @@
+# EstimatePro (Estimate Pro Nepal, इस्टिमेट प्रो)
+
+> The website of a Nepali building estimate app and of house designs for Nepal, by Prerak Multipurpose Pvt. Ltd., a house building and interiors company in Hetauda-2, Kantirajpath, Makwanpur, Nepal. Phone and WhatsApp: +977-9801069733, +977-9855069733. It is not connected with foreign companies that use the name Estimate Pro.
+
+## Pages
+- [Website, Nepali](https://estimateproerp.com/): house designs, materials, renovation, the app
+- [In English](https://estimateproerp.com/en): house designs by storeys, materials, questions
+- [Ask the cost of a house](https://estimateproerp.com/ghar): choose size, storeys, design and grade; Prerak replies with the cost. No amounts are shown on the page.
+- [24 house designs](https://estimateproerp.com/namuna): 1 to 3 storeys, our own sample drawings
+- [Materials a house takes](https://estimateproerp.com/saman): bricks, cement, steel and sand for four sample houses
+- [The app](https://estimateproerp.com/app): materials, BOQ, tender sheets and quotations for contractors and engineers, in Nepali and English, without an account
+
+## Company
+- [prerakmultipurpose.com](https://prerakmultipurpose.com/)
