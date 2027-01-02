@@ -9,7 +9,7 @@
 <script>
 /* An address written a little differently (/app/, /Ghar, /namuna.html, /gallery) goes to the page that was meant. */
 (function(){
-  var p=location.pathname.toLowerCase().replace(/\.(html?|php)$/,"").replace(/[\/\s.]+$/,"").replace(/^\/+/,""),
+  var p=location.pathname.toLowerCase().replace(/[\/\s.]+$/,"").replace(/\.(html?|php)$/,"").replace(/^\/+/,""),
   to={"":"/",index:"/",home:"/",website:"/",app:"/app",apps:"/app",estimate:"/app",estimatepro:"/app",login:"/app",admin:"/app",download:"/",ghar:"/ghar",house:"/ghar",cost:"/ghar",namuna:"/namuna",gallery:"/namuna",galary:"/namuna",jawaf:"/jawaf",privacy:"/privacy",terms:"/terms"}[p];
   if(to&&to!==location.pathname)location.replace(to+location.search+location.hash);
 })();
