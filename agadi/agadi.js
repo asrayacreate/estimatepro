@@ -85,9 +85,11 @@ $("cf").addEventListener("input",wall);wall();
 var W=[["jag","जग","Foundation"],["dhalan","ढलान","Concrete"],["garo","इँटाको गारो","Brick wall"],["plaster","प्लास्टर","Plaster"],["tile","टाइल","Tile"],["jhyal","झ्याल","Windows"],["rang","रङ","Paint"],["bijuli","बिजुली","Electrical"],["dhara","धारापानी","Plumbing"],["kitchen","किचन","Kitchen"]];
 function reel(){var r=$("reel");if(r._d){each("figcaption",function(c,i){c.textContent=t(W[i][1],W[i][2]);},r);return;}r._d=1;
   r.innerHTML=W.map(function(w){return '<figure><div class="f">'+[0,1,2].map(function(k){return '<img loading="lazy" alt="" width="860" height="484" src="ghar-work/'+w[0]+"-"+k+'.webp"'+(k?"":' class="on"')+">";}).join("")+"</div><figcaption>"+t(w[1],w[2])+"</figcaption></figure>";}).join("");
-  if(still||!window.IntersectionObserver)return;var on=false,k=0;
+  // one picture moves at a time, and only while the row is on the screen
+  if(still||!window.IntersectionObserver)return;var on=false,k=0,all=r.querySelectorAll(".f");
   new IntersectionObserver(function(e){on=e[0].isIntersecting;}).observe(r);
-  setInterval(function(){if(!on||D.hidden)return;k=(k+1)%4;var q=[0,1,2,1][k];each(".f",function(f){each("img",function(m,i){m.classList.toggle("on",i===q);},f);},r);},420);}
+  setInterval(function(){if(!on||D.hidden)return;var R=innerWidth,see=[].filter.call(all,function(f){var b=f.getBoundingClientRect();return b.left>-60&&b.right<R+60;});if(!see.length)return;
+    var f=see[Math.floor(k/8)%see.length],q=[0,1,2,1][k%4];each(".f img",function(m){var h=m.parentNode===f?q:0;m.classList.toggle("on",[].indexOf.call(m.parentNode.children,m)===h);},r);k++;},480);}
 
 /* ---- houses by day, evening and night ---- */
 var HS=[["prerak","आर्क मोहडा","Arched front"],["stoneb","ढुङ्गा र इँटा","Stone and brick"],["jaali","माटोको जाली","Clay screen"],["frameb","सेतो फ्रेम","White frame"],["slopet","टायल छाना","Tiled roof"],["roundb","गोलो बार्दली","Round balcony"],["towerb","इँटाको भर्याङ","Brick stair tower"]],sky="";
