@@ -50,13 +50,29 @@ function next(){clearTimeout(tm);if(held||!seen||!ready)return;
 $("hold").onclick=function(){held=!held;if(!held&&still){still=false;}say();next();};
 window.epDemo=function(n){held=true;clearTimeout(tm);show(n);};
 
-/* ---- the house behind goes up once, then stays ---- */
-var small=matchMedia("(max-width:860px)").matches?"p":"h",box=$("bg");
-function stage(k,f){var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");if(f)f();};i.onerror=function(){if(f)f();};i.src="agadi/"+small+k+".webp";}
+/* ---- computer: the house behind goes up once, then stays. Phone: a big finished house is there at once, then others take turns ---- */
+var mq=matchMedia("(max-width:860px)"),box=$("bg");
+function stage(k,f){var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");if(f)f();};i.onerror=function(){if(f)f();};i.src="agadi/h"+k+".webp";}
 function build(k){if(k>6)return;stage(k,function(){setTimeout(function(){build(k+1);},950);});}
 
+var PH=["towerb","frameb","roundb","stoneb"],pi=0;
+function turn(){if(pi>=PH.length||D.hidden||scrollY>innerHeight){return setTimeout(turn,4000);}
+  var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");pi++;setTimeout(pi<PH.length?turn:round,4200);};i.onerror=function(){PH.splice(pi,1);setTimeout(pi<PH.length?turn:round,0);};i.src="ghar-img/"+PH[pi]+"-2-6.webp";}
+function round(){var a=box.querySelectorAll(".st"),n=a.length,k=n-1;if(!n)return;setInterval(function(){if(D.hidden||scrollY>innerHeight)return;k=(k+1)%(n+1);[].forEach.call(a,function(m,i){m.classList.toggle("on",i===k);});},4200);}
+/* the moving app stands beside the headline on a computer, and at the start of "inside the app" on a phone */
+function place(){var d=$("demo");if(mq.matches)$("bhitra").querySelector(".bento").before(d);else D.querySelector(".hero .in").appendChild(d);}
+place();if(mq.addEventListener)mq.addEventListener("change",place);
+
+/* ---- the menu on a phone ---- */
+var mb=$("mb"),top_=$("top");
+function menu(o){top_.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);}
+mb.onclick=function(){menu(mb.getAttribute("aria-expanded")!=="true");};
+each("a",function(a){a.addEventListener("click",function(){menu(false);});},$("nav"));
+D.addEventListener("click",function(e){if(!top_.contains(e.target))menu(false);});
+D.addEventListener("keydown",function(e){if(e.key==="Escape"&&top_.classList.contains("open")){menu(false);mb.focus();}});
+
 window.addEventListener("load",function(){
-  if(still||light)stage(6);else build(1);
+  if(mq.matches){if(!still&&!light)setTimeout(turn,3200);}else if(still||light)stage(6);else build(1);
   var im=ph.querySelectorAll("img[data-src]"),n=im.length;
   each("img[data-src]",function(x){x.onload=x.onerror=function(){if(!--n){ready=true;next();}};x.src=x.getAttribute("data-src");},ph);
 });
