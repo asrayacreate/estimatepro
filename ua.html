@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><title>ua</title><style>html,body{margin:0;background:#888;overflow:hidden}iframe{border:0;display:block;transform-origin:0 0;background:#fff}</style><script>
+var q=new URLSearchParams(location.search),U={android:"Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",ios:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",fb:"Mozilla/5.0 (Linux; Android 14; K; wv) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490]"};
+fetch("/").then(r=>r.text()).then(x=>{x=x.replace("<head>",'<head><base href="/"><script>Object.defineProperty(navigator,"userAgent",{get:function(){return '+JSON.stringify(U[q.get("u")||"android"])+'}});<\/script>');
+var f=document.createElement("iframe");f.style.cssText="width:390px;height:760px;transform:scale(1.2821)";document.body.append(f);window.W=f.contentWindow;f.contentDocument.open();f.contentDocument.write(x);f.contentDocument.close();
+setTimeout(()=>{try{W.eval(q.get("js")||"1")}catch(e){document.title=String(e)}},3000);});
+</script>
