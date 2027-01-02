@@ -165,6 +165,10 @@ address{font-style:normal}address{margin-top:26px}.tel{display:block;width:max-c
 .edat .fine{font-size:16px;line-height:1.45;color:#b7c6db;margin-bottom:18px}.edat .btn{margin-top:auto;align-self:flex-start}
 .hd{display:flex;flex-wrap:wrap;gap:16px 30px;justify-content:space-between;align-items:center}.hd.new{margin-top:54px}.hd.new h3{font-size:30px}.can .row a{flex-basis:min(70vw,330px);position:relative}.can .row i{position:absolute;left:12px;top:12px;background:var(--gold);color:var(--ink);font-style:normal;font-weight:800;font-size:16px;line-height:1;border-radius:8px;padding:8px 11px 5px}
 
+/* before and after renovation */
+.marm{background:#fff}.marm .in{padding-top:80px;padding-bottom:80px;grid-template-columns:7fr 5fr;align-items:center}.marm ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-weight:700;font-size:19px}.marm li{border-bottom:2px solid var(--line);padding-bottom:7px}.marm .tiny{margin-top:18px}
+@media(max-width:860px){.marm .in{grid-template-columns:minmax(0,1fr);padding-top:60px;padding-bottom:60px}}
+
 /* the gallery: one large, all of them below */
 .gal{background:#eef2f6}.gal .sky{background:#fff}.gal .in{padding-top:80px;padding-bottom:76px}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center;margin-top:24px}#gpic{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#9fb6cc;margin:0}#gpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#gpic img+img{animation:fadein .5s both}

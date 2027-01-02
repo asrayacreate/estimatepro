@@ -178,6 +178,7 @@
   .lang-btn{border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font-family:inherit;font-weight:700;font-size:13px;padding:10px 12px;border-radius:11px;cursor:pointer;flex:none}
   .ghar-link{display:block;text-decoration:none;color:#2a1c00;background:#f6d48f;border-radius:12px;padding:13px 15px;margin:0 0 14px;line-height:1.45}
   .ghar-link b{display:block;font-size:16px}.ghar-link span{font-size:13.5px}
+  .reno-card{margin:14px 0 0;max-width:640px}.reno-card>b{display:block;font-size:17px;line-height:1.3;margin-bottom:8px}.reno-card>span{display:block;font-size:14px;line-height:1.4;margin-top:7px;opacity:.75}
   .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}.tiles a{display:block;min-width:0;background:#a03a22;color:#fff;border-radius:14px;overflow:hidden;text-decoration:none;padding-bottom:10px;box-shadow:0 6px 18px rgba(19,33,58,.16);transition:transform .12s}.tiles a+a{background:#1f5a45}.tiles a:active{transform:scale(.98)}
   .tiles img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#b4c9d8}.tiles b{display:block;font-size:16px;line-height:1.3;padding:9px 12px 0}.tiles span{display:block;font-size:13.5px;line-height:1.35;padding:0 12px;opacity:.9}
   #sbNav .nav-item.nav-gal{background:linear-gradient(180deg,#2a7359,#1f5a45)!important;box-shadow:0 4px 0 #123b2c,0 8px 18px rgba(0,0,0,.28)!important;margin-top:0}#sbNav .nav-item.nav-gal:active{box-shadow:0 1px 0 #123b2c!important}#sbNav .nav-item.nav-set{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;margin:12px 0;padding:8px 12px;border-radius:13px;background:rgba(255,255,255,.1);color:#fff;font-size:17px;font-weight:700}.nav-gal small{color:#cfe8dc}
@@ -1439,6 +1440,7 @@
           <a href="ghar"><img src="ghar-img/prerak-2-6.webp" alt="" loading="lazy" width="960" height="600"><b>Rough cost of a house</b><span>With photos and models</span></a>
           <a href="namuna"><img src="ghar-img/stoneb-2-6.webp" alt="" loading="lazy" width="960" height="600"><b>Gallery</b><span>Photos of house samples</span></a>
         </div>
+        <div class="reno-card"><b>Old house, before and after renovation</b><div data-reno></div><span>Slide to compare. A sample drawing to show your customer.</span></div>
         <div class="dash-metrics" id="homeStats"></div>
         <div class="dash-2col">
           <div class="dash-panel"><div class="dash-pt">Quotation Status <span class="tot" id="chartTot"></span></div><div id="homeChart"></div></div>
@@ -4874,6 +4876,7 @@ if('serviceWorker' in navigator){
 </script>
 <script src="intro.js?v=40"></script>
 <script src="gallery.js?v=40"></script>
+<script src="reno.js?v=40"></script>
 <script src="house.js?v=40"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
