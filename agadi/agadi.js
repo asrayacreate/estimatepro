@@ -102,6 +102,20 @@ function prods(){$("prods").innerHTML=PRODUCTS.map(function(p){var go=p.url||p.p
   return '<article class="pr'+(go?"":" off")+'">'+(p.icon?'<img loading="lazy" src="agadi/i-'+p.icon+'.webp" width="72" height="72" alt="">':'<span class="ini" aria-hidden="true">'+p.ini+"</span>")+"<h3>"+n+"</h3><p>"+t(p.pne,p.pen)+"</p>"+
   (go?'<div class="ls">'+(p.url?'<a target="_blank" rel="noopener" href="'+p.url+'" aria-label="'+n+": "+t("खोल्नुहोस्","Open")+'">'+t("खोल्नुहोस्","Open")+"</a>":"")+(p.play?'<a target="_blank" rel="noopener" href="'+p.play+'" aria-label="'+n+': Google Play">Google Play</a>':"")+"</div>":'<div class="by">'+t("प्रेरकले बनाएको","Developed by Prerak")+"</div>")+"</article>";}).join("");}
 
+/* ---- arrows beside the two rows of pictures ---- */
+each(".arr",function(a){var r=$(a.getAttribute("data-for"));["M15 5l-7 7 7 7","M9 5l7 7-7 7"].forEach(function(p,i){var b=D.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+p+'"/></svg>';b.setAttribute("aria-label",i?"अर्को":"अघिल्लो");b.onclick=function(){r.scrollBy({left:(i?1:-1)*r.clientWidth*.7,behavior:still?"auto":"smooth"});};a.appendChild(b);});});
+
+/* ---- the message: written here, sent by the visitor from WhatsApp or SMS ---- */
+function note(){var n=$("mn").value.trim(),p=$("mp").value.trim(),m=$("mm").value.trim(),e=$("me"),bad=!n?t("आफ्नो नाम लेख्नुस्।","Please write your name."):!m?t("सन्देश लेख्नुस्।","Please write a message."):"";
+  e.hidden=!bad;e.textContent=bad;if(bad){(n?$("mm"):$("mn")).focus();return "";}
+  var w=$("mw");return [t("नमस्कार, इस्टिमेट प्रोको वेबसाइटबाट।","Hello, from the EstimatePro website."),t("नाम: ","Name: ")+n,p?t("फोन: ","Phone: ")+p:"",t("विषय: ","About: ")+w.options[w.selectedIndex].text,m].filter(Boolean).join("\n");}
+$("mf").onsubmit=function(ev){ev.preventDefault();var x=note();if(x)window.open("https://wa.me/9779801069733?text="+encodeURIComponent(x),"_blank","noopener");};
+$("ms").onclick=function(){var x=note();if(x)location.href="sms:+9779801069733"+(/iphone|ipad|ipod/i.test(navigator.userAgent)?"&":"?")+"body="+encodeURIComponent(x);};
+
+/* ---- sections come in gently as they are reached; without this script they are simply there ---- */
+if(!still&&window.IntersectionObserver){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in2");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+  each("main>section:not(.hero)>.in>*,main>section.in>*,.row",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
+
 words();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){});});
 })();
