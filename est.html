@@ -1,11 +1,22 @@
-<!doctype html><meta charset=utf-8><title>est</title><pre id=o>wait</pre><iframe id=f src="/app" style="width:900px;height:300px"></iframe><script>
-function fill(L,W,f){var P=2*(L+W),I=Math.round(P*.45),B=P+I,w=B-12,F=f>1?5.5:4.5,d=f>1?5:4.5,H=f>1?23:13,r=(n,l,w,h)=>({no:n,l:l,w:w,h:h}),ded=[{no:6*f,l:4,h:4},{no:1,l:3.5,h:7},{no:4*f,l:3,h:7}];
- var pl=[{no:1,l:P,h:11.5+10*(f-1)},{no:f,l:P-3,h:9.5},{no:2*f,l:I,h:9.5},{no:f,l:L-2,h:W-2}];
- return {soling:[{no:12,l:F,h:F},{no:1,l:L-1.5,h:W-1.5}],pcc:[r(12,F,F,.25),r(1,L-1.5,W-1.5,.25)],
- rcc:[r(12,F-.5,F-.5,f>1?1.25:1),r(12,1,1,H),r(1,B,.75,1),r(f,B,.75,.75),r(f,L+2,W+2,.42)].concat(f>1?[r(1,26,3.5,.6)]:[]),
- dpc:[{no:1,l:B,h:.75}],brick:{rows:[{no:f,l:w,h:9},{no:1,l:P,h:2}],ded:ded},plaster:{rows:pl,ded:ded},tile:[{no:f,l:L-2,h:W-2},{no:f,l:24,h:7},{no:f,l:10,h:2}],waterproof:[{no:1,l:L+2,h:W+2}]}}
-setTimeout(()=>{try{var w=document.getElementById("f").contentWindow,o="";[[30,20,1],[36,24,1],[30,20,2],[36,24,2]].forEach(h=>{w.__v=JSON.stringify(fill(...h));
- var r=w.eval("(function(){var F=JSON.parse(window.__v),out={};for(var c in F){state.vals[c]=Array.isArray(F[c])?{rows:F[c],ded:[]}:F[c];var a=analyze(c);out[c]=a.rows.map(function(x){return [x.n,Math.round(x.val*10)/10,x.u]})}return out})()");
- var s={};for(var c in r)r[c].forEach(x=>{var k=x[0].replace(/<[^>]*>|\(.*?\)/g,"").trim()+"|"+x[2];s[k]=Math.round(((s[k]||0)+x[1])*10)/10});o+=h.join("x")+" "+JSON.stringify(s)+"\n\n"});
- var t={};Object.assign(t,w.eval("TEMPLATES.house1.fill"));o+="TEMPLATE rcc "+w.eval("(function(){state.vals.rcc={rows:TEMPLATES.house1.fill.rcc,ded:[]};return JSON.stringify(analyze('rcc').rows.map(function(x){return [x.n,x.val,x.u]}))})()");
- document.getElementById("o").textContent=o}catch(e){document.getElementById("o").textContent="ERR "+e.stack}},3500)</script>
+<!doctype html><meta charset=utf-8><title>est</title><p>ready</p><pre id=o></pre><div aria-hidden=true id=h style="position:absolute;top:1200px"></div><script>
+var o=document.getElementById("o"),log=(n,v)=>o.textContent+=n+": "+v+"\n",wait=t=>new Promise(r=>setTimeout(r,t));
+function open_(w,src){return new Promise(r=>{var f=document.createElement("iframe");f.style.cssText="width:"+w+"px;height:800px";f.onload=()=>setTimeout(()=>r(f),1300);if(src)f.srcdoc=src;else f.src="/?c="+w;document.getElementById("h").append(f)})}
+(async()=>{await wait(2500);
+ var W=[320,360,390,768,861,1024,1120,1280,1440],fs=await Promise.all(W.map(w=>open_(w)));
+ log("spill",fs.map((f,i)=>{var d=f.contentDocument.documentElement,bad=[].filter.call(f.contentDocument.querySelectorAll(".bento *,.est *,.stage *,.chips *,.thumbs *,.hd *"),e=>{var r=e.getBoundingClientRect();return r.width&&r.right>W[i]+1&&!e.closest(".row")}).length;return W[i]+"="+(d.scrollWidth-d.clientWidth)+"/"+bad}).join(" "));
+ var d=fs[8].contentDocument,w=fs[8].contentWindow,$=i=>d.getElementById(i);
+ log("thumbs",$("gth").children.length);d.querySelectorAll("#gchips button")[3].click();log("other",$("gth").children.length+" "+$("gname").textContent);
+ $("gth").children[1].click();d.querySelectorAll("#gfl button")[4].click();d.querySelectorAll("#ghar .sky button")[2].click();await wait(1500);
+ log("pick",$("gname").textContent+" "+$("gpic").lastChild.src.split("/").pop()+" n="+$("gpic").children.length+" "+$("gask").getAttribute("href"));
+ d.querySelectorAll("#garr button")[0].click();d.querySelectorAll("#garr button")[0].click();await wait(1200);log("arrows",$("gname").textContent+" "+$("gpic").lastChild.src.split("/").pop());
+ var b=[];for(var g=0;g<4;g++){d.querySelectorAll("#gchips button")[0].click()}
+ var miss=0,all=w.EP_GALLERY.houses,t=[];for(var h of all)for(var f of [1,1.5,2,2.5,3])for(var k of ["6","t"])for(var l of ["","n",(h.group=="o"?"e":"d")])t.push("ghar-img/"+h.id+"-"+f+"-"+k+l+".webp");
+ log("pictures asked",t.length);
+ d.querySelectorAll(".ethumb button").forEach((x,i)=>{x.click();w.clearInterval(0)});await wait(900);log("est last",$("en").textContent+" | "+$("es").textContent+" | "+[].map.call(d.querySelectorAll("#est dd"),x=>x.textContent).join(" "));
+ d.getElementById("lang").click();await wait(900);var left=[];d.querySelectorAll(".inside,.can,.gal").forEach(s=>{var T=document.createTreeWalker(s,4),n;while(n=T.nextNode())if(/[\u0900-\u097f]/.test(n.data)&&n.parentNode.offsetWidth)left.push(n.data.trim())});log("nepali left in english",left.join("|")||"none");d.getElementById("lang").click();
+ var s=(await(await fetch("/")).text()).replace('<script src="gallery.js?v=32"><\/script>','<base href="/"><script src="gallery.js?v=32"><\/script><script>EP_GALLERY.houses.push({id:"up1",name:"परीक्षण घर",en:"Test",group:"p",photo:"agadi/og.jpg",added:"2027-02-01T10:00",est:{l:40,w:30,f:2,brick:30000,cement:800,steel:5000,sand:2500}},{id:"up2",name:"दोस्रो",group:"s",photo:"agadi/og.jpg",added:"2027-02-02T10:00"})<\/script>');
+ var f=await open_(1280,s),D=f.contentDocument;log("upload first in estimate",D.getElementById("en").textContent+" "+D.querySelectorAll(".ethumb button").length);log("upload first in new",D.querySelector("#newh span").textContent);log("gallery",D.getElementById("gth").children.length);
+ D.getElementById("gth").children[24].click();await wait(800);log("uploaded in gallery",D.getElementById("gname").textContent+" storeys hidden="+D.getElementById("gfl").hidden+" "+D.getElementById("gpic").lastChild.src.split("/").pop());
+ log("links",[].map.call(d.querySelectorAll("main a"),a=>a.getAttribute("href")).filter((x,i,a)=>a.indexOf(x)==i&&!/^(ghar\?|#|tel|http)/.test(x)).join(" "));log("DONE",1);
+})().catch(e=>log("ERR",e.stack));
+</script>
