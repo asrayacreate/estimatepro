@@ -29,7 +29,8 @@ var st=D.createElement("style");st.textContent=
   "dialog.ms{border:0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));margin:auto auto 0;width:min(560px,100%);max-width:100%;border-radius:18px 18px 0 0;background:#fff;color:#17252b}dialog.ms[open]{animation:msin .26s ease-out}@keyframes msin{from{transform:translateY(60px);opacity:0}}@media(min-width:640px){dialog.ms{margin:auto;border-radius:18px}}"+
   ".ms h2:focus{outline:none}.ms h2{margin:0 0 4px;font-size:24px;line-height:1.25;font-weight:800}.ms p{margin:0 0 12px;color:#52636a;font-size:16px;line-height:1.45}.ms label{display:block;font-weight:700;font-size:17px;margin:10px 0 4px}.ms input{width:100%;border:2px solid #b9c6c3;border-radius:10px;font:inherit;font-size:19px;padding:11px 12px 9px;background:#fff;color:inherit}.ms input[aria-invalid=true]{border-color:#a5231b}.ms .er{color:#a5231b;font-weight:650;margin:8px 0 0}.ms .er:empty{display:none}"+
   ".ms .ok{width:100%;border:0;border-radius:10px;background:#f2a41f;color:#2a1a00;font-weight:750;font-size:18px;padding:14px 12px 12px;margin-top:16px}.ms .la{width:100%;border:0;background:none;color:#1f5a45;font-weight:700;font-size:17px;min-height:48px;margin-top:4px}"+
-  "@media(prefers-reduced-motion:reduce){dialog.mn[open],dialog.ms[open]{animation:none}}@media print{.mbar,.mtab,dialog.mn,dialog.ms{display:none!important}}";
+  ".goup{position:fixed;right:12px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:4;width:50px;height:50px;border:3px solid #fff;border-radius:50%;background:#1f5a45;color:#fff;display:grid;place-items:center;padding:0;box-shadow:0 6px 18px rgba(14,24,29,.34);transition:opacity .2s,transform .2s,visibility .2s}.goup[hidden]{display:grid!important;opacity:0;visibility:hidden;transform:translateY(14px)}.goup svg{width:25px;height:25px}"+
+  "@media(prefers-reduced-motion:reduce){.goup{transition:none}dialog.mn[open],dialog.ms[open]{animation:none}}@media print{.goup,.mbar,.mtab,dialog.mn,dialog.ms{display:none!important}}";
 D.head.appendChild(st);
 function dlg(c,label){var d=D.createElement("dialog");d.className=c;d.setAttribute("aria-label",label);D.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d)shut(d);});return d;}
 function show(d){if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute("open","");}
@@ -81,7 +82,7 @@ function paint(){
   mn.innerHTML='<div class="hd"><button type="button" class="cl" data-a="close" aria-label="मेनु बन्द गर्ने">×</button><b></b><small></small><button type="button" class="ed" data-a="me"></button></div><nav>'+
     (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("pic","ग्यालरी","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
     (window.epGharLang?btn("lang",window.epEN?"नेपालीमा हेर्ने":"English","lang"):"")+"<hr>"+
-    link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
+    link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("home","इस्टिमेट प्रोको वेबसाइट","./")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
     (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","app")+btn("set","सेटिङ्स","set")+"</nav>";
   var hb=mn.querySelector(".hd b"),hs=mn.querySelector(".hd small");if(w){hb.dataset.raw=hs.dataset.raw="";}hb.textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
 }
@@ -107,6 +108,12 @@ mn.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b
   else if(a==="lang")epGharLang(window.epEN?"ne":"en");else if(a==="form"||a==="kept")to(a);else if(a==="wa"){shut(mn);D.getElementById("wa").click();}else if(a==="intro"){shut(mn);epIntro(true);}});
 bar.querySelector(".op").addEventListener("click",function(){paint();show(mn);});bar.querySelector(".me").addEventListener("click",function(){ask();});
 paint();
+/* ---- back to the top, above the fixed buttons where the page has them ---- */
+var up=D.createElement("button"),foot=D.querySelector(".foot");up.type="button";up.className="goup noprint";up.hidden=true;up.setAttribute("aria-label","माथि जाने");
+up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';D.body.appendChild(up);
+function upShow(){up.hidden=window.scrollY<innerHeight*1.2;if(foot&&!up.hidden)up.style.bottom=(foot.offsetHeight+12)+"px";}
+window.addEventListener("scroll",upShow,{passive:true});
+up.addEventListener("click",function(){window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});});
 /* A tab left open for days, or one the browser brings back from its own store, must not go on showing an old page:
    when it comes to the front it asks for the newest version number (the one in service-worker.js) and loads again if it is behind.
    The choices are kept (ep-ghar). Not while somebody types, and at most once in 11 minutes for a version, since the host itself may lag. */

@@ -162,6 +162,13 @@
 
   /* ---------- workspace ---------- */
   .workspace{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;min-height:0;background:var(--canvas);background-image:radial-gradient(circle at 1px 1px, rgba(26,58,110,.06) 1px, transparent 0);background-size:22px 22px;display:flex;flex-direction:column}
+  /* the way back to the website, above everything in the app */
+  .to-site{display:flex;align-items:center;gap:9px;min-height:46px;padding:4px 30px 2px;background:var(--navy-d);color:#fff;text-decoration:none;font-size:15px;font-weight:700;line-height:1.3}
+  .to-site svg{width:20px;height:20px;flex:none;color:#f2b84b;margin-top:-2px}
+  .to-site:hover span,.to-site:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+  .to-site:focus-visible{outline:3px solid #f2b84b;outline-offset:-4px}
+  .lg-site{align-self:flex-start;border-radius:11px;padding:4px 16px 2px 13px;margin-bottom:18px}
+  @media(max-width:820px){.to-site:not(.lg-site){padding:4px 16px 2px}}
   .ws-top{position:sticky;top:0;z-index:10;background:#eef1f6;border-bottom:1px solid var(--line);padding:15px 30px;display:flex;align-items:center;gap:16px}
   .ws-top .wt{min-width:0}
   .ws-top .wt h2{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
@@ -1397,6 +1404,7 @@
 
   <!-- ============ WORKSPACE ============ -->
   <main class="workspace">
+    <a class="to-site" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to the website</span></a>
     <div class="ws-top">
       <button class="hamburger" id="hamburger" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <div class="wt">
@@ -1680,6 +1688,7 @@
       <div class="lg-scene eppic" id="gateHouse" aria-hidden="true"></div>
     </div>
     <div class="lg-form">
+      <a class="to-site lg-site" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back to the website</span></a>
       <h2 id="lgTitle">Welcome 👋</h2>
       <div class="lg-sub" id="lgSub">Set up your access — everything stays on this device.</div>
       <a class="ghar-link" href="ghar"><b>घर बनाउँदै हुनुहुन्छ?</b><span>घर रोज्नुस् र कति खर्च लाग्छ सोध्नुस् →</span></a>
@@ -1946,8 +1955,8 @@
   </div>
 </div>
 
-<script src="lang-ne.js?v=39"></script>
-<script src="menu.js?v=39"></script>
+<script src="lang-ne.js?v=40"></script>
+<script src="menu.js?v=40"></script>
 <script>
 //// ===== constants =====
 const BAG=1.226, M3=0.0283168, DRYC=1.54, DRYP=1.30, BOARD=32;
@@ -2309,6 +2318,8 @@ function openSettings(){
   else if(b.id==="setHelp"){o.classList.remove("open");document.getElementById("helpBtn").click();}});}
 // so that the homeowner's page knows it was opened from here and shows "back to the app"
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('a[href="ghar"],a[href="namuna"]'))try{sessionStorage.setItem("ep-from-app","1");}catch(x){}});
+// back to the website: what is being written is kept first (every field also saves itself as it is typed)
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".to-site"))try{save();}catch(x){}});
 function goCat(key){
   state.cat=key;save();
   sbNav.querySelectorAll(".nav-item").forEach(t=>t.setAttribute("aria-current",(t.dataset.key||(t.classList.contains('nav-home')?'home':''))===key));
@@ -4861,9 +4872,9 @@ if('serviceWorker' in navigator){
   if(isiOS&&!isStandalone){window.addEventListener('load',makeBtn);}
 })();
 </script>
-<script src="intro.js?v=39"></script>
-<script src="gallery.js?v=39"></script>
-<script src="house.js?v=39"></script>
+<script src="intro.js?v=40"></script>
+<script src="gallery.js?v=40"></script>
+<script src="house.js?v=40"></script>
 <script>
 // the house on the first screen and the home page; only a picture, nothing depends on it
 (function(){
