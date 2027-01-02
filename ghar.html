@@ -97,7 +97,7 @@
   .v3m{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700}.v3m[hidden]{display:none}
   .turn{position:absolute;z-index:2;right:10px;top:10px;border:0;border-radius:999px;background:var(--brick);color:#fff;font-size:16px;font-weight:700;padding:9px 15px 7px;min-height:44px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 10px rgba(20,34,40,.3)}
   .turn.lk{right:auto;left:10px;background:rgba(20,34,40,.82)}.turn[hidden]{display:none}.turn svg{width:20px;height:20px}
-  .shot.on3{aspect-ratio:1/1;max-height:min(70vh,560px)}
+  .shot.on3{aspect-ratio:1/1;max-height:min(50vh,560px);width:100%}
   .fls{display:flex;align-items:center;gap:6px;max-width:640px;margin:0 auto;padding:10px 14px}
   .fls span{font-weight:700;font-size:16px;white-space:nowrap;margin-right:4px}
   .fls button{flex:1;min-width:0;min-height:44px;border:2px solid #fff;background:#fff;border-radius:9px;padding:5px 2px 3px;font-size:18px;font-weight:750;line-height:1.2;transition:transform .12s}
@@ -106,11 +106,12 @@
   .parts{padding:2px 16px 10px;max-width:640px;margin:0 auto}
   .pt{display:flex;flex-wrap:wrap;gap:7px}
   .pt button{display:flex;align-items:center;gap:7px;border:2px solid #fff;background:#fff;border-radius:9px;padding:7px 11px 6px;font-size:16px;font-weight:700;line-height:1.3;min-height:44px}
-  .fx{margin:12px 0 2px;background:#fff;border-radius:14px;padding:12px 12px 13px}.fx[hidden],.fxb[hidden]{display:none}.fx>b{display:block;font-size:17px;line-height:1.3;margin:0 0 8px}
-  .fxt{display:flex;flex-wrap:wrap;gap:7px}.fxt button{border:2px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:7px 14px 5px;font-size:16px;font-weight:700;line-height:1.25}
-  .fxt button[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:#fff}.fxt button.ch::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--brick);margin-left:7px;vertical-align:1px}
-  .fxo{display:flex;flex-wrap:wrap;gap:8px 7px;margin-top:11px}.fxo:empty{display:none}.fxo button{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:11px;min-height:46px;padding:6px 12px 5px 7px;font-size:16px;font-weight:650;line-height:1.2;text-align:left}
-  .fxo i{flex:none;width:30px;height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(20,34,40,.25)}.fxo button[aria-pressed=true]{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
+  .fx{max-width:640px;margin:0 auto;background:#fff;padding:9px 0 10px}.fx[hidden],.fxb[hidden]{display:none}
+  .fxt,.fxo{display:flex;overflow-x:auto;scrollbar-width:none;padding:2px 12px;scroll-padding:0 40px}.fxt::-webkit-scrollbar,.fxo::-webkit-scrollbar{display:none}
+  .fxt{gap:5px}.fxt button{position:relative;flex:1 0 auto;border:0;background:#edf2f1;border-radius:9px;min-height:44px;padding:7px 9px 5px;font-size:16px;font-weight:700;line-height:1.25}
+  .fxt button[aria-expanded=true]{background:var(--ink);color:#fff}.fxt button.ch::after{content:"";position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--brick);border:1.5px solid #fff}
+  .fxo{gap:7px;margin-top:8px}.fxo:empty{display:none}.fxo button{flex:none;display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:11px;min-height:48px;padding:6px 12px 5px 7px;font-size:16px;font-weight:650;line-height:1.2;text-align:left}
+  .fxo i{flex:none;width:32px;height:32px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(20,34,40,.25)}.fxo button[aria-pressed=true]{border-color:var(--brick);box-shadow:inset 0 0 0 1px var(--brick)}
   .fxb{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 28px);max-width:612px;margin:0 auto 12px;min-height:50px;border:2px solid var(--brick);border-radius:11px;background:#fff;color:var(--brick);font-size:17.5px;font-weight:750;line-height:1.25;padding:9px 12px 6px}
   .pt button[hidden]{display:none}
   .pt i{width:13px;height:13px;border-radius:3px;flex:none}
@@ -225,9 +226,10 @@
   <h1>घर बनाउन कति खर्च लाग्छ?</h1>
   <p>नाप, तला र स्तर रोज्नुस्, अनि खर्च प्रेरकलाई सोध्नुस्। यो निःशुल्क हो।</p>
 </div><div class="shot"><div class="eppic zoom" id="hero" style="position:absolute;inset:0;border-radius:inherit"></div><div id="v3" hidden></div><button type="button" class="turn lk" id="lk" hidden></button><button type="button" class="turn" id="turn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.8 4-5 9-5s9 2.2 9 5-4 5-9 5"/><path d="M14.5 14 12 17l2.5 3"/></svg>घुमाएर हेर्नुस्</button><span class="tag" id="tag"></span></div>
+<div class="fx noprint" id="fx" hidden><div class="fxt" id="fxT" role="group" aria-label="घरका भाग फेर्नुहोस्"></div><div class="fxo" id="fxO" role="group"></div></div>
 <div class="fls noprint" id="fls" role="group" aria-label="कति तला?"><span>कति तला?</span><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div>
 <button type="button" class="fxb noprint" id="fxb" hidden>रङ, रेलिङ र झ्याल फेरेर हेर्नुहोस्</button>
-<div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><div class="fx" id="fx"><b>घरका भाग फेर्नुहोस्</b><div class="fxt" id="fxT" role="group" aria-label="घरका भाग फेर्नुहोस्"></div><div class="fxo" id="fxO" role="group"></div></div><p id="ptN" aria-live="polite"></p></div></header>
+<div class="parts noprint" id="parts" hidden><div class="pt" id="pt" role="group" aria-label="घरको कुन भाग हेर्ने"></div><p id="ptN" aria-live="polite"></p></div></header>
 <main>
   <section class="card models"><div class="top"><h2 id="mdT">घरको मोडल छान्नुहोस्</h2><span id="mdN"></span></div>
     <div class="gr" id="gr" role="group" aria-label="घरको किसिम"></div>
@@ -367,7 +369,7 @@ $("pt").innerHTML=PART.map(p=>`<button type="button" data-v="${p[0]}">${p[2]?`<i
 const isPhoto=m=>!!(window.epPhoto&&epPhoto.isPhoto(m)); // an uploaded photo can't be turned
 function view3(v){part=v;const on=v!=="";
   if(on&&!V3)V3=gharView($("v3"));
-  $("v3").hidden=!on;$("hero").style.visibility=on?"hidden":"";$("turn").hidden=on;$("tag").hidden=on;$("parts").hidden=!on;$("fxb").hidden=on||!fxOn();document.querySelector(".shot").classList.toggle("on3",on);
+  $("v3").hidden=!on;$("hero").style.visibility=on?"hidden":"";$("turn").hidden=on;$("tag").hidden=on;$("parts").hidden=!on;$("fxb").hidden=on||!fxOn();if(!on)$("fx").hidden=true;document.querySelector(".shot").classList.toggle("on3",on);
   if(on)hero3();else if(V3)V3.stop();}
 function hero3(){if(isPhoto(S.md)){view3("");return;}const n=Math.ceil(num(S.fl)||1);if(/[012]/.test(part)&&+part>=n)part="x";
   const p=PART.find(p=>p[0]===part);document.querySelectorAll("#pt button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===part);b.hidden=/[012]/.test(b.dataset.v)&&+b.dataset.v>=n;});
@@ -380,17 +382,17 @@ $("lk").addEventListener("click",()=>epSetLook({d:"e",e:"n",n:"d"}[lookNow()]));
 document.addEventListener("eplook",()=>{if(auto)clearTimeout(tick);hero();models();epPhotoSite();if(cutV)cutShow(cutV);if(auto)turnPage();});
 function epPhotoSite(){const s=$("site");if(s&&ST===6&&!stop)setStage(6,calc());}
 /* parts of the house: tap a part, its choices open under it; every change shows at once on the turning house */
-let fxo="w";
+let fxo="w";const side=b=>{const r=b.parentNode;r.scrollLeft=Math.max(0,b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2);};
 function fxOn(){return !!(window.gharCan3d&&MD.length&&!isPhoto(S.md)&&EP_PARTS.has(S.md,S.fl));}
 function fx(){
-  const h=EP_PARTS.has(S.md,S.fl),P=cu(),L=EP_PARTS.groups.filter(g=>h.includes(g.k));$("fx").hidden=!L.length||/[cbsw]/.test(part);if(fxo&&!h.includes(fxo))fxo=L.length?L[0].k:"";
+  const h=EP_PARTS.has(S.md,S.fl),P=cu(),L=EP_PARTS.groups.filter(g=>h.includes(g.k));$("fx").hidden=!part||!L.length||/[cbsw]/.test(part);if(fxo&&!h.includes(fxo))fxo=L.length?L[0].k:"";
   $("fxT").innerHTML=L.map(g=>`<button type="button" data-k="${g.k}" aria-expanded="${g.k===fxo}"${P[g.k]?' class="ch"':""}>${g.n}</button>`).join("");
   const g=L.find(g=>g.k===fxo);$("fxO").setAttribute("aria-label",g?g.n:"");
   $("fxO").innerHTML=g?[["","पहिलेकै","conic-gradient(#f4f1ea,#e9b98f,#b9cfc0,#b3c6d4,#f4f1ea)"],...g.o].map(o=>`<button type="button" data-o="${o[0]}" aria-pressed="${(P[g.k]||"")===o[0]}"><i style="background:${o[2]}"></i><span>${o[1]}</span></button>`).join(""):"";
 }
-$("fxT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;fxo=fxo===k?"":k;fx();const n=$("fxT").querySelector(`[data-k="${k}"]`);if(n)n.focus({preventScroll:true});});
-$("fxO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;if(o)S.cu[fxo]=o;else delete S.cu[fxo];S.pk=true;render();const n=$("fxO").querySelector(`[data-o="${o}"]`);if(n)n.focus({preventScroll:true});});
-$("fxb").addEventListener("click",()=>{if(auto&&show)pick(show);still();fxo="r";view3("x");const y=document.querySelector(".shot").getBoundingClientRect().top;if(window.scrollTo)window.scrollTo({top:Math.max(0,scrollY+y-8),behavior:STILL?"auto":"smooth"});});
+$("fxT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;fxo=fxo===k?"":k;fx();const n=$("fxT").querySelector(`[data-k="${k}"]`);if(n)n.focus({preventScroll:true});$("fxO").scrollLeft=0;const x=$("fxO").querySelector("[aria-pressed=true]");if(x)side(x);});
+$("fxO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const o=b.dataset.o;if(o)S.cu[fxo]=o;else delete S.cu[fxo];S.pk=true;render();const n=$("fxO").querySelector(`[data-o="${o}"]`);if(n){n.focus({preventScroll:true});side(n);}});
+$("fxb").addEventListener("click",()=>{if(auto&&show)pick(show);still();fxo="r";view3("x");const y=document.querySelector(".shot").getBoundingClientRect().top;if(window.scrollTo)window.scrollTo({top:Math.max(0,scrollY+y-58),behavior:STILL?"auto":"smooth"});});
 function pic(){return{film:1,m:S.md,f:num(S.fl)||1,k:6,alt:mdName()+", "+S.fl+" तला"};}
 function tag(c){const d=dims(c).d;if(isPhoto(show||S.md)){$("tag").textContent=mdName(show);return;}$("tag").textContent=mdName(show)+" · "+S.fl+" तला"+(d?" · "+d.join(" × "):"");}
 function mdName(v){const m=MD.find(m=>m[0]===(v||S.md));return m?m[1]:"घर";}
