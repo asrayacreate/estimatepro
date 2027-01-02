@@ -32,7 +32,7 @@ function open(){
   var d=document.createElement("div"),back=document.activeElement,cur=0,auto=!still,t=0,pt=0,n=S.length;
   d.className="epin0 no-tr";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","इस्टिमेट प्रोले के गर्छ");
   d.innerHTML='<button type="button" class="sk">छोड्नुस्</button><div class="tr" tabindex="-1">'+S.map(function(s){
-    return '<section><h2>'+s.h+'</h2><p>'+s.p+'</p><small lang="en">'+s.e+'</small><div class="pic">'+(s.call?'<div class="tel"><a href="tel:+9779801069733">9801069733</a><a href="https://wa.me/9779801069733?text='+encodeURIComponent("घर बनाउने कुरा गर्न चाहन्छु।")+'" target="_blank" rel="noopener">WhatsApp</a></div>':'')+'</div></section>';
+    return '<section><h2>'+s.h+'</h2><p>'+s.p+'</p><small lang="en">'+s.e+'</small><div class="pic">'+(s.call?'<div class="tel"><a href="tel:+9779801069733">9801069733</a><a href="https://wa.me/9779801069733?text='+encodeURIComponent("EstimatePro बाट: घर बनाउने कुरा गर्न चाहन्छु।")+'" target="_blank" rel="noopener">WhatsApp</a></div>':'')+'</div></section>';
   }).join("")+'</div><div class="bt"><div class="dt" aria-hidden="true">'+S.map(function(){return "<i></i>";}).join("")+'</div><button type="button" class="nx">अर्को</button></div>';
   document.body.appendChild(d);
   var tr=d.querySelector(".tr"),sec=d.querySelectorAll("section"),dt=d.querySelectorAll(".dt i"),nx=d.querySelector(".nx");
