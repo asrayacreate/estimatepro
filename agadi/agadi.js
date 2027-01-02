@@ -30,6 +30,8 @@ $("lang").onclick=function(){EN=!EN;try{localStorage.setItem("ep-lang",EN?"en":"
 /* ---- somebody who already has work in the app on this phone ---- */
 try{var P=JSON.parse(localStorage.getItem("prerak-projects")||"[]"),Q=JSON.parse(localStorage.getItem("prerak-est")||"{}");
   if((P&&P.length)||(Q&&Q.quote&&Q.quote.items&&Q.quote.items.length)||localStorage.getItem("prerak-profile"))$("back").hidden=false;}catch(e){}
+  // opened from the icon on the phone: the way into the app is at the very top
+  try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)$("back").hidden=false;}catch(e){}
 
 /* ---- the download button: made, and kept out of sight until the app is on Google Play ---- */
 function play(u){var b=$("play");if(!u){b.hidden=true;b.innerHTML="";return;}b.hidden=false;
