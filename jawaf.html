@@ -68,7 +68,8 @@
   <button type="button" class="txt" id="rm">यो फोनबाट दर हटाउनुस्</button>
 </div>
 </main>
-<script src="gallery.js?v=42"></script>
+<script src="gallery.js?v=43"></script>
+<script src="ghar-parts.js?v=43"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;},KEY="ep-owner-rates",LV=["basic","mid","good"],NM={basic:"बेस",mid:"स्ट्यान्डर्ड",good:"प्रिमियम"};
@@ -83,6 +84,7 @@ try{const a=JSON.parse(localStorage.getItem(KEY));if(good(a))R=a;}catch(e){}
 {const m=/^#r=([\d,]+)$/.exec(location.hash);if(m){const a=m[1].split(",").map(Number);if(!R&&good(a)){try{localStorage.setItem(KEY,JSON.stringify(a));R=a;}catch(e){}}history.replaceState(null,"",location.pathname+location.search);}}
 const q=k=>{const v=num(Q.get(k));return v<1e5&&v?n2(v):"";};
 const MN=(()=>{const id=Q.get("m");if(!id||!/^[a-z0-9-]{1,40}$/i.test(id))return null;const h=((window.EP_GALLERY||{}).houses||[]).find(h=>h.id===id);return h?{id,nm:h.name}:null;})();
+const CU=MN?EP_PARTS.words(EP_PARTS.fit(EP_PARTS.read(Q.get("x")),MN.id,Q.get("t"))):[];
 const S={mode:Q.has("b")?"budget":"size",len:q("l"),wid:q("w"),bud:q("b"),fl:[1,1.5,2,2.5,3].includes(+Q.get("t"))?+Q.get("t"):1,lv:NM[Q.get("s")]?Q.get("s"):"mid"};
 function calc(){const r=R[LV.indexOf(S.lv)];
   if(S.mode==="size"){const A=num(S.len)*num(S.wid)*S.fl;return A?{A,B:A*SLAB,r,v:A*SLAB*r}:null;}
@@ -90,7 +92,7 @@ function calc(){const r=R[LV.indexOf(S.lv)];
 const side=p=>{const w=Math.sqrt(p/1.2);return Math.round(w*1.2)+" × "+Math.round(w)+" फिट";};
 function msg(){const c=calc();if(!c)return "";const a=num($("amt").value);
   return "नमस्ते, तपाईंले प्रेरक मल्टिपर्पजलाई सोध्नुभएको घरको जवाफ:\n\n"+(c.A?n2(num(S.len))+" × "+n2(num(S.wid))+" फिट, ":"बजेट रू "+lakh(c.b)+", ")+S.fl+" तला, "+NM[S.lv]+"\n"+
-    (MN?"मोडल: "+MN.nm+"\n":"")+(!$("tell").checked?"यसको खर्चको कुरा फोनमा वा भेटेर गरौँ।":c.A?"अनुमानित खर्च: रू "+lakh(a*1e5)+" देखि सुरु":"यो बजेटमा बढीमा करिब "+area(a)+" वर्गफिटको घर बन्छ, घर ओगट्ने ठाउँ करिब "+side(a/S.fl)+"।")+
+    (MN?"मोडल: "+MN.nm+"\n":"")+(CU.length?"छानेको: "+CU.map(w=>w[0]+" "+w[1]).join(", ")+"\n":"")+(!$("tell").checked?"यसको खर्चको कुरा फोनमा वा भेटेर गरौँ।":c.A?"अनुमानित खर्च: रू "+lakh(a*1e5)+" देखि सुरु":"यो बजेटमा बढीमा करिब "+area(a)+" वर्गफिटको घर बन्छ, घर ओगट्ने ठाउँ करिब "+side(a/S.fl)+"।")+
     "\n\nपक्का खर्च साइट, माटो, सामान र नक्सा हेरेर कोटेसनमा आउँछ। जग्गा, नक्सा पासको दस्तुर, कम्पाउन्ड वाल र VAT छुट्टै हुन्।\n\nसाइट हेर्न कहिले मिल्छ?\nप्रेरक मल्टिपर्पज प्रा. लि., हेटौँडा\n9801069733, 9855069733";}
 function go(){let t=$("tel").value.replace(/\D/g,"").replace(/^0+/,"");if(t.length===10)t="977"+t;$("go").href="https://wa.me/"+(t.length>10?t:"")+"?text="+encodeURIComponent($("msg").value);}
 function write(){$("msg").value=msg();$("copy").textContent="म्यासेज कपी गर्नुस्";go();}
@@ -99,7 +101,7 @@ function render(){
   for(const [id,v] of [["mode",S.mode],["fl",S.fl],["lv",S.lv]])$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v)));
   $("qs").hidden=S.mode!=="size";$("qb").hidden=S.mode==="size";
   const c=calc();$("send").hidden=!c;$("amtF").hidden=!$("tell").checked;
-  {const d=[];if(MN)d.push(["घर",MN.nm]);d.push(S.mode==="size"?["नाप",num(S.len)&&num(S.wid)?n2(num(S.len))+" × "+n2(num(S.wid))+" फिट":"राखिएको छैन"]:["बजेट",num(S.bud)?"रू "+lakh(num(S.bud)*1e5):"राखिएको छैन"],["तला",S.fl],["स्तर",NM[S.lv]]);
+  {const d=[];if(MN)d.push(["घर",MN.nm]);d.push(S.mode==="size"?["नाप",num(S.len)&&num(S.wid)?n2(num(S.len))+" × "+n2(num(S.wid))+" फिट":"राखिएको छैन"]:["बजेट",num(S.bud)?"रू "+lakh(num(S.bud)*1e5):"राखिएको छैन"],["तला",S.fl],["स्तर",NM[S.lv]],...CU);
    $("pdl").replaceChildren(...d.map(x=>{const v=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=x[0];b.textContent=x[1];v.append(a,b);return v;}));
    const g=$("pimg");if(MN){const u="ghar-img/"+MN.id+"-"+S.fl+"-6.webp";if(g.getAttribute("src")!==u){g.onload=()=>g.hidden=false;g.onerror=()=>g.hidden=true;g.src=u;}}}
   $("calcT").replaceChildren();
