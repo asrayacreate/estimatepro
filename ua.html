@@ -2,5 +2,5 @@
 var q=new URLSearchParams(location.search),U={android:"Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",ios:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",fb:"Mozilla/5.0 (Linux; Android 14; K; wv) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490]"};
 fetch("/?r="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(x=>{x=x.replace("<head>",'<head><base href="/"><script>Object.defineProperty(navigator,"userAgent",{get:function(){return '+JSON.stringify(U[q.get("u")||"android"])+'}});<\/script>');
 var f=document.createElement("iframe");var w=+q.get("w")||390,z=(+q.get("vw")||500)/w;f.setAttribute("aria-hidden","true");f.style.cssText="width:"+w+"px;height:"+(974/z)+"px;transform:scale("+z+")";document.body.append(f);window.W=f.contentWindow;f.contentDocument.open();f.contentDocument.write(x);f.contentDocument.close();
-setTimeout(()=>{try{W.eval(q.get("js")||"1")}catch(e){document.title=String(e)}},3000);});
+setTimeout(()=>{try{W.eval(q.get("js")||"1");f.removeAttribute("x")}catch(e){document.title=String(e)}},3000);});
 </script>
