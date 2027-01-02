@@ -1,33 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://estimateproerp.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://estimateproerp.com/app</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://estimateproerp.com/ghar</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://estimateproerp.com/namuna</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2027-01-02</lastmod>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/prerak-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/stoneb-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/towerb-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/jaali-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/frameb-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/slopet-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/roundb-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/porch-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/sada-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/pasal-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/dachib-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/narrow-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/rang-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/jasta-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/curve-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/box-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/corner-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/louver-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/open-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/slope-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/terrace-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/shutter-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/newa-2-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://estimateproerp.com/ghar-img/classic-2-6.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://estimateproerp.com/saman</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://estimateproerp.com/en</loc>
+    <lastmod>2027-01-02</lastmod>
+  </url>
+  <url>
+    <loc>https://estimateproerp.com/app</loc>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://estimateproerp.com/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://estimateproerp.com/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
   </url>
 </urlset>
