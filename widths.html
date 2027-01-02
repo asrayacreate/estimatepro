@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><title>widths</title><pre id=o>wait</pre><script>
+sessionStorage.setItem("ep-intro-at",Date.now());
+var out=[],W=[320,360,390,412,600,768,1024,1121,1200,1440,1920],o=document.getElementById("o");
+function wait(t){return new Promise(r=>setTimeout(r,t))}
+function load(w,h,p){return new Promise(r=>{var f=document.createElement("iframe");f.style.cssText="position:absolute;left:0;top:5000px;border:0;width:"+w+"px;height:"+h+"px";f.onload=()=>setTimeout(()=>r(f),1200);f.src=p;document.body.append(f)})}
+(async()=>{
+ for(var w of W){for(var en of [0,1]){var f=await load(w,800,"/?w="+w+en),d=f.contentDocument,D=d.documentElement;
+  if(en){var b=[...d.querySelectorAll(".top button")].find(x=>/^EN$/.test(x.textContent.trim()));b&&b.click();await wait(300)}
+  var bad=[...d.querySelectorAll("body *")].filter(e=>{var r=e.getBoundingClientRect();return r.width&&r.right>D.clientWidth+1&&!e.closest(".note,.reel,.row,#strip,.appx,.quote")}).slice(0,4).map(e=>e.tagName+"."+e.className);
+  var t=d.querySelector(".top"),h1=d.querySelector("h1"),s=d.querySelector(".scene").getBoundingClientRect();
+  out.push(w+(en?" en":" ne")+" sw="+D.scrollWidth+"/"+D.clientWidth+" top="+t.offsetHeight+" h1="+Math.round(h1.getBoundingClientRect().bottom)+" scene="+Math.round(s.top)+"-"+Math.round(s.bottom)+" "+bad.join(" "));
+  if(en){var L=[...d.querySelectorAll("[data-en]")].filter(e=>/[\u0900-\u097F]/.test(e.textContent)&&!e.querySelector("*"));if(w==390)out.push("still nepali: "+L.map(e=>e.textContent.trim()).join(" | ").slice(0,500));d.defaultView.localStorage.removeItem("x");[...d.querySelectorAll(".top button")].find(x=>/नेपाली/.test(x.textContent)).click()}
+  if(!en&&(w==390||w==1440)){D.style.scrollBehavior="auto";for(var a of d.querySelectorAll(".top nav a")){if(w==390){d.getElementById("mb").click();await wait(100)}a.click();await wait(500);var g=d.querySelector(a.getAttribute("href").replace(/^[^#]*/,"")||"body"),q=g&&g.getBoundingClientRect().top;out.push("  menu "+a.textContent.trim()+" -> "+Math.round(q)+" open="+t.classList.contains("open"))}
+   D.scrollTop=0;for(var b of d.querySelectorAll("#strip button")){b.click();await wait(900);var on=[...d.querySelectorAll(".scene .st.on, .scene img.on")].map(x=>x.src.split("/").pop());out.push("  stage "+b.textContent+" "+on+" "+d.getElementById("tag").textContent.trim())}
+   out.push("  broken links "+[...d.querySelectorAll('a[href^="#"]')].filter(a=>!d.querySelector(a.getAttribute("href"))).map(a=>a.getAttribute("href")));
+   var H=D.scrollHeight;for(var y=0;y<H;y+=600){D.scrollTop=y;await wait(120)}await wait(800);out.push("  broken img "+[...d.images].filter(i=>i.complete&&!i.naturalWidth&&i.src).map(i=>i.src.split("/").pop())+" of "+d.images.length+" height "+H)}
+  o.textContent=out.join("\n");f.remove()}}
+ out.push("END");o.textContent=out.join("\n")})().catch(e=>{o.textContent=out.join("\n")+"\nERR "+e.stack});
+</script>
