@@ -1,0 +1,105 @@
+/* The front page. Two things are meant to be filled in later:
+   PLAY_LINK  the Google Play address of EstimatePro. Empty = no download button is shown anywhere.
+   PRODUCTS   url: "" = shown with its icon only; put the address there when an app opens to the public. */
+var PLAY_LINK="";
+var PRODUCTS=[
+  {icon:"ganak",ne:"गणक",en:"Ganak",pne:"नेपाली क्यालकुलेटर र नाप बदल्ने टुल",pen:"Nepali calculators and unit converters",url:"https://asrayacreate.github.io/ganak/",play:"https://play.google.com/store/apps/details?id=io.github.asrayacreate.twa"},
+  {icon:"yaan",ne:"यान",en:"Yaan",pne:"सुमो र EV को टिकट बुकिङ",pen:"Ticket booking for Sumo and EV",url:"https://yaan-customer.vercel.app",play:""},
+  {icon:"prerak",ne:"प्रेरक मल्टिपर्पज",en:"Prerak Multipurpose",pne:"घर निर्माण र इन्टेरियर",pen:"House building and interiors",url:"https://prerakmultipurpose.com/",play:""},
+  {icon:"bolne",ne:"बोल्ने सूचना",en:"Bolne Suchana",pne:"पैसा आएको वा गएको नेपालीमा बोलेर सुनाउने",pen:"Says it aloud in Nepali when money comes in or goes out",url:"",play:""},
+  {icon:"khata",ne:"एकाउन्ट किपर",en:"Account Keeper",pne:"पसल र साना व्यवसायको हिसाबकिताब",pen:"Accounts for shops and small businesses",url:"",play:""},
+  {icon:"shuddha",ne:"शुद्धटाइप",en:"ShuddhaType",pne:"नेपाली किबोर्ड",pen:"Nepali keyboard",url:"",play:""},
+  {icon:"",ini:"डा",ne:"डाक्टर साप",en:"Doctor Saap",pne:"स्वास्थ्य सम्बन्धी एप",pen:"A health app",url:"",play:""}
+];
+(function(){
+"use strict";
+var D=document,$=function(i){return D.getElementById(i);},each=function(s,f,r){[].forEach.call((r||D).querySelectorAll(s),f);};
+var EN=false;try{EN=localStorage.getItem("ep-lang")==="en";}catch(e){}
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,light=navigator.connection&&navigator.connection.saveData;
+function t(n,e){return EN?e:n;}
+
+/* ---- language: the page is written in Nepali, English sits beside it ---- */
+function words(){
+  D.documentElement.lang=EN?"en":"ne";
+  each("[data-en]",function(x){if(x._ne==null)x._ne=x.innerHTML;x.innerHTML=EN?x.getAttribute("data-en"):x._ne;});
+  $("lang").textContent=EN?"नेपाली":"English";$("lang").lang=EN?"ne":"en";
+  prods();reel();homes();play(PLAY_LINK);say();
+}
+$("lang").onclick=function(){EN=!EN;try{localStorage.setItem("ep-lang",EN?"en":"ne");}catch(e){}words();};
+
+/* ---- somebody who already has work in the app on this phone ---- */
+try{var P=JSON.parse(localStorage.getItem("prerak-projects")||"[]"),Q=JSON.parse(localStorage.getItem("prerak-est")||"{}");
+  if((P&&P.length)||(Q&&Q.quote&&Q.quote.items&&Q.quote.items.length)||localStorage.getItem("prerak-profile"))$("back").hidden=false;}catch(e){}
+
+/* ---- the download button: made, and kept out of sight until the app is on Google Play ---- */
+function play(u){var b=$("play");if(!u){b.hidden=true;b.innerHTML="";return;}b.hidden=false;
+  b.innerHTML='<a target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>'+t("एप डाउनलोड गर्नुहोस्","Download the app")+"<small>"+t("Google Play बाट","from Google Play")+"</small></span></a>";b.firstChild.href=u;}
+window.epShowPlay=play;
+
+/* ---- the app plays by itself: first page, menu, work, size, result, quotation ---- */
+var ph=$("ph"),tap=ph.querySelector(".tap"),s=0,tm=0,held=still,seen=true,ready=false;
+var CAP=[["कम्पनीको नामसहित आफ्नै पहिलो पाना","Your own first page, with your company's name"],0,["बायाँको मेनु खुल्छ","The menu opens from the left"],["कुन काम हो, छान्नुस्","Pick the work"],["नाप हाल्नुस्","Enter the size"],["सामान, ज्याला र जम्मा निस्कियो","Materials, labour and total are out"],["कोटेसन तयार","The quotation is ready"]];
+var STAY=[2300,2300,2500,2300,2700,2900,3800],TAP={1:[8,4.2],2:[36,16],3:[81,22],5:[50,96.6]};
+function say(){var c=CAP[s]||CAP[0];$("cap").textContent=EN?c[1]:c[0];$("hold").setAttribute("aria-label",held?t("चलाउने","Play"):t("रोक्ने","Pause"));$("demo").classList.toggle("held",held);}
+function show(n){s=n;ph.setAttribute("data-s",n);say();}
+function next(){clearTimeout(tm);if(held||!seen||!ready)return;
+  var at=TAP[s];if(at)setTimeout(function(){if(held)return;tap.style.left=at[0]+"%";tap.style.top=at[1]+"%";tap.classList.remove("hit");void tap.offsetWidth;tap.classList.add("hit");},STAY[s]-620);
+  tm=setTimeout(function(){show((s+1)%7);next();},STAY[s]);}
+$("hold").onclick=function(){held=!held;if(!held&&still){still=false;}say();next();};
+window.epDemo=function(n){held=true;clearTimeout(tm);show(n);};
+
+/* ---- the house behind goes up once, then stays ---- */
+var small=matchMedia("(max-width:860px)").matches?"p":"h",box=$("bg");
+function stage(k,f){var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");if(f)f();};i.onerror=function(){if(f)f();};i.src="agadi/"+small+k+".webp";}
+function build(k){if(k>6)return;stage(k,function(){setTimeout(function(){build(k+1);},950);});}
+
+window.addEventListener("load",function(){
+  if(still||light)stage(6);else build(1);
+  var im=ph.querySelectorAll("img[data-src]"),n=im.length;
+  each("img[data-src]",function(x){x.onload=x.onerror=function(){if(!--n){ready=true;next();}};x.src=x.getAttribute("data-src");},ph);
+});
+if(window.IntersectionObserver){
+  new IntersectionObserver(function(e){seen=e[0].isIntersecting;next();}).observe(ph);
+  new IntersectionObserver(function(e){$("bar").classList.toggle("on",!e[0].isIntersecting);}).observe($("open"));
+}
+
+/* ---- one brick wall: the app's own sum (app.html, brick) ---- */
+function fmt(x,d){return x.toLocaleString("en-IN",{maximumFractionDigits:d||0});}
+function wall(){
+  var l=Math.min(1000,Math.max(0,parseFloat($("cl").value)||0)),h=Math.min(100,Math.max(0,parseFloat($("ch").value)||0)),th=+D.querySelector("input[name=t]:checked").value;
+  var v=l*h*th/12,net=v*1728/(9.4*4.9*3.4),br=Math.ceil(net*1.05),dry=Math.max(0,v-net*9*4.5*3/1728)*1.3;
+  $("rb").textContent=fmt(br);$("rc").textContent=fmt(dry/7/1.226*1.05,1);$("rs").textContent=fmt(dry*6/7*1.05);
+  draw(l,h,th);
+}
+function draw(l,h,th){
+  var W=600,H=300,g="";if(!l||!h){$("wsvg").innerHTML="";return;}
+  var z=Math.min(W/l,(H-8)/h),w=l*z,y=h*z,rows=Math.max(3,Math.min(26,Math.round(h*3))),rh=y/rows,bw=rh*(th===9?2.9:2.9),x0=(W-w)/2;
+  for(var r=0;r<rows;r++){var top=H-(r+1)*rh,row="",x=r%2?-bw/2:0;
+    for(;x<w;x+=bw){var a=Math.max(0,x),b=Math.min(w,x+bw);if(b-a>1)row+='<rect x="'+(x0+a+.6).toFixed(1)+'" y="'+(top+.6).toFixed(1)+'" width="'+Math.max(.5,b-a-1.2).toFixed(1)+'" height="'+(rh-1.2).toFixed(1)+'" fill="'+["#b5492d","#a63f27","#bd5535","#ad4529"][(r*7+Math.round(x/bw)*3+40)%4]+'"/>';}
+    g+='<g class="course" style="animation-delay:'+(r*28)+'ms"><rect x="'+x0.toFixed(1)+'" y="'+top.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+(rh+.4).toFixed(1)+'" fill="#d9cfc2"/>'+row+"</g>";}
+  $("wsvg").innerHTML=g;
+}
+$("cf").addEventListener("input",wall);wall();
+
+/* ---- pictures of the works, each with three moments ---- */
+var W=[["jag","जग","Foundation"],["dhalan","ढलान","Concrete"],["garo","इँटाको गारो","Brick wall"],["plaster","प्लास्टर","Plaster"],["tile","टाइल","Tile"],["jhyal","झ्याल","Windows"],["rang","रङ","Paint"],["bijuli","बिजुली","Electrical"],["dhara","धारापानी","Plumbing"],["kitchen","किचन","Kitchen"]];
+function reel(){var r=$("reel");if(r._d){each("figcaption",function(c,i){c.textContent=t(W[i][1],W[i][2]);},r);return;}r._d=1;
+  r.innerHTML=W.map(function(w){return '<figure><div class="f">'+[0,1,2].map(function(k){return '<img loading="lazy" alt="" width="860" height="484" src="ghar-work/'+w[0]+"-"+k+'.webp"'+(k?"":' class="on"')+">";}).join("")+"</div><figcaption>"+t(w[1],w[2])+"</figcaption></figure>";}).join("");
+  if(still||!window.IntersectionObserver)return;var on=false,k=0;
+  new IntersectionObserver(function(e){on=e[0].isIntersecting;}).observe(r);
+  setInterval(function(){if(!on||D.hidden)return;k=(k+1)%4;var q=[0,1,2,1][k];each(".f",function(f){each("img",function(m,i){m.classList.toggle("on",i===q);},f);},r);},420);}
+
+/* ---- houses by day, evening and night ---- */
+var HS=[["prerak","आर्क मोहडा","Arched front"],["stoneb","ढुङ्गा र इँटा","Stone and brick"],["jaali","माटोको जाली","Clay screen"],["frameb","सेतो फ्रेम","White frame"],["slopet","टायल छाना","Tiled roof"],["roundb","गोलो बार्दली","Round balcony"],["towerb","इँटाको भर्याङ","Brick stair tower"]],sky="";
+function homes(){var r=$("homes");if(r.children.length){each("span",function(c,i){c.textContent=t(HS[i][1],HS[i][2]);},r);each("img",function(m,i){var u="ghar-img/"+HS[i][0]+"-2-6"+sky+".webp";if(m.getAttribute("src")!==u)m.src=u;},r);return;}
+  r.innerHTML=HS.map(function(h){return '<a href="ghar?m='+h[0]+'"><img loading="lazy" alt="" width="960" height="600" src="ghar-img/'+h[0]+'-2-6.webp"><span>'+t(h[1],h[2])+"</span></a>";}).join("");}
+each(".sky button",function(b){b.onclick=function(){sky=b.getAttribute("data-k");each(".sky button",function(c){c.setAttribute("aria-pressed",c===b);});homes();};});
+
+/* ---- other products ---- */
+function prods(){$("prods").innerHTML=PRODUCTS.map(function(p){var go=p.url||p.play,n=t(p.ne,p.en);
+  return '<article class="pr'+(go?"":" off")+'">'+(p.icon?'<img loading="lazy" src="agadi/i-'+p.icon+'.webp" width="72" height="72" alt="">':'<span class="ini" aria-hidden="true">'+p.ini+"</span>")+"<h3>"+n+"</h3><p>"+t(p.pne,p.pen)+"</p>"+
+  (go?'<div class="ls">'+(p.url?'<a target="_blank" rel="noopener" href="'+p.url+'" aria-label="'+n+": "+t("खोल्नुहोस्","Open")+'">'+t("खोल्नुहोस्","Open")+"</a>":"")+(p.play?'<a target="_blank" rel="noopener" href="'+p.play+'" aria-label="'+n+': Google Play">Google Play</a>':"")+"</div>":'<div class="by">'+t("प्रेरकले बनाएको","Developed by Prerak")+"</div>")+"</article>";}).join("");}
+
+words();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){});});
+})();
