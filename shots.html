@@ -2,7 +2,7 @@
 <pre id=o style="position:absolute;top:-4000px"></pre><script>
 var q=new URLSearchParams(location.search),w=+q.get("w")||390,h=+q.get("h")||760,z=+q.get("z")||500/390;
 sessionStorage.setItem("ep-intro-at",Date.now());
-var f=document.createElement("iframe");f.style.cssText="width:"+w+"px;height:"+h+"px;transform:scale("+z+")";f.src=q.get("p")||"app.html";document.body.append(f);
+var f=document.createElement("iframe");f.style.cssText="width:"+w+"px;height:"+h+"px;zoom:"+z;f.src=q.get("p")||"app.html";document.body.append(f);
 if(!q.has("t"))f.setAttribute("aria-hidden","true");
 f.onload=function(){setTimeout(function(){var W=f.contentWindow;W.confirm=function(){return true};W.print=function(){};W.alert=function(){};
  (q.get("js")||"1").split("~~").reduce(function(t,c){setTimeout(function(){try{var r=W.eval(c);document.getElementById("o").textContent+=String(r).slice(0,6000)+"\n"}catch(e){document.getElementById("o").textContent+=String(e)+"\n"}},t);return t+600},0);
