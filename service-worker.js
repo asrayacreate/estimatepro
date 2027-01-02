@@ -1,9 +1,9 @@
 /* EstimatePro ERP — offline service worker
    Strategy: network-first for the app document (so updates appear),
    cache-first for static assets (icons, fonts, Excel engine). */
-const CACHE = "estimatepro-v36";
+const CACHE = "estimatepro-v37";
 const XLSX = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
-const ASSETS = ["app", "./", "agadi/agadi.css?v=36", "agadi/agadi.js?v=36", "ghar", "namuna", "gallery.js?v=36", "ghar-lang.js?v=36", "lang-ne.js?v=36", "house.js?v=36", "ghar-more.js?v=36", "ghar-menu.js?v=36", "intro.js?v=36", "menu.js?v=36", "manifest.json",
+const ASSETS = ["app", "./", "agadi/agadi.css?v=37", "agadi/agadi.js?v=37", "ghar", "namuna", "gallery.js?v=37", "ghar-lang.js?v=37", "lang-ne.js?v=37", "house.js?v=37", "ghar-more.js?v=37", "ghar-menu.js?v=37", "intro.js?v=37", "menu.js?v=37", "manifest.json",
   "ghar-img/prerak-2-6.webp", "ghar-img/towerb-2-6.webp", "ghar-img/prerak-1-6.webp",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 // other sites this app loads files from; anything else is left alone
@@ -40,12 +40,12 @@ self.addEventListener("activate", e => {
   );
 });
 
-// The homeowner's page left open from an older version is loaded again. A page of today answers with its number
-// (ghar-menu.js); one from before that can't answer. The contractor's app is left alone: somebody may be at work in it.
+// The website's front page and the homeowner's page left open from an older version are loaded again. A page of today
+// answers with its number (agadi.js, ghar-menu.js); one from before that can't answer. The contractor's app is left alone: somebody may be at work in it.
 function renew() {
   const now = +CACHE.split("-v")[1];
   return self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(all => all
-    .filter(c => /^\/ghar(\.html)?$/.test(new URL(c.url).pathname))
+    .filter(c => /^\/(ghar(\.html)?|index(\.html)?)?$/.test(new URL(c.url).pathname))
     .forEach(c => {
       const ch = new MessageChannel();
       const late = setTimeout(() => c.navigate(c.url).catch(() => {}), 8000);

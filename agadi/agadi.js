@@ -22,16 +22,16 @@ function t(n,e){return EN?e:n;}
 function words(){
   D.documentElement.lang=EN?"en":"ne";
   each("[data-en]",function(x){if(x._ne==null)x._ne=x.innerHTML;x.innerHTML=EN?x.getAttribute("data-en"):x._ne;});
-  $("lang").textContent=EN?"नेपाली":"English";$("lang").lang=EN?"ne":"en";
-  prods();reel();homes();play(PLAY_LINK);say();
+  $("lang").textContent=EN?"नेपाली":"EN";$("lang").setAttribute("aria-label",EN?"नेपालीमा हेर्ने":"Read in English");$("lang").lang=EN?"ne":"en";
+  prods();reel();homes();play(PLAY_LINK);say();tell();
 }
 $("lang").onclick=function(){EN=!EN;try{localStorage.setItem("ep-lang",EN?"en":"ne");}catch(e){}words();};
 
 /* ---- somebody who already has work in the app on this phone ---- */
 try{var P=JSON.parse(localStorage.getItem("prerak-projects")||"[]"),Q=JSON.parse(localStorage.getItem("prerak-est")||"{}");
   if((P&&P.length)||(Q&&Q.quote&&Q.quote.items&&Q.quote.items.length)||localStorage.getItem("prerak-profile"))$("back").hidden=false;}catch(e){}
-  // opened from the icon on the phone: the way into the app is at the very top
-  try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true)$("back").hidden=false;}catch(e){}
+// opened from an older icon on the phone: the way into the app is at the very top
+try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){$("back").hidden=false;D.querySelector(".note").before($("back"));}}catch(e){}
 
 /* ---- the download button: made, and kept out of sight until the app is on Google Play ---- */
 function play(u){var b=$("play");if(!u){b.hidden=true;b.innerHTML="";return;}b.hidden=false;
@@ -50,18 +50,18 @@ function next(){clearTimeout(tm);if(held||!seen||!ready)return;
 $("hold").onclick=function(){held=!held;if(!held&&still){still=false;}say();next();};
 window.epDemo=function(n){held=true;clearTimeout(tm);show(n);};
 
-/* ---- computer: the house behind goes up once, then stays. Phone: a big finished house is there at once, then others take turns ---- */
-var mq=matchMedia("(max-width:860px)"),box=$("bg");
-function stage(k,f){var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");if(f)f();};i.onerror=function(){if(f)f();};i.src="agadi/h"+k+".webp";}
-function build(k){if(k>6)return;stage(k,function(){setTimeout(function(){build(k+1);},950);});}
-
-var PH=["towerb","frameb","roundb","stoneb"],pi=0;
-function turn(){if(pi>=PH.length||D.hidden||scrollY>innerHeight){return setTimeout(turn,4000);}
-  var i=new Image();i.className="st";i.alt="";i.onload=function(){box.appendChild(i);void i.offsetWidth;i.classList.add("on");pi++;setTimeout(pi<PH.length?turn:round,4200);};i.onerror=function(){PH.splice(pi,1);setTimeout(pi<PH.length?turn:round,0);};i.src="ghar-img/"+PH[pi]+"-2-6.webp";}
-function round(){var a=box.querySelectorAll(".st"),n=a.length,k=n-1;if(!n)return;setInterval(function(){if(D.hidden||scrollY>innerHeight)return;k=(k+1)%(n+1);[].forEach.call(a,function(m,i){m.classList.toggle("on",i===k);});},4200);}
-/* the moving app stands beside the headline on a computer, and at the start of "inside the app" on a phone */
-function place(){var d=$("demo");if(mq.matches)$("bhitra").querySelector(".bento").before(d);else D.querySelector(".hero .in").appendChild(d);}
-place();if(mq.addEventListener)mq.addEventListener("change",place);
+/* ---- the house at the top goes up stage by stage. A button picks a stage and keeps it there ---- */
+var mq=matchMedia("(max-width:860px)"),box=$("scene"),strip=$("strip"),bt=strip.querySelectorAll("button"),pic={6:box.querySelector("img")},st=6,stm=0,mine=false,top1=true;
+function pick(k,f){ // the picture is changed only once it has come
+  function go(){if(k!==st&&f!==want)return;st=k;box.querySelectorAll(".st").forEach(function(m){m.classList.toggle("on",+m.getAttribute("data-k")===k);});
+    [].forEach.call(bt,function(b,i){b.setAttribute("aria-pressed",i===k);});tell();
+    var b=bt[k],x=b.offsetLeft-(strip.clientWidth-b.offsetWidth)/2;if(strip.scrollWidth>strip.clientWidth)strip.scrollTo({left:x,behavior:still?"auto":"smooth"});}
+  if(pic[k]){go();return;}
+  var i=new Image();i.className="st";i.alt="";i.setAttribute("data-k",k);i.onload=function(){pic[k]=i;box.insertBefore(i,$("tag"));void i.offsetWidth;go();};i.src="agadi/"+(mq.matches?"p":"h")+k+".webp";}
+var want=0;function put(k){want++;pick(k,want);}
+function tell(){var b=bt[st],g=$("tag");g.firstChild.textContent=b.textContent;g.lastChild.textContent=t("लाग्ने सामान: ","Materials: ")+b.getAttribute(EN?"data-mate":"data-mat");}
+function grow(){clearTimeout(stm);if(mine||still||light)return;stm=setTimeout(function(){if(top1&&!D.hidden)put((st+1)%7);grow();},st===6?5200:1900);}
+[].forEach.call(bt,function(b,k){b.onclick=function(){mine=true;clearTimeout(stm);put(k);};});
 
 /* ---- the menu on a phone ---- */
 var mb=$("mb"),top_=$("top");
@@ -72,13 +72,13 @@ D.addEventListener("click",function(e){if(!top_.contains(e.target))menu(false);}
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&top_.classList.contains("open")){menu(false);mb.focus();}});
 
 window.addEventListener("load",function(){
-  if(mq.matches){if(!still&&!light)setTimeout(turn,3200);}else if(still||light)stage(6);else build(1);
+  grow();
   var im=ph.querySelectorAll("img[data-src]"),n=im.length;
   each("img[data-src]",function(x){x.onload=x.onerror=function(){if(!--n){ready=true;next();}};x.src=x.getAttribute("data-src");},ph);
 });
 if(window.IntersectionObserver){
   new IntersectionObserver(function(e){seen=e[0].isIntersecting;next();}).observe(ph);
-  new IntersectionObserver(function(e){$("bar").classList.toggle("on",!e[0].isIntersecting);}).observe($("open"));
+  new IntersectionObserver(function(e){top1=e[0].isIntersecting;}).observe(box);
 }
 
 /* ---- one brick wall: the app's own sum (app.html, brick) ---- */
@@ -175,5 +175,16 @@ if(!still&&window.IntersectionObserver){var io=new IntersectionObserver(function
   each("main>section:not(.hero)>.in>*,main>section.in>*,.row,.bento>*",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
 
 words();
+/* A tab left open from before, or one the phone brings back as it was, must not go on showing an old front page:
+   when it comes to the front it asks for the newest version number (the one in service-worker.js) and loads again if it is behind.
+   Not while a message is being written, and at most once in 11 minutes for a version, since the host itself may lag. Same as in ghar-menu.js. */
+var ME=D.querySelector('script[src*="agadi.js"]'),VER=ME&&+(/[?&]v=(\d+)/.exec(ME.getAttribute("src"))||[])[1]||0,asked=0;
+function newest(){var n=Date.now();if(!VER||!window.fetch||D.visibilityState==="hidden"||n-asked<60000)return;asked=n;
+  fetch("service-worker.js?_="+n,{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(x){
+    var v=+(/estimatepro-v(\d+)/.exec(x)||[])[1]||0,a=D.activeElement,g=[];try{g=(sessionStorage.getItem("ep-newest-site")||"").split(":");}catch(e){}
+    if(v<=VER||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName))||$("mn").value||$("mp").value||$("mm").value||(+g[0]===v&&n-g[1]<66e4))return;
+    try{sessionStorage.setItem("ep-newest-site",v+":"+n);}catch(e){return;}location.reload();}).catch(function(){asked=0;});}
+D.addEventListener("visibilitychange",newest);window.addEventListener("pageshow",newest);window.addEventListener("focus",newest);setInterval(newest,9e5);setTimeout(newest,2500);
+if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data==="ep-version"&&e.ports[0])e.ports[0].postMessage(VER);});
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){});});
 })();
