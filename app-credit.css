@@ -1,0 +1,19 @@
+/* The maker's block, one and the same in every app of Prerak (taken from Account Keeper 7.5.10).
+   The words stand still in the true middle; the round logo glides in at their left, stays, and glides out again.
+   --ac-1 first word, --ac-2 second line. Never printed on a customer's quotation. */
+.app-credit{--ac-1:#c01818;--ac-2:#6e4a0c;position:relative;box-sizing:border-box;width:100%;max-width:300px;margin:0 auto;padding:9px 8px 8px;border-radius:14px;
+  background:#fff;border:1px solid #cfd8e6;color:#1b2338;text-align:center;white-space:nowrap;line-height:1.25;font-family:system-ui,"Segoe UI",Roboto,sans-serif;font-stretch:100%;letter-spacing:0;font-size:16px}
+.app-credit .ac-by{font-size:11.5px;font-weight:700}
+.app-credit .ac-row{display:flex;justify-content:center;align-items:center;height:40px}
+.app-credit .ac-logo{position:absolute;right:100%;top:50%;width:38px;height:38px;margin:-19px 10px 0 0;border-radius:50%;object-fit:contain}
+.app-credit .ac-name{display:block;position:relative;text-align:center;color:inherit;text-decoration:none}
+.app-credit .ac-name b,.app-credit .ac-name i{display:block;font-style:normal;text-transform:uppercase}
+.app-credit .ac-name b{font-size:20.8px;line-height:1;font-weight:900;letter-spacing:3px;margin-right:-3px;color:var(--ac-1)}
+.app-credit .ac-name i{font-size:9.9px;line-height:1.3;font-weight:800;letter-spacing:1.3px;margin-right:-1.3px;margin-top:2px;color:var(--ac-2)}
+.app-credit .ac-ph{font-size:14px;font-weight:800;margin-top:3px}
+.app-credit .ac-ph a{display:inline-block;color:inherit;font-weight:800;text-decoration:none;padding:9px 0;margin:-7px 0}
+.app-credit .ac-ver{font-size:10.6px;font-weight:700}
+.app-credit.dark{--ac-1:#f4d27a;--ac-2:#dee7f3;background:#14264a;border-color:#2b4373;color:#f4f7fc}
+@keyframes acGlide{0%,6%,94%,100%{opacity:0;transform:translateX(-26px) scale(.6)}18%,82%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.app-credit .ac-logo{animation:acGlide 9s ease-in-out infinite}}
+@media print{.app-credit{display:none}}
