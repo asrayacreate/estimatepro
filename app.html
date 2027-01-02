@@ -3039,7 +3039,7 @@ function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace
 // which work does a description name? The kind of work decides, not the place it is done in:
 // "Excavation for footing" is earthwork, "Plaster on column" is plaster, "Formwork for slab" is formwork.
 const MAT_WORKS=[
-  ["none",/demoli|removal|dismantl|clearing|grubbing|anti-?\s?termite|\bcuring\b|cleaning|polythene|expansion joint|asphalt|bitumin|\bdbst\b|investigation/],
+  ["none",/demoli|removal|dismantl|clearing|grubbing|anti-?\s?termite|\bcuring\b|cleaning|polythene|expansion joint|asphalt|bitumin|\bdbst\b|investigation|brick\s*bat/],
   ["earth",/excavat|earth\s*-?work|\bdigging\b|back\s*-?fill|(earth|soil|sand|mud|murram|gravel|hardcore|trench|plinth)\s*-?\s*(filling|cutting|fill\b)|^\s*filling|embankment/],
   ["form",/form\s*-?work|shutter|cent(er|r)ing\b|scaffold/],
   ["steel",/reinforc(ement|ing)(?!\s*(cement\s*)?concrete)|re-?\s?bars?\b|\btmt\b|\bsteel\b/],
