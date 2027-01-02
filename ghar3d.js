@@ -85,7 +85,7 @@ window.gharView=function(el){
       k==="eb"?material("#9c5540","b"):k==="ep"?material("#9b9a94","r"):k==="en"?material("#efe5d2",""):
       k==="ot"?material("#a65236","t"):k==="od"?material("#474c50","t"):k==="oc"?material("#3a76a8","c",{metalness:.3,roughness:.5}):k==="og"?material("#41785a","c",{metalness:.3,roughness:.5}):
       k==="rs"?material("#b9c0c4","",M.smooth):k==="ri"?material("#1b1f22","",{metalness:.35,roughness:.5}):
-      new THREE.MeshStandardMaterial({color:0xbfe2ea,transparent:true,opacity:.38,roughness:.06,metalness:.1,depthWrite:false,side:THREE.DoubleSide});}
+      new THREE.MeshStandardMaterial({color:0xc4e6ee,transparent:true,opacity:.42,roughness:.12,metalness:0,depthWrite:false,side:THREE.DoubleSide,flatShading:true});}
   function dress(u){ // what a mesh is made of now
     if(u.x)return u.mt;if((u.t==="v"||u.t==="d")&&P.v)return stuff("v"+P.v);if(u.e&&P.e)return stuff("e"+P.e);if(u.o&&P.o)return stuff("o"+P.o);return u.mt;}
   // another railing along the lines of the first one: posts, bars and glass are plain boxes
