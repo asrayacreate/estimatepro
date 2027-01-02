@@ -31,10 +31,11 @@ h1,h2,h3{line-height:1.18;font-weight:800;text-wrap:balance}h2{font-size:clamp(2
 .bg .st{opacity:0;transition:opacity .7s}.bg .st.on{opacity:1}
 .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 12% 40%,rgba(255,255,255,.62),rgba(255,255,255,0) 72%)}
 .hero .in{max-width:1480px;display:grid;grid-template-columns:minmax(0,34fr) minmax(250px,21fr) minmax(0,38fr);gap:clamp(18px,2.6vw,44px);align-items:center;min-height:clamp(600px,calc(100svh - 120px),820px);padding-top:26px;padding-bottom:26px;padding-left:clamp(24px,4vw,64px)}
-h1{font-size:clamp(40px,4.5vw,70px);font-stretch:88%;line-height:1.1;letter-spacing:-.01em}
-.lead{font-size:clamp(18px,1.45vw,22px);font-weight:550;margin:16px 0 24px;max-width:27em}
+h1{font-size:clamp(40px,4.9vw,78px);font-stretch:88%;line-height:1.1;letter-spacing:-.01em}
+.lead{font-size:clamp(18px,1.45vw,22px);font-weight:550;margin:16px 0 24px;max-width:25em}
 .acts{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
-.say .tiny{margin-top:12px;color:#26344e;font-weight:550}
+.say{align-self:start;padding-top:clamp(20px,9vh,96px)}.say .tiny{margin:-10px 0 22px;color:#26344e;font-weight:600}.say .lead+.tiny{margin-top:-14px}
+.acts .txt{background:rgba(255,255,255,.88);border-radius:12px;padding:5px 18px 2px;text-decoration:none}.acts .txt:hover{background:#fff}
 .demo{justify-self:center;width:min(100%,calc((100svh - 250px)*.52),320px);min-width:232px}
 .phone{position:relative;border:9px solid var(--ink);border-radius:36px;background:var(--ink);box-shadow:0 2px 0 2px #33456a,0 34px 60px rgba(13,24,44,.42)}
 .scr{position:relative;aspect-ratio:500/974;border-radius:27px;overflow:hidden;background:#eef1f6}
@@ -115,7 +116,7 @@ footer{background:var(--ink);color:#cbd6e6}footer .in{display:flex;flex-wrap:wra
  .bg{top:auto;height:auto;aspect-ratio:860/782;width:132%;left:-16%;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}.bg::after{display:none}
  .hero .in{display:block;min-height:0;padding:22px 18px 30px}
  h1{font-size:clamp(37px,10.6vw,52px)}.lead{font-size:18px;margin:10px 0 16px;line-height:1.45}
- .acts{gap:4px 20px}.big{width:100%;font-size:25px;min-height:64px}.say .tiny{display:none}.acts .txt{width:100%;justify-content:center}
+ .acts{gap:8px 20px}.big{width:100%;font-size:25px;min-height:64px}.say{padding-top:0}.say .tiny{display:none}.acts .txt{width:100%;justify-content:center}
  .demo{width:min(62vw,270px);margin:10px auto 0}
  .cap,.play a{margin-left:-26px;margin-right:-26px}
  .doors,.two,.calc .in{grid-template-columns:minmax(0,1fr)}.doors{padding-top:44px;padding-bottom:52px}
