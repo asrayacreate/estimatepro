@@ -23,7 +23,7 @@ function t(n,e){return EN?e:n;}
 function words(){
   D.documentElement.lang=EN?"en":"ne";
   each("[data-en]",function(x){if(x._ne==null)x._ne=x.innerHTML;x.innerHTML=EN?x.getAttribute("data-en"):x._ne;});
-  $("lang").textContent=EN?"नेपाली":"EN";$("lang").setAttribute("aria-label",EN?"नेपालीमा हेर्ने":"Read in English");$("lang").lang=EN?"ne":"en";
+  $("lang").textContent=EN?"नेपाली":"EN";$("lang").setAttribute("aria-label",EN?"नेपालीमा हेर्ने":"Read in English");$("lang").lang=EN?"ne":"en";$("up").setAttribute("aria-label",EN?"Back to the top":"माथि जाने");
   prods();reel();homes();say();tell();
 }
 $("lang").onclick=function(){EN=!EN;try{localStorage.setItem("ep-lang",EN?"en":"ne");}catch(e){}words();};
@@ -193,6 +193,11 @@ $("ms").onclick=function(){var x=note();if(x)location.href="sms:+9779801069733"+
 /* ---- sections come in gently as they are reached; without this script they are simply there ---- */
 if(!still&&window.IntersectionObserver){var io=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in2");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
   each("main>section:not(.hero)>.in>*,main>section.in>*,.row,.bento>*",function(x){if(x.getBoundingClientRect().top>innerHeight){x.classList.add("rv");io.observe(x);}});}
+
+/* ---- back to the top ---- */
+var upB=$("up");function upShow(){upB.hidden=scrollY<innerHeight*1.2;}
+addEventListener("scroll",upShow,{passive:true});upShow();
+upB.onclick=function(){scrollTo({top:0,behavior:still?"auto":"smooth"});};
 
 words();
 /* A tab left open from before, or one the phone brings back as it was, must not go on showing an old front page:
