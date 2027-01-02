@@ -454,7 +454,7 @@ function turnPage(){clearTimeout(tick);if(!auto)return;tick=setTimeout(()=>{
     if(im&&im.decode)im.decode().then(go,turnPage);else go();
   }else turnPage();},3200);}
 function still(){if(!auto)return;auto=false;clearTimeout(tick);if(show){show="";hero();mark2();}}
-function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!(window.gharCan3d&&MD.length&&!isPhoto(S.md));$("fxb").hidden=!!part||!fxOn();paintLook();}}
+function hero(){if(window.epPhoto){epPhoto($("hero"),Object.assign(pic(),show?{film:0,m:show,alt:mdName(show)+", "+S.fl+" तला"}:{}));tag(calc());$("turn").hidden=!!part||!(window.gharCan3d&&MD.length&&!isPhoto(S.md));$("fxb").hidden=!!part||!fxOn();paintLook();}}
 function mark2(){document.querySelectorAll("#md button").forEach(b=>{b.setAttribute("aria-pressed",!!S.pk&&b.dataset.v===S.md);b.classList.toggle("on",b.dataset.v===show);});}
 function along(v){const md=$("md"),b=md.querySelector('[data-v="'+v+'"]');if(b&&md.scrollTo)md.scrollTo({left:b.offsetLeft-md.offsetLeft-(md.clientWidth-b.offsetWidth)/2,behavior:STILL?"auto":"smooth"});}
 function pick(v){still();show="";if(S.md!==v||!S.pk){S.md=v;S.pk=true;render();}else{hero();mark2();}}
