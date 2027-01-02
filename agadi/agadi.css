@@ -8,6 +8,7 @@ h1,h2,h3{line-height:1.18;font-weight:800;text-wrap:balance}h2{font-size:clamp(2
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:99}.skip:focus{left:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:750;border-radius:12px;padding:13px 24px 11px;min-height:50px;line-height:1.2;white-space:nowrap;transition:transform .15s,background .15s}
+button.btn{border:0;cursor:pointer}button.line{border:2px solid var(--ink)}
 .btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .go{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #c07c0b}.go:hover{background:#ffb534}
 .sm{min-height:44px;padding:10px 18px 8px;font-size:17px}
