@@ -26,6 +26,10 @@
   .op button{border:2px solid var(--line);background:#fff;border-radius:10px;font-size:16px;font-weight:700;min-height:46px;padding:6px 2px 4px}.op button[aria-pressed=true]{border-color:var(--brick);background:#fbf1ec}
   .btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:10px;padding:15px 12px 13px;font-size:19px;font-weight:750;text-decoration:none;text-align:center;margin-top:10px}
   .wa{background:var(--ok);color:#fff}.ghost{background:#fff;border:2px solid #b9c6c3;font-size:17px;padding:11px 12px 9px}
+  .pick{padding:0;overflow:hidden}.pick img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#b4c9d8}.pick dl{margin:0;padding:6px 16px 8px}.pick dl div{display:flex;gap:14px;justify-content:space-between;align-items:baseline;padding:9px 0 6px;border-bottom:1px solid var(--line)}.pick dl div:last-child{border:0}.pick dt{color:var(--soft)}.pick dd{margin:0;font-weight:750;font-size:18px;text-align:right}
+  .res table{width:100%;border-collapse:collapse;margin:12px 0 2px;font-size:16px;font-variant-numeric:tabular-nums}.res td{padding:7px 0 4px;border-top:1px solid rgba(255,255,255,.28)}.res td+td{text-align:right;font-weight:700}
+  .tick{display:flex;gap:11px;align-items:center;font-weight:650;min-height:48px;cursor:pointer}.tick input{width:26px;height:26px;flex:none;accent-color:var(--leaf);margin:0}
+  details.card summary{font-weight:750;font-size:18px;cursor:pointer;min-height:30px}details.card[open] summary{margin-bottom:12px}
   .note{font-size:15px;color:var(--soft);margin:8px 2px 0}a{color:var(--leaf)}.txt{border:0;background:none;color:var(--leaf);font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px 2px}
   :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
@@ -40,27 +44,31 @@
   <button type="button" class="btn wa" id="keep">राख्नुस्</button><p class="note" id="setN" role="alert"></p>
 </section>
 <div id="work" hidden>
-  <section class="card">
-    <h2>ग्राहकले रोजेको घर</h2>
+  <section class="card pick" id="pick"><img id="pimg" alt="" hidden><dl id="pdl"></dl></section>
+  <section class="card res" aria-live="polite"><div class="big" id="big"></div><small id="how"></small><table id="calcT"></table></section>
+  <details class="card" id="edit">
+    <summary>नाप, तला वा स्तर फेरेर हेर्नुस्</summary>
     <div class="two op" id="mode" style="margin-bottom:11px"><button type="button" data-v="size">नापबाट</button><button type="button" data-v="budget">बजेटबाट</button></div>
     <div class="two" id="qs"><label class="f"><span>लम्बाइ (फिट)</span><input id="len" type="number" inputmode="decimal" min="0" step="any"></label><label class="f"><span>चौडाइ (फिट)</span><input id="wid" type="number" inputmode="decimal" min="0" step="any"></label></div>
     <label class="f" id="qb"><span>बजेट (लाख)</span><input id="bud" type="number" inputmode="decimal" min="0" step="any"></label>
     <div class="f"><span>तला</span><div class="five op" id="fl"><button type="button" data-v="1">1</button><button type="button" data-v="1.5">1.5</button><button type="button" data-v="2">2</button><button type="button" data-v="2.5">2.5</button><button type="button" data-v="3">3</button></div></div>
     <div class="f" style="margin:0"><span>स्तर</span><div class="three op" id="lv"><button type="button" data-v="basic">बेस</button><button type="button" data-v="mid">स्ट्यान्डर्ड</button><button type="button" data-v="good">प्रिमियम</button></div></div>
-  </section>
-  <section class="card res" aria-live="polite"><div class="big" id="big"></div><small id="how"></small></section>
+  </details>
   <section class="card" id="send">
-    <label class="f"><span id="amtL"></span><input id="amt" type="number" inputmode="decimal" min="0" step="any"></label>
+    <h2>ग्राहकलाई जवाफ</h2>
+    <label class="tick"><input type="checkbox" id="tell"><span>म्यासेजमा रकम पनि लेख्ने</span></label>
+    <label class="f" id="amtF"><span id="amtL"></span><input id="amt" type="number" inputmode="decimal" min="0" step="any"></label>
     <label class="f"><span>पठाउने म्यासेज</span><textarea id="msg"></textarea></label>
     <label class="f" style="margin:0"><span>ग्राहकको नम्बर (राखे सिधै उसैको च्याट खुल्छ)</span><input id="tel" type="tel" inputmode="tel" autocomplete="off"></label>
     <a class="btn wa" id="go" target="_blank" rel="noopener">WhatsApp मा पठाउनुस्</a>
     <p class="note">नम्बर नराखे WhatsApp ले कसलाई भनेर सोध्छ, ग्राहक छानेर Send थिच्नुस्।</p>
     <button type="button" class="btn ghost" id="copy">म्यासेज कपी गर्नुस्</button>
   </section>
-  <button type="button" class="txt" id="chg">दर फेर्नुस्</button>
+  <button type="button" class="btn ghost" id="chg">मेरो दर फेर्नुस्</button>
   <button type="button" class="txt" id="rm">यो फोनबाट दर हटाउनुस्</button>
 </div>
 </main>
+<script src="gallery.js?v=41"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id),num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0;},KEY="ep-owner-rates",LV=["basic","mid","good"],NM={basic:"बेस",mid:"स्ट्यान्डर्ड",good:"प्रिमियम"};
@@ -74,6 +82,7 @@ try{const a=JSON.parse(localStorage.getItem(KEY));if(good(a))R=a;}catch(e){}
 // one-tap set-up: jawaf#r=a,b,c. Only when nothing is kept yet, so a stranger's link can't change the rates.
 {const m=/^#r=([\d,]+)$/.exec(location.hash);if(m){const a=m[1].split(",").map(Number);if(!R&&good(a)){try{localStorage.setItem(KEY,JSON.stringify(a));R=a;}catch(e){}}history.replaceState(null,"",location.pathname+location.search);}}
 const q=k=>{const v=num(Q.get(k));return v<1e5&&v?n2(v):"";};
+const MN=(()=>{const id=Q.get("m");if(!id||!/^[a-z0-9-]{1,40}$/i.test(id))return null;const h=((window.EP_GALLERY||{}).houses||[]).find(h=>h.id===id);return h?{id,nm:h.name}:null;})();
 const S={mode:Q.has("b")?"budget":"size",len:q("l"),wid:q("w"),bud:q("b"),fl:[1,1.5,2,2.5,3].includes(+Q.get("t"))?+Q.get("t"):1,lv:NM[Q.get("s")]?Q.get("s"):"mid"};
 function calc(){const r=R[LV.indexOf(S.lv)];
   if(S.mode==="size"){const A=num(S.len)*num(S.wid)*S.fl;return A?{A,B:A*SLAB,r,v:A*SLAB*r}:null;}
@@ -81,7 +90,7 @@ function calc(){const r=R[LV.indexOf(S.lv)];
 const side=p=>{const w=Math.sqrt(p/1.2);return Math.round(w*1.2)+" × "+Math.round(w)+" फिट";};
 function msg(){const c=calc();if(!c)return "";const a=num($("amt").value);
   return "नमस्ते, तपाईंले प्रेरक मल्टिपर्पजलाई सोध्नुभएको घरको जवाफ:\n\n"+(c.A?n2(num(S.len))+" × "+n2(num(S.wid))+" फिट, ":"बजेट रू "+lakh(c.b)+", ")+S.fl+" तला, "+NM[S.lv]+"\n"+
-    (c.A?"अनुमानित खर्च: रू "+lakh(a*1e5)+" देखि सुरु":"यो बजेटमा बढीमा करिब "+area(a)+" वर्गफिटको घर बन्छ, घर ओगट्ने ठाउँ करिब "+side(a/S.fl)+"।")+
+    (MN?"मोडल: "+MN.nm+"\n":"")+(!$("tell").checked?"यसको खर्चको कुरा फोनमा वा भेटेर गरौँ।":c.A?"अनुमानित खर्च: रू "+lakh(a*1e5)+" देखि सुरु":"यो बजेटमा बढीमा करिब "+area(a)+" वर्गफिटको घर बन्छ, घर ओगट्ने ठाउँ करिब "+side(a/S.fl)+"।")+
     "\n\nपक्का खर्च साइट, माटो, सामान र नक्सा हेरेर कोटेसनमा आउँछ। जग्गा, नक्सा पासको दस्तुर, कम्पाउन्ड वाल र VAT छुट्टै हुन्।\n\nसाइट हेर्न कहिले मिल्छ?\nप्रेरक मल्टिपर्पज प्रा. लि., हेटौँडा\n9801069733, 9855069733";}
 function go(){let t=$("tel").value.replace(/\D/g,"").replace(/^0+/,"");if(t.length===10)t="977"+t;$("go").href="https://wa.me/"+(t.length>10?t:"")+"?text="+encodeURIComponent($("msg").value);}
 function write(){$("msg").value=msg();$("copy").textContent="म्यासेज कपी गर्नुस्";go();}
@@ -89,20 +98,27 @@ function render(){
   $("setup").hidden=!!R;$("work").hidden=!R;if(!R)return;
   for(const [id,v] of [["mode",S.mode],["fl",S.fl],["lv",S.lv]])$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===String(v)));
   $("qs").hidden=S.mode!=="size";$("qb").hidden=S.mode==="size";
-  const c=calc();$("send").hidden=!c;
+  const c=calc();$("send").hidden=!c;$("amtF").hidden=!$("tell").checked;
+  {const d=[];if(MN)d.push(["घर",MN.nm]);d.push(S.mode==="size"?["नाप",num(S.len)&&num(S.wid)?n2(num(S.len))+" × "+n2(num(S.wid))+" फिट":"राखिएको छैन"]:["बजेट",num(S.bud)?"रू "+lakh(num(S.bud)*1e5):"राखिएको छैन"],["तला",S.fl],["स्तर",NM[S.lv]]);
+   $("pdl").replaceChildren(...d.map(x=>{const v=document.createElement("div"),a=document.createElement("dt"),b=document.createElement("dd");a.textContent=x[0];b.textContent=x[1];v.append(a,b);return v;}));
+   const g=$("pimg");if(MN){const u="ghar-img/"+MN.id+"-"+S.fl+"-6.webp";if(g.getAttribute("src")!==u){g.onload=()=>g.hidden=false;g.onerror=()=>g.hidden=true;g.src=u;}}}
+  $("calcT").replaceChildren();
   if(!c){$("big").textContent=S.mode==="size"?"नाप राख्नुस्":"बजेट राख्नुस्";$("how").textContent="";return;}
-  $("big").textContent=c.A?"रू "+lakh(c.v)+" देखि सुरु":"करिब "+area(c.m)+" वर्गफिट";
-  $("how").textContent=(c.A?"घर "+area(c.A)+", स्ल्याब करिब "+area(c.B)+" वर्गफिट, ":"")+"दर रू "+c.r.toLocaleString("en-IN")+"। यो ग्राहकलाई देखिँदैन।";
+  $("big").textContent=c.A?"रू "+lakh(c.v)+" देखि सुरु":"करिब "+area(c.m)+" वर्गफिटको घर";
+  $("how").textContent="यो तपाईंको फोनमा मात्र देखिन्छ, ग्राहकलाई देखिँदैन।";
+  const ft=v=>area(v)+" वर्गफिट",rt="रू "+c.r.toLocaleString("en-IN"),T=c.A?[["घरको क्षेत्रफल",ft(c.A)],["स्ल्याबको नाप (20% थपेर)",ft(c.B)],[NM[S.lv]+"को दर, प्रति वर्गफिट",rt]]:[["बजेट","रू "+lakh(c.b)],[NM[S.lv]+"को दर, प्रति वर्गफिट",rt],["बन्ने स्ल्याब",ft(c.b/c.r)],["एक तलामा घरको नाप",side(c.m/S.fl)]];
+  T.forEach(x=>{const w=$("calcT").insertRow();w.insertCell().textContent=x[0];w.insertCell().textContent=x[1];});
   $("amtL").textContent=c.A?"ग्राहकलाई भन्ने रकम (लाख)":"ग्राहकलाई भन्ने नाप (वर्गफिट)";
   $("amt").value=c.A?(c.v>=1e7?Math.round(c.v/1e5):Math.round(c.v/1e4)/10):Math.round(c.m);write();
 }
 ["len","wid","bud"].forEach(id=>{$(id).value=S[id];$(id).addEventListener("input",e=>{S[id]=e.target.value;render();});});
 ["mode","fl","lv"].forEach(id=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[id]=id==="fl"?+b.dataset.v:b.dataset.v;render();}));
-$("amt").addEventListener("input",write);$("msg").addEventListener("input",go);$("tel").addEventListener("input",go);
+$("amt").addEventListener("input",write);$("tell").addEventListener("change",render);$("msg").addEventListener("input",go);$("tel").addEventListener("input",go);
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("msg").value);}catch(e){$("msg").select();document.execCommand&&document.execCommand("copy");}$("copy").textContent="कपी भयो, च्याटमा टाँस्नुस्";});
 $("keep").addEventListener("click",()=>{const a=[0,1,2].map(i=>num($("r"+i).value));if(!good(a)){$("setN").textContent="तीनवटै दर राख्नुस्।";return;}try{localStorage.setItem(KEY,JSON.stringify(a));R=a;}catch(e){$("setN").textContent="यो ब्राउजरमा राख्न मिलेन।";return;}$("setN").textContent="";render();});
 $("rm").addEventListener("click",e=>{const b=e.currentTarget;if(!b._sure){b._sure=1;b.textContent="साँच्चै हटाउने? फेरि थिच्नुस्";return;}try{localStorage.removeItem(KEY);}catch(x){}location.replace(location.pathname);});
 $("chg").addEventListener("click",()=>{R.forEach((v,i)=>$("r"+i).value=v);$("setup").hidden=false;$("work").hidden=true;scrollTo&&scrollTo(0,0);});
+$("edit").open=!(S.len&&S.wid||S.bud);
 render();
 </script>
 </body>
