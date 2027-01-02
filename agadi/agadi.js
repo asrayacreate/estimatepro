@@ -1,5 +1,6 @@
 /* The front page. Two things are meant to be filled in later:
-   PLAY_LINK  the Google Play address of EstimatePro. Empty = no download button is shown anywhere.
+   PLAY_LINK  the Google Play address of EstimatePro. Empty = "download" puts the app on the phone from this website
+              (the browser's own install). With an address, every download button goes to Google Play instead.
    PRODUCTS   url: "" = shown with its icon only; put the address there when an app opens to the public. */
 var PLAY_LINK="";
 var PRODUCTS=[
@@ -23,20 +24,39 @@ function words(){
   D.documentElement.lang=EN?"en":"ne";
   each("[data-en]",function(x){if(x._ne==null)x._ne=x.innerHTML;x.innerHTML=EN?x.getAttribute("data-en"):x._ne;});
   $("lang").textContent=EN?"नेपाली":"EN";$("lang").setAttribute("aria-label",EN?"नेपालीमा हेर्ने":"Read in English");$("lang").lang=EN?"ne":"en";
-  prods();reel();homes();play(PLAY_LINK);say();tell();
+  prods();reel();homes();say();tell();
 }
 $("lang").onclick=function(){EN=!EN;try{localStorage.setItem("ep-lang",EN?"en":"ne");}catch(e){}words();};
 
 /* ---- somebody who already has work in the app on this phone ---- */
 try{var P=JSON.parse(localStorage.getItem("prerak-projects")||"[]"),Q=JSON.parse(localStorage.getItem("prerak-est")||"{}");
   if((P&&P.length)||(Q&&Q.quote&&Q.quote.items&&Q.quote.items.length)||localStorage.getItem("prerak-profile"))$("back").hidden=false;}catch(e){}
-// opened from an older icon on the phone: the way into the app is at the very top
-try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone===true){$("back").hidden=false;D.querySelector(".note").before($("back"));}}catch(e){}
+// opened from an older icon on the phone: the same line, beside the two buttons for the app
+var alone=false;try{alone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(alone)$("back").hidden=false;}catch(e){}
 
-/* ---- the download button: made, and kept out of sight until the app is on Google Play ---- */
-function play(u){var b=$("play");if(!u){b.hidden=true;b.innerHTML="";return;}b.hidden=false;
-  b.innerHTML='<a target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>'+t("एप डाउनलोड गर्नुहोस्","Download the app")+"<small>"+t("Google Play बाट","from Google Play")+"</small></span></a>";b.firstChild.href=u;}
-window.epShowPlay=play;
+/* ---- download: the browser's own install where there is one, short steps where there is none. What is installed opens the app (start_url in manifest.json) ---- */
+var ask=null,mine_=false,get=$("get"),UA=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),android=/android/i.test(UA),inside=/FBAN|FBAV|FB_IAB|Instagram|Messenger|TikTok|Viber|; wv\)/i.test(UA);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();ask=e;if(get.open)sheet("ready");});
+window.addEventListener("appinstalled",function(){ask=null;if(mine_)sheet("done");});
+// on a computer the browser turns this very tab into the app's window: show the app there, not the website
+if(!alone)try{matchMedia("(display-mode: standalone)").addEventListener("change",function(e){if(e.matches&&mine_)location.href="app";});}catch(e){}
+function sheet(k){var h,l=[],n="",b='<a class="btn go" href="app">'+t("एप खोल्नुहोस्","Open the app")+"</a>";
+  if(k==="done"){h=t("एप राखियो","The app is installed");n=android?t("फोनको स्क्रिन वा एपको सूचीमा EstimatePro को आइकोन हेर्नुस्। आइकोन आउन एकछिन लाग्न सक्छ।","Look for the EstimatePro icon on your screen or in the app list. It can take a moment to appear."):t("EstimatePro को आइकोनबाट एप खुल्छ।","The EstimatePro icon opens the app.");}
+  else if(k==="ready"){h=t("एप डाउनलोड","Download the app");n=t("तल थिच्नुस्, अनि Install थिच्नुस्।","Press below, then press Install.");b='<button type="button" class="btn go" id="gi">'+t("डाउनलोड गर्नुहोस्","Download")+"</button>";}
+  else{h=t("एप फोनमा यसरी राख्नुस्","How to put the app on your phone");
+    if(inside){l=[t("माथिको <b>⋮</b> वा <b>⋯</b> थिच्नुस्","Press <b>⋮</b> or <b>⋯</b> at the top"),ios?t("<b>Open in Safari</b> छान्नुस्","Choose <b>Open in Safari</b>"):t("<b>Open in Chrome</b> छान्नुस्","Choose <b>Open in Chrome</b>"),t("त्यहाँ फेरि <b>एप डाउनलोड</b> थिच्नुस्","Press <b>Download the app</b> there again")];}
+    else if(ios)l=[t("<b>Share</b> थिच्नुस्, तीर माथि गएको चिन्ह","Press <b>Share</b>, the box with an arrow"),t("<b>Add to Home Screen</b> छान्नुस्","Choose <b>Add to Home Screen</b>"),t("<b>Add</b> थिच्नुस्","Press <b>Add</b>")];
+    else if(android)l=[t("Chrome को माथि <b>⋮</b> थिच्नुस्","Press <b>⋮</b> at the top of Chrome"),t("<b>Add to Home screen</b> वा <b>Install app</b> छान्नुस्","Choose <b>Add to Home screen</b> or <b>Install app</b>"),t("<b>Install</b> थिच्नुस्","Press <b>Install</b>")];
+    else{h=t("एप कम्प्युटरमा यसरी राख्नुस्","How to put the app on your computer");l=[t("Chrome वा Edge मा यो वेबसाइट खोल्नुस्","Open this website in Chrome or Edge"),t("ठेगाना लेख्ने ठाउँको दायाँपट्टि <b>Install</b> चिन्ह थिच्नुस्","Press the <b>Install</b> sign at the right of the address"),t("<b>Install</b> थिच्नुस्","Press <b>Install</b>")];}
+    if(!ios&&!inside)n=t("Install नदेखिए एप पहिल्यै राखिएको हुन सक्छ, EstimatePro को आइकोन हेर्नुस्।","If Install isn't there, the app may already be on it: look for the EstimatePro icon.");}
+  $("gh").textContent=h;$("gs").innerHTML=l.map(function(x){return "<li>"+x+"</li>";}).join("");$("gs").hidden=!l.length;$("gn").textContent=n;$("gn").hidden=!n;$("gb").innerHTML=b;
+  if($("gi"))$("gi").onclick=install;if(!get.open)get.showModal?get.showModal():get.setAttribute("open","");}
+function shut(){get.close?get.close():get.removeAttribute("open");}
+function install(){if(PLAY_LINK){window.open(PLAY_LINK,"_blank","noopener");return;}
+  if(!ask){sheet("how");return;}
+  var a=ask;ask=null;mine_=true;if(get.open)shut();
+  Promise.resolve(a.prompt()).then(function(){return a.userChoice;}).then(function(c){if(!c||c.outcome!=="accepted")mine_=false;}).catch(function(){mine_=false;sheet("how");});}
+each("[data-dl]",function(b){b.onclick=install;});$("gx").onclick=shut;get.onclick=function(e){if(e.target===get)shut();};
 
 /* ---- the app plays by itself: first page, menu, work, size, result, quotation ---- */
 var ph=$("ph"),tap=ph.querySelector(".tap"),s=0,tm=0,held=still,seen=true,ready=false;
@@ -67,7 +87,7 @@ function grow(){clearTimeout(stm);if(mine||still||light)return;stm=setTimeout(fu
 var mb=$("mb"),top_=$("top");
 function menu(o){top_.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);}
 mb.onclick=function(){menu(mb.getAttribute("aria-expanded")!=="true");};
-each("a",function(a){a.addEventListener("click",function(){menu(false);});},$("nav"));
+each("a,button",function(a){a.addEventListener("click",function(){menu(false);});},$("nav"));
 D.addEventListener("click",function(e){if(!top_.contains(e.target))menu(false);});
 D.addEventListener("keydown",function(e){if(e.key==="Escape"&&top_.classList.contains("open")){menu(false);mb.focus();}});
 
