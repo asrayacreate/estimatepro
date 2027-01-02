@@ -61,7 +61,7 @@ D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(
 var bar=D.createElement("div");bar.className="mbar noprint";bar.innerHTML='<div><button type="button" class="op" aria-label="मेनु खोल्ने" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><b>इस्टिमेट प्रो<small>प्रेरक मल्टिपर्पज, हेटौँडा</small></b><button type="button" class="me" aria-label="मेरो विवरण"></button></div>';
 // opened from the app's own menu: a clear way back
 var fromApp=false;try{fromApp=sessionStorage.getItem("ep-from-app")==="1";}catch(e){}
-if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="./";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));bar.querySelector("small").remove();}
+if(fromApp){var bk=D.createElement("a");bk.className="bk";bk.href="app";bk.textContent="‹ एपमा फर्कने";bar.firstChild.insertBefore(bk,bar.querySelector(".me"));bar.querySelector("small").remove();}
 D.body.insertBefore(bar,D.body.firstChild);
 // the same four everywhere: house cost, gallery, settings, language
 var tabs=D.createElement("nav");tabs.className="mtab noprint";tabs.setAttribute("aria-label","पाना");
@@ -82,7 +82,7 @@ function paint(){
     (page==="ghar"?btn("home","घरको खर्च सोध्ने","form"):link("home","घरको खर्च सोध्ने","ghar"))+link("pic","ग्यालरी","namuna")+(k?(page==="ghar"?btn("keep","मैले राखेका घर ("+k+")","kept"):link("keep","मैले राखेका घर ("+k+")","ghar#kept")):"")+
     (window.epGharLang?btn("lang",window.epEN?"नेपालीमा हेर्ने":"English","lang"):"")+"<hr>"+
     link("call","प्रेरकलाई बोलाउने","tel:+9779801069733")+(wa?btn("chat","WhatsApp मा सोध्ने","wa"):"")+link("web","प्रेरकको वेबसाइट","https://prerakmultipurpose.com/",' target="_blank" rel="noopener"')+"<hr>"+
-    (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","./")+btn("set","सेटिङ्स","set")+"</nav>";
+    (window.epIntro?btn("info","यो पानाको परिचय","intro"):"")+link("app",fromApp?"एपमा फर्कने":"ठेकेदार र इन्जिनियरको एप","app")+btn("set","सेटिङ्स","set")+"</nav>";
   var hb=mn.querySelector(".hd b"),hs=mn.querySelector(".hd small");if(w){hb.dataset.raw=hs.dataset.raw="";}hb.textContent=w?w.name:"नमस्ते";mn.querySelector(".hd small").textContent=w?w.phone+(w.place?", "+w.place:""):"नाम र फोन राख्नुभयो भने प्रेरकले चिन्छ।";mn.querySelector(".ed").textContent=w?"विवरण फेर्ने":"नाम र फोन राख्ने";
 }
 function settings(){
