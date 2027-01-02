@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>sw</title><pre id=o>wait</pre><script>
+// Shows which version answers "/", and what opens when the page is run from the phone's icon
+(async()=>{var L=[],o=document.getElementById("o");
+var regs=await navigator.serviceWorker.getRegistrations();L.push("controller "+!!navigator.serviceWorker.controller+" regs "+regs.length);
+L.push("caches "+(await caches.keys()).join(","));
+var t=async u=>{var f=document.createElement("iframe");f.src=u;f.style.cssText="width:390px;height:700px";document.body.append(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,1500));var d=f.contentDocument;var k=f.contentWindow.location.pathname+" | "+(d.querySelector("h1")||{}).textContent+" | "+(d.getElementById("back")?"back hidden="+d.getElementById("back").hidden:"no website");f.remove();return k};
+L.push("open / : "+await t("/"));o.textContent=L.join("\n");
+await new Promise(r=>setTimeout(r,3000));L.push("caches later "+(await caches.keys()).join(","));L.push("open / again: "+await t("/"));o.textContent=L.join("\n")+"\ndone"})();
+</script>
