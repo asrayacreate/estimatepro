@@ -119,6 +119,7 @@ ul{list-style:none;padding:0;margin:20px 0 28px}li{padding:12px 0 9px;border-bot
 .row a{flex:0 0 min(78vw,430px);scroll-snap-align:start;text-decoration:none;font-weight:750;font-size:20px}.row img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px;margin-bottom:8px;background:#cfdde9}
 .more{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center;margin-top:10px}
 
+main{overflow-x:clip}
 .prods{background:#fff}.prods .in{padding-top:80px;padding-bottom:60px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:28px}.pr{grid-column:span 4}.pr.off{grid-column:span 3}
 .pr{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:18px;padding:22px 20px 18px;background:#fff}
 .pr img,.pr .ini{width:72px;height:72px;border-radius:17px;margin-bottom:14px;object-fit:contain}.pr .ini{display:grid;place-items:center;background:#e9eef4;font-size:30px;font-weight:800;padding-top:6px}
@@ -193,7 +194,7 @@ address{font-style:normal}address{margin-top:26px}.tel{display:block;width:max-c
  .bento{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}.bento article,.bento .t6{grid-column:auto;height:auto;padding:22px 20px 0}.bento img{max-height:300px;width:92%}.t2 img{width:100%;max-height:none}.bento .t6{flex-direction:column;align-items:flex-start;padding-bottom:22px}.inside .in,.gal .in{padding-top:54px;padding-bottom:54px}.can{padding:54px 0 44px}
  .est{grid-template-columns:minmax(0,1fr);border-radius:18px;margin-top:20px}.epic{min-height:0;aspect-ratio:16/11}.ethumb{left:10px;right:10px;bottom:10px;gap:7px}.edat{padding:22px 20px 24px}.edat .btn{align-self:stretch}.edat dl{gap:14px 14px;margin:18px 0 16px}.edat dl div{padding:0 0 8px}.edat dd small{display:inline;margin-left:4px}.hd.new{margin-top:40px}
  .stage{grid-template-columns:minmax(0,1fr);gap:18px}#gpic{margin:0 -18px;border-radius:0}.side h3{font-size:29px}.side{align-items:stretch}.side .txt{justify-content:center;margin:4px 0 0}#garr{display:none}.side p{margin-top:6px}.fl{margin-bottom:16px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.chips{margin-top:20px}.chips button{padding:8px 14px 5px}
- footer{padding-top:42px;padding-bottom:78px}footer .in{grid-template-columns:1fr 1fr;gap:26px 24px}.f1,footer .in>div:last-child{grid-column:1/-1}
+ footer{padding-top:42px;padding-bottom:78px}footer .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 24px}.f1,footer .in>div:last-child{grid-column:1/-1}
  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--navy)}.bar .btn{min-height:50px;border-radius:999px;font-size:18px}.bar svg{width:22px;height:22px;margin-top:-3px}.cl{background:#e9b04a;color:var(--navy)}.cl:hover{background:#f3c063}.top.open~.bar{z-index:20}
 }
 /* a phone held sideways */
